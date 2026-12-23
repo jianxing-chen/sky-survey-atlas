@@ -459,6 +459,19 @@ process.stdout.write(JSON.stringify({{ parsed, ref, galDecimal, negDec, headline
         self.assertIn(".callout li, .callout p", html)
         self.assertIn(".detail-title-row h1 { font-size: clamp(26px, 9vw, 40px); }", html)
 
+    def test_mobile_nav_visibility_scroll_lock_and_resize_reset(self) -> None:
+        html = (ROOT / "scripts" / "template.html").read_text(encoding="utf-8")
+        self.assertIn(".btn.menu-toggle { display: none; }", html)
+        pre_mobile = html.split("@media (max-width: 920px)", 1)[0]
+        self.assertNotIn("body.menu-open { overflow: hidden; }", pre_mobile)
+        mobile_block = html.split("@media (max-width: 920px)", 1)[1].split("@media (max-width: 680px)", 1)[0]
+        self.assertIn("body.menu-open { overflow: hidden; }", mobile_block)
+        self.assertIn(".btn.menu-toggle { display: inline-flex; }", mobile_block)
+        self.assertIn("@media (min-width: 921px)", html)
+        self.assertIn("window.matchMedia(\"(max-width: 920px)\")", html)
+        self.assertIn('mobileNavMedia.addEventListener("change"', html)
+        self.assertIn("if (!nav || !mobileNavMedia.matches)", html)
+
     def test_map_click_handled_before_button_guard(self) -> None:
         html = (ROOT / "scripts" / "template.html").read_text(encoding="utf-8")
         start = html.index('document.addEventListener("click", async (event) => {')

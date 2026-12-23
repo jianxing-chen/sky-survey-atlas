@@ -75,7 +75,6 @@
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
     }
-    body.menu-open { overflow: hidden; }
     img, svg { display: block; max-width: 100%; }
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font: inherit; }
@@ -150,7 +149,7 @@
     .topnav nav a:hover, .topnav nav a[aria-current="page"] { color: var(--ink); }
     .topnav nav a[aria-current="page"]::after { content: ""; position: absolute; inset-inline: 0; bottom: 16px; height: 1px; background: var(--ink); }
     .nav-actions { display: flex; align-items: center; gap: var(--gap-sm); }
-    .menu-toggle { display: none; }
+    .btn.menu-toggle { display: none; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       min-height: 44px; padding: 10px 18px;
@@ -454,7 +453,8 @@
     }
     @media (max-width: 920px) {
       .topnav-inner { min-height: 64px; }
-      .menu-toggle { display: inline-flex; }
+      body.menu-open { overflow: hidden; }
+      .btn.menu-toggle { display: inline-flex; }
       .topnav nav {
         position: fixed; inset: 64px 0 auto 0; display: none; flex-direction: column; align-items: stretch; gap: 0;
         padding: 12px var(--gutter) 22px; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
@@ -473,6 +473,10 @@
       .atlas-sidebar, .toc { position: static; }
       .toc { flex-direction: row; flex-wrap: wrap; }
       .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 921px) {
+      body.menu-open { overflow: visible; }
+      .topnav nav { position: static; }
     }
     @media (max-width: 680px) {
       .grid-2, .grid-3, .grid-4, .guide-grid, .glossary { grid-template-columns: 1fr; }
@@ -2127,6 +2131,10 @@ function tapBrowserUrl(tap) {
       button.setAttribute("aria-label", "打开导航菜单");
       document.body.classList.remove("menu-open");
     }
+    const mobileNavMedia = window.matchMedia("(max-width: 920px)");
+    const handleMobileNavChange = (event) => { if (!event.matches) closeMenu(); };
+    if (mobileNavMedia.addEventListener) mobileNavMedia.addEventListener("change", handleMobileNavChange);
+    else if (mobileNavMedia.addListener) mobileNavMedia.addListener(handleMobileNavChange);
     function toggleCompare(id) {
       if (!surveyById.has(id)) return;
       if (compareIds.includes(id)) compareIds = compareIds.filter((item) => item !== id);
@@ -2382,11 +2390,13 @@ function tapBrowserUrl(tap) {
         return;
       }
       if (target.closest(".menu-toggle")) {
+        const btn = target.closest(".menu-toggle");
         const nav = document.getElementById("primary-nav");
+        if (!nav || !mobileNavMedia.matches) { closeMenu(); return; }
         const open = !nav.classList.contains("is-open");
         nav.classList.toggle("is-open", open);
-        target.setAttribute("aria-expanded", String(open));
-        target.setAttribute("aria-label", open ? "关闭导航菜单" : "打开导航菜单");
+        btn.setAttribute("aria-expanded", String(open));
+        btn.setAttribute("aria-label", open ? "关闭导航菜单" : "打开导航菜单");
         document.body.classList.toggle("menu-open", open);
         return;
       }

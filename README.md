@@ -91,7 +91,7 @@ sky-survey-atlas/
 │   ├── extract_pdf_text.py        # 隔离模式提取 PDF 分栏正文/整页文本（配合 python3 -I 使用）
 │   └── tap_query.py               # TAP 查询与 VOTable 解析辅助函数
 ├── tests/
-│   └── test_geometry.py           # 几何、MOC 编码、前端 JS 函数、元数据规则测试（29 项）
+│   └── test_geometry.py           # 几何、MOC 编码、前端 JS 函数、元数据规则测试（30 项）
 ├── docs/
 │   ├── AUDIT_LOG.md               # 第一至第六轮完整开发、审计与网络核查历史
 │   └── screenshots/               # README 预览截图
@@ -121,7 +121,7 @@ python3 scripts/apply_verified_specs.py
 
 python3 scripts/build.py          # 生成 data/footprints.resolved.json 并同步 mapNote 到 surveys.json，输出 index.html
 python3 scripts/validate.py       # 元数据与几何质量校验（须 Errors: 0）
-python3 tests/test_geometry.py    # 29 项几何、前端函数与元数据防回归测试
+python3 tests/test_geometry.py    # 30 项几何、前端函数与元数据防回归测试
 ```
 
 > 注意：`apply_verified_specs.py` 直接通过普通 `python3` 运行即可（它依赖同目录导入 `verified_specs_round6`）；而 `scripts/extract_pdf_text.py` 读取下载的外部 PDF 时应按安全规范使用 `python3 -I scripts/extract_pdf_text.py <pdf路径> <输出txt路径>` 并传入绝对/相对路径参数（不要 `cd` 到下载目录里运行解释器）。
