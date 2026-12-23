@@ -35,7 +35,7 @@
 - **并排对比 `#/compare`**：最多 4 个项目叠图与紧凑参数表对比。
 - **巡天矩阵 `#/matrix`**：波段 × 数据类型矩阵，点击格点跳转带筛选条件的目录。
 - **科研问题指南 `#/questions`**：按银河系考古、星系形态、中性氢、暂现源等科研任务推荐数据组合。
-- **上手指南与来源标准 `#/guide` / `#/about`**：标准 ADQL 与 Datalab `q3c_radial_query` 双方言实测模板、MAST/Xamin/IRSA/NEA 特殊规则、四种深度口径区分、全部来源与待核草稿队列。
+- **上手指南与来源标准 `#/guide` / `#/about`**：标准 ADQL 与 Datalab `q3c_radial_query` 两套语法实测模板、MAST/Xamin/IRSA/NEA 特殊规则、四种深度口径区分、全部来源与待核草稿队列。
 
 ![数据目录](docs/screenshots/catalog.png)
 ![巡天详情与覆盖图示例](docs/screenshots/detail-sedigism.png)
@@ -56,7 +56,7 @@
    | **完备度 / 选源流量阈值** | VMC 人工星 80% 完备星等、S2CLS 50%/80% 完备限（deboosted）、A³COSMOS `S/N_peak > 5.4` | 完备度是源恢复率，阈值是选源规则，均不等于检出极限 |
    | **设计灵敏度 / 单源上限（不同 S/N 或线宽假设）** | VMC `S/N=10` 设计灵敏度、xGASS 按 200 km s⁻¹ 线宽平滑至半宽计算的 5σ 上限 | 必须随数值给出 S/N 倍数、线宽或积分时间假设 |
 
-3. **覆盖图几何来源分级标明**：`mapPrecision` / `mapPrecision` 标签区分 `official-moc`（官方 MOC）、`official-footprint`、`official-boundary`（官方数值边界重绘）、`catalog-derived`（公开目录源坐标反推）、`official-image`（官方覆盖图提取）等。没有闭环几何的巡天宁可留在公开草稿队列，也不拿一个大概矩形冒充精确曝光 mask。
+3. **覆盖图几何来源分级标明**：`mapPrecision` / `mapMethod` 标签区分 `official-moc`（官方 MOC）、`official-footprint`、`official-boundary`（官方数值边界重绘）、`catalog-derived`（公开目录源坐标反推）、`official-image`（官方覆盖图提取）等。没有闭环几何的巡天宁可留在公开草稿队列，也不拿一个大概矩形冒充精确曝光 mask。
 4. **官方来源与 DOI 可核查**：每个已发布条目 `sources` 中保留正式文献 DOI 与官方档案/目录链接；引用预印本核对过参数时同时保留 `https://doi.org/...` 和 `https://arxiv.org/abs/...`，并写明所读预印本版本。
 
 ---
@@ -83,7 +83,7 @@ sky-survey-atlas/
 ├── scripts/
 │   ├── template.html              # 自包含 SPA 模板与银道地图引擎
 │   ├── build.py                   # 离线合并几何并生成根目录 index.html
-│   ├── validate.py                # 元数据、URL、几何、深度占位、错 DOI/错名与 ADQL 方言校验
+│   ├── validate.py                # 元数据、URL、几何、深度占位、错 DOI/错名与 ADQL 服务语法校验
 │   ├── apply_verified_specs.py    # 幂等重放人工核实参数/单位/TAP/引用（调用 verified_specs_round6.py）
 │   ├── verified_specs_round6.py   # 第六轮 arXiv 原文核实参数与 DOI 修正合并表
 │   ├── prepare_footprints.py      # 从官方 MOCServer/档案下载并解析 MOC 生成 footprints.json
