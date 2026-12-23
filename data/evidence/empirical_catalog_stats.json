@@ -1,0 +1,289 @@
+{
+  "ptf_photcal": {
+    "source": "https://irsa.ipac.caltech.edu/data/PTF/gator_docs/PTF_colDescriptions.html",
+    "query": "SELECT TOP 20000 Rptf, Rerr FROM ptfphotcalcat WHERE Rptf > 5 AND Rptf < 25 AND Rerr > 0 AND Rerr < 2",
+    "Rptf_mag_quantiles": {},
+    "Rerr_mag_quantiles": {},
+    "note": "星表源中值星等与星等误差经验分位数（本次 IRSA TAP 抽样 2 万源计算，非极限深度；与官方收录亮于 19 等口径互补）"
+  },
+  "denis": {
+    "source": "https://irsa.ipac.caltech.edu/TAP/sync (denis3 表)",
+    "anchor_centers_ra_dec": [
+      [
+        50.0,
+        -20.0
+      ],
+      [
+        90.0,
+        35.0
+      ],
+      [
+        130.0,
+        -45.0
+      ],
+      [
+        210.0,
+        -30.0
+      ],
+      [
+        260.0,
+        25.0
+      ],
+      [
+        310.0,
+        -50.0
+      ],
+      [
+        20.0,
+        40.0
+      ],
+      [
+        170.0,
+        15.0
+      ]
+    ],
+    "sample_rows": 12000,
+    "quantiles": {
+      "ipsf": {
+        "N": 10867,
+        "p5": 13.528,
+        "p25": 15.854,
+        "p50": 17.012,
+        "p75": 17.77,
+        "p95": 18.335
+      },
+      "e_ipsf": {
+        "N": 10867,
+        "p5": 0.03,
+        "p25": 0.06,
+        "p50": 0.11,
+        "p75": 0.17,
+        "p95": 0.23
+      },
+      "jpsf": {
+        "N": 7717,
+        "p5": 12.398,
+        "p25": 14.465,
+        "p50": 15.472,
+        "p75": 16.065,
+        "p95": 16.473
+      },
+      "e_jpsf": {
+        "N": 7717,
+        "p5": 0.08,
+        "p25": 0.13,
+        "p50": 0.18,
+        "p75": 0.22,
+        "p95": 0.28
+      },
+      "kpsf": {
+        "N": 2746,
+        "p5": 10.397,
+        "p25": 12.333,
+        "p50": 13.174,
+        "p75": 13.636,
+        "p95": 13.997
+      },
+      "e_kpsf": {
+        "N": 2746,
+        "p5": 0.09,
+        "p25": 0.14,
+        "p50": 0.19,
+        "p75": 0.23,
+        "p95": 0.31
+      }
+    },
+    "note": "星表 PSF 星等 (ipsf/jpsf/kpsf) 与星等误差 (e_*) 经验分位数（本次 IRSA TAP 多天区抽样计算；非统一 5σ 完备极限，可清晰给出典型测光误差随星等变化水平）"
+  },
+  "superwasp": {
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+    "sample_boxes_ra_dec": [
+      [
+        10,
+        20,
+        15,
+        25
+      ],
+      [
+        55,
+        65,
+        -15,
+        -5
+      ],
+      [
+        100,
+        110,
+        25,
+        35
+      ],
+      [
+        140,
+        150,
+        -25,
+        -15
+      ],
+      [
+        185,
+        195,
+        30,
+        40
+      ],
+      [
+        230,
+        240,
+        -10,
+        0
+      ],
+      [
+        275,
+        285,
+        20,
+        30
+      ],
+      [
+        320,
+        330,
+        -35,
+        -25
+      ],
+      [
+        345,
+        355,
+        5,
+        15
+      ],
+      [
+        80,
+        90,
+        -45,
+        -35
+      ]
+    ],
+    "sample_rows": 21000,
+    "wasp_mag_quantiles": {
+      "N": 21000,
+      "p5": 11.153,
+      "p25": 13.0101,
+      "p50": 14.0243,
+      "p75": 14.9104,
+      "p95": 15.9317
+    },
+    "tm_stddevwrtmed_quantiles": {
+      "N": 21000,
+      "p5": 0.052,
+      "p25": 0.0848,
+      "p50": 0.1379,
+      "p75": 0.256,
+      "p95": 0.5412
+    },
+    "note": "NASA Exoplanet Archive superwasptimeseries 表每行是一条光变汇总：wasp_mag 为光变代表星等，tm_stddevwrtmed 为该光变序列相对中位数的星等离散度（mag）。本次在 10 个不同 RA/Dec 区间各抽最多 3000 条统计（非均匀全天随机抽样，非单帧 5σ 极限）"
+  },
+  "chandra_csc_flux": {
+    "source": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync (csc 表 b_flux_ap 列)",
+    "sample_rows": 2087,
+    "quantiles": {
+      "N": 2087,
+      "p10": 5.58e-16,
+      "p25": 1.83e-15,
+      "p50": 4.16e-15,
+      "p75": 9.2e-15,
+      "p90": 2.05e-14
+    },
+    "note": "CSC 宽能带孔径流量 (b_flux_ap, erg/s/cm^2) 在 6 个代表性深场天区抽样的经验分位数（非极限流量阈值，反映真实已探测源流量分布）"
+  },
+  "suzaku_exposure": {
+    "source": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync (suzamaster exposure 列)",
+    "sample_rows": 3039,
+    "quantiles_sec": {
+      "N": 3039,
+      "p10": 10300.0,
+      "p25": 19300.0,
+      "p50": 37500.0,
+      "p75": 60600.0,
+      "p90": 101000.0
+    },
+    "note": "HEASARC Suzaku 观测主日志单次观测有效曝光时间 (秒) 的经验分位数（抽样观测记录，非流量极限）"
+  },
+  "candels_cosmos": {
+    "source": "https://archive.stsci.edu/hlsps/candels/cosmos/catalogs/v1/hlsp_candels_hst_wfc3_cos-tot-multiband_f160w_v1-1photom_cat.txt",
+    "partial_range_rows": 3687,
+    "columns": {
+      "ACS_F814W_FLUX (microJansky)": {
+        "p10": 0.049,
+        "p25": 0.091,
+        "p50": 0.214,
+        "p75": 0.611,
+        "p90": 1.984,
+        "N": 3593
+      },
+      "ACS_F814W_FLUXERR (microJansky)": {
+        "p10": 0.013,
+        "p25": 0.017,
+        "p50": 0.023,
+        "p75": 0.034,
+        "p90": 0.052,
+        "N": 3659
+      },
+      "WFC3_F160W_FLUX (microJansky)": {
+        "p10": 0.117,
+        "p25": 0.191,
+        "p50": 0.428,
+        "p75": 1.359,
+        "p90": 4.914,
+        "N": 3647
+      },
+      "WFC3_F160W_FLUXERR (microJansky)": {
+        "p10": 0.014,
+        "p25": 0.018,
+        "p50": 0.025,
+        "p75": 0.037,
+        "p90": 0.057,
+        "N": 3659
+      }
+    },
+    "note": "CANDELS COSMOS photom 星表前段完整行抽样统计的 1σ 流量误差与源流量中值（μJy；来自官方 1σ 误差列）",
+    "f160w_implied": {
+      "median_1sigma_err_uJy": 0.025,
+      "mag_at_1sigma_AB": 27.904,
+      "mag_at_5x_median_1sigma_AB": 26.156,
+      "formula": "m_AB = -2.5 log10(F_Jy / 3631), F 取 5 × 中值 1σ 误差（仅作噪声量级参考，非官方 5σ 完备极限）"
+    }
+  },
+  "clash_a209": {
+    "source": "https://archive.stsci.edu/pub/hlsp/clash/a209/catalogs/hst/hlsp_clash_hst_ir_a209_cat.txt",
+    "sample_rows": 31,
+    "columns": {
+      "f475w_mag": {
+        "N": 27,
+        "p10": 26.588,
+        "median": 27.87,
+        "p90": 29.053
+      },
+      "f475w_magerr": {
+        "N": 27,
+        "p10": 0.232,
+        "median": 0.589,
+        "p90": 1.139
+      },
+      "f814w_mag": {
+        "N": 25,
+        "p10": 24.605,
+        "median": 28.02,
+        "p90": 29.319
+      },
+      "f814w_magerr": {
+        "N": 25,
+        "p10": 0.042,
+        "median": 0.268,
+        "p90": 1.038
+      },
+      "f160w_magerr": {
+        "N": 28,
+        "p10": 0.0,
+        "median": 0.055,
+        "p90": 0.967
+      }
+    },
+    "note": "CLASH A209 HST 星表样本（前约 6 万字符完整行）统计：星等为消光改正后的 AB 星等，magerr 为流量 1σ 误差折算星等误差"
+  }
+}

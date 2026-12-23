@@ -1,0 +1,403 @@
+{
+  "meta": {
+    "updated": "2026-12-22",
+    "note": "Selected CDS MOC records. Each ID was reviewed against the survey name; catalog-derived MOCs are labelled as such in the generated footprint metadata. Entries merged into a parent survey use parentId instead of a standalone survey record."
+  },
+  "entries": [
+    {
+      "id": "des",
+      "mocserverId": "CDS/II/371/des_dr2",
+      "method": "official-moc",
+      "note": "DES DR2 source-catalogue MOC; detection-selected, not a pixel exposure mask."
+    },
+    {
+      "id": "legacy",
+      "mocserverId": "CDS/P/DESI-Legacy-Surveys/DR10/r",
+      "method": "official-moc",
+      "note": "Official DESI Legacy Surveys DR10 r-band HiPS imaging MOC; imaging footprint, not the DESI spectroscopic footprint."
+    },
+    {
+      "id": "kids",
+      "mocserverId": "CDS/II/383/kids_dr5",
+      "method": "official-moc",
+      "note": "KiDS-DR5 multi-band source catalogue MOC."
+    },
+    {
+      "id": "ukidss",
+      "mocserverId": "CDS/II/319/las9",
+      "method": "official-moc",
+      "note": "UKIDSS DR9 LAS/GCS/DXS catalogue MOC; component coverage only."
+    },
+    {
+      "id": "vista_vhs_dr4",
+      "parentId": "vista",
+      "mocserverId": "CDS/II/359/vhs_dr4",
+      "method": "official-moc",
+      "note": "VISTA VHS DR4.1 catalogue MOC."
+    },
+    {
+      "id": "twomass",
+      "mocserverId": "CDS/II/246/out",
+      "method": "official-moc",
+      "note": "2MASS All-Sky Point Source Catalog MOC; source-selected coverage."
+    },
+    {
+      "id": "wise_neowise",
+      "mocserverId": "CDS/P/unWISE/color-W2-W1W2-W1",
+      "method": "official-moc",
+      "note": "unWISE W1/W2 colour mosaic MOC; near-all-sky product coverage, not NEOWISE exposure."
+    },
+    {
+      "id": "ptf",
+      "mocserverId": "CDS/II/313/table3",
+      "method": "catalog-derived",
+      "note": "PTF photometric catalogue MOC; accumulated detections, not a uniform exposure mask."
+    },
+    {
+      "id": "asas_sn",
+      "mocserverId": "CDS/II/366/catv2021",
+      "method": "catalog-derived",
+      "note": "ASAS-SN variable-star catalogue MOC; detection-selected."
+    },
+    {
+      "id": "atlas",
+      "mocserverId": "CDS/J/ApJ/867/105/refcat2",
+      "method": "catalog-derived",
+      "note": "ATLAS-REFCAT2 all-sky reference catalogue MOC; not the ATLAS survey exposure."
+    },
+    {
+      "id": "2dfgrs",
+      "mocserverId": "CDS/VII/250/parent",
+      "method": "official-moc",
+      "note": "2dFGRS parent catalogue MOC."
+    },
+    {
+      "id": "rave",
+      "mocserverId": "org.gavo.dc/rave/q/cone",
+      "method": "official-moc",
+      "note": "RAVE DR5 cone-search MOC; DR6 catalogue positions should be used for final quantitative work."
+    },
+    {
+      "id": "galah",
+      "mocserverId": "CDS/J/other/PASA/42.51/allspec",
+      "method": "official-moc",
+      "note": "GALAH DR4 all-spectra catalogue MOC."
+    },
+    {
+      "id": "apogee",
+      "mocserverId": "CDS/III/286/catalog",
+      "method": "official-moc",
+      "note": "APOGEE-2 DR17 allStar catalogue MOC."
+    },
+    {
+      "id": "gaia_eso",
+      "mocserverId": "CDS/J/A+A/676/A129/catalog",
+      "method": "catalog-derived",
+      "note": "Gaia-ESO catalogue v5.1 MOC; target-selected fields."
+    },
+    {
+      "id": "manga",
+      "mocserverId": "CDS/J/AJ/154/86/catalog",
+      "method": "catalog-derived",
+      "note": "MaNGA DR15 catalogue MOC; DR17 DRPall remains authoritative for final release."
+    },
+    {
+      "id": "califa",
+      "mocserverId": "org.gavo.dc/califa/q3/s",
+      "method": "official-moc",
+      "note": "CALIFA DR3 object footprint MOC."
+    },
+    {
+      "id": "sami",
+      "mocserverId": "CDS/J/MNRAS/533/4334/samicat",
+      "method": "catalog-derived",
+      "note": "SAMI Galaxy Survey classifications catalogue MOC."
+    },
+    {
+      "id": "fermi_lat",
+      "mocserverId": "CDS/IX/72/4fgldr4",
+      "method": "catalog-derived",
+      "note": "4FGL-DR4 source catalogue MOC; not LAT exposure. The atlas also offers a nominal all-sky scanning outline."
+    },
+    {
+      "id": "chandra",
+      "mocserverId": "CDS/IX/70/csc21mas",
+      "method": "catalog-derived",
+      "note": "CSC 2.1 master source catalogue MOC; CSC 2.2 is newer and the official observation MOC is stale."
+    },
+    {
+      "id": "erosita",
+      "mocserverId": "erosita/dr1/count/027",
+      "method": "official-moc",
+      "note": "eROSITA-DE DR1 1.0–2.0 keV count-image MOC; half-sky first release."
+    },
+    {
+      "id": "xmm_newton",
+      "mocUrl": "https://xmmssc.irap.omp.eu/Catalogue/4XMM-DR9/dr4moc.fits",
+      "method": "official-moc",
+      "note": "Legacy 4XMM-DR9 all-field MOC; useful spatial reference but older than 5XMM-DR15."
+    },
+    {
+      "id": "egret",
+      "mocUrl": "http://alasky.u-strasbg.fr/EGRET/EGRET-dif/EGRET_dif_100-150/Moc.fits",
+      "method": "official-moc",
+      "note": "EGRET 100–150 MeV diffuse-intensity map MOC; not an exposure map."
+    },
+    {
+      "id": "asca",
+      "mocserverExpr": "ID='CDS/VI/117/asca'",
+      "method": "catalog-derived",
+      "note": "ASCA observation-log catalogue MOC; detection/log-selected rather than exposure."
+    },
+    {
+      "id": "swift_bat",
+      "mocserverId": "JAXA/SWIFT/BAT/Catalogue",
+      "method": "catalog-derived",
+      "note": "Swift BAT progressive catalogue MOC; detection-selected."
+    },
+    {
+      "id": "nustar",
+      "mocserverId": "CDS/J/ApJ/836/99/table5",
+      "method": "catalog-derived",
+      "note": "NuSTAR 40-month serendipitous catalogue MOC; older than the 80-month release."
+    },
+    {
+      "id": "rosat",
+      "mocserverId": "ov-gso/P/RASS",
+      "method": "official-moc",
+      "note": "ROSAT All-Sky Survey MOC."
+    },
+    {
+      "id": "einstein",
+      "mocserverId": "CDS/J/ApJ/461/127/twosigma",
+      "method": "catalog-derived",
+      "note": "Einstein Two-Sigma Catalogue MOC."
+    },
+    {
+      "id": "artxc",
+      "mocserverId": "CDS/J/A+A/687/A183/catalog",
+      "method": "catalog-derived",
+      "note": "SRG/ART-XC all-sky source catalogue MOC."
+    },
+    {
+      "id": "comptel",
+      "mocserverId": "ov-gso/P/COMPTEL",
+      "method": "official-moc",
+      "note": "COMPTEL 0.8–30 MeV map MOC."
+    },
+    {
+      "id": "spitzer",
+      "mocserverId": "CDS/II/368/sstsl2",
+      "method": "catalog-derived",
+      "note": "Spitzer SEIP source-list MOC."
+    },
+    {
+      "id": "herschel",
+      "mocserverId": "CDS/VIII/106/hprsl",
+      "method": "catalog-derived",
+      "note": "Herschel/PACS Point Source Catalogue MOC."
+    },
+    {
+      "id": "akari",
+      "mocserverId": "CDS/P/AKARI/FIS/N60",
+      "method": "official-moc",
+      "note": "AKARI FIS 65 µm all-sky map MOC."
+    },
+    {
+      "id": "nvss",
+      "mocUrl": "https://alasky.u-strasbg.fr/NVSS/intensity/Moc.fits",
+      "method": "official-moc",
+      "note": "NVSS intensity-map MOC."
+    },
+    {
+      "id": "first",
+      "mocserverId": "CDS/VIII/90/first12",
+      "method": "official-moc",
+      "note": "FIRST Survey Catalog 12Feb16 MOC."
+    },
+    {
+      "id": "racs",
+      "mocserverId": "CDS/J/other/PASA/42.38/sourcesh",
+      "method": "catalog-derived",
+      "note": "RACS-high 1655.5 MHz catalogue MOC."
+    },
+    {
+      "id": "lotss",
+      "mocserverId": "astron.nl/P/lotss_dr3_low",
+      "method": "official-moc",
+      "note": "LoTSS DR3 low-band MOC; simplified product coverage, not a sensitivity map."
+    },
+    {
+      "id": "gleam",
+      "mocserverId": "ov-gso/P/GLEAM/072-103",
+      "method": "official-moc",
+      "note": "GLEAM 72–103 MHz map MOC."
+    },
+    {
+      "id": "hipass",
+      "mocserverId": "CDS/C/HIPASS",
+      "method": "official-moc",
+      "note": "HIPASS catalogue MOC."
+    },
+    {
+      "id": "hermes",
+      "mocserverId": "ov-gso/P/Hermes/500",
+      "method": "official-moc",
+      "note": "HerMES 500 µm map MOC."
+    },
+    {
+      "id": "planck",
+      "mocserverId": "ESAVO/P/PLANCK/HFI-857",
+      "method": "official-moc",
+      "note": "Planck HFI 857 GHz map MOC."
+    },
+    {
+      "id": "wmap",
+      "mocserverId": "CDS/P/WMAP/K/9yr",
+      "method": "official-moc",
+      "note": "WMAP K-band nine-year map MOC."
+    },
+    {
+      "id": "act",
+      "mocserverId": "CDS/P/ACT/DR5/f150",
+      "method": "official-moc",
+      "note": "CDS MocServer 官方 ACT DR5 f150（150 GHz）巡天图 MOC（DR5 产品；本条目主 release 为 ACT DR6，版本口径需区分）。替代此前误用的 ACT-PLANCK 联合全天产品 MOC（skyFraction=1）。"
+    },
+    {
+      "id": "moa",
+      "mocserverId": "CDS/J/AJ/166/107/table3",
+      "method": "catalog-derived",
+      "note": "MOA microlensing-event catalogue MOC."
+    },
+    {
+      "id": "kmtnet",
+      "mocserverId": "CDS/II/391/ks4dr1",
+      "method": "official-moc",
+      "note": "KMTNet Synoptic Survey of Southern Sky DR1 MOC."
+    },
+    {
+      "id": "maxi",
+      "mocserverId": "JAXA/P/MAXI/GSC/Image",
+      "method": "official-moc",
+      "note": "MAXI GSC image MOC."
+    },
+    {
+      "id": "viking",
+      "mocserverId": "CDS/II/382/viking4",
+      "method": "official-moc",
+      "note": "VIKING catalogue DR4 MOC."
+    },
+    {
+      "id": "vmc",
+      "mocserverId": "CDS/II/375/vmc_dr6",
+      "method": "official-moc",
+      "note": "VMC YJKs DR6 catalogue MOC."
+    },
+    {
+      "id": "mightee",
+      "parentId": "mightee_early_science",
+      "mocserverId": "CDS/J/MNRAS/509/2150/xmmlssl1",
+      "method": "catalog-derived",
+      "note": "MIGHTEE COSMOS/XMM-LSS catalogue MOC."
+    },
+    {
+      "id": "xgass",
+      "mocserverId": "CDS/J/MNRAS/476/875/tablea1",
+      "method": "catalog-derived",
+      "note": "xGASS catalogue MOC."
+    },
+    {
+      "id": "chipass",
+      "mocserverId": "ov-gso/P/CHIPASS",
+      "method": "official-moc",
+      "note": "CHIPASS 1.4 GHz map MOC."
+    },
+    {
+      "id": "flash",
+      "parentId": "askap_flash_pilot",
+      "mocserverId": "CDS/J/other/PASA/43.65/catalog",
+      "method": "catalog-derived",
+      "note": "ASKAP-FLASH catalogue MOC."
+    },
+    {
+      "id": "sdss",
+      "mocserverId": "CDS/P/SDSS9/i",
+      "method": "official-moc",
+      "note": "Official SDSS9 i-band HiPS imaging MOC; imaging footprint (SDSS-V spectroscopic pointings are component/target dependent)."
+    },
+    {
+      "id": "panstarrs1",
+      "mocserverId": "CDS/II/389/ps1_dr2",
+      "method": "catalog-derived",
+      "note": "Pan-STARRS1 PS1 DR2 catalogue MOC; detection-selected coverage, not a pixel exposure mask."
+    },
+    {
+      "id": "galex",
+      "mocserverId": "CDS/P/GALEXGR6_7/NUV",
+      "method": "official-moc",
+      "note": "Official GALEX GR6/7 NUV All-Sky Imaging Survey HiPS MOC; real imaging footprint with patchy gaps, replaces nominal all-sky outline."
+    },
+    {
+      "id": "wallaby",
+      "mocserverId": "CDS/C/ASKAP/WALLABY-Pilot-DR2",
+      "method": "official-moc",
+      "note": "Official ASKAP WALLABY Pilot Survey DR2 H I data MOC (CDS/ASKAP); pilot release footprint, not the full planned WALLABY survey."
+    },
+    {
+      "id": "ukidss_las",
+      "mocserverId": "wfau.roe.ac.uk/P/UKIDSS/LAS/H",
+      "method": "official-moc",
+      "note": "Official UKIDSS LAS H-band HiPS imaging MOC from WFAU (area ~3,665 deg², consistent with ~4,000 deg² design); imaging product footprint."
+    },
+    {
+      "id": "hsc_ssp",
+      "mocserverId": "CDS/P/HSC/DR2/wide/i",
+      "method": "official-moc",
+      "note": "Official HSC DR2 wide-layer i-band HiPS imaging MOC (~808 deg²); shown for actual wide-layer footprint shape, current PDR3 release details in release text."
+    },
+    {
+      "id": "splus",
+      "mocserverId": "CDS/II/380/splusdr4",
+      "method": "catalog-derived",
+      "note": "S-PLUS DR4 VizieR 官方星表目录 MOC（CDS/II/380/splusdr4），反映星表源覆盖分布，不是曝光或深度均匀 mask"
+    },
+    {
+      "id": "wigglez",
+      "mocserverId": "CDS/J/MNRAS/474/4151/wigglez",
+      "method": "catalog-derived",
+      "note": "WiggleZ 最终数据释放 VizieR 官方星表目录 MOC（CDS/J/MNRAS/474/4151/wigglez），反映星系位置分布而非连续成像面积"
+    },
+    {
+      "id": "vipers_w1",
+      "parentId": "vipers",
+      "mocserverId": "CDS/J/A+A/609/A84/vipersw1",
+      "method": "catalog-derived",
+      "note": "VIPERS PDR-2 W1 区官方星表目录 MOC（CDS/J/A+A/609/A84/vipersw1），与 W4 合并到母项 vipers"
+    },
+    {
+      "id": "vipers_w4",
+      "parentId": "vipers",
+      "mocserverId": "CDS/J/A+A/609/A84/vipersw4",
+      "method": "catalog-derived",
+      "note": "VIPERS PDR-2 W4 区官方星表目录 MOC（CDS/J/A+A/609/A84/vipersw4），与 W1 合并到母项 vipers"
+    },
+    {
+      "id": "catwise",
+      "mocserverId": "CDS/II/365/catwise",
+      "method": "catalog-derived",
+      "note": "CatWISE2020 官方星表目录 MOC（CDS/II/365/catwise，Marocco et al. 2021，28-Jan-2021 更新版本），反映星表源位置分布，非无缝成像曝光或深度均匀 mask"
+    },
+    {
+      "id": "ks4",
+      "mocserverId": "CDS/II/391/ks4dr1",
+      "method": "catalog-derived",
+      "note": "KS4 DR1 官方星表目录 MOC（CDS/II/391/ks4dr1，KMTNet Synoptic Survey of Southern Sky DR1），反映 DR1 星表源分布而非精确成像曝光 mask"
+    },
+    {
+      "id": "vhs_dr5",
+      "mocserverId": "CDS/II/367/vhs_dr5",
+      "method": "catalog-derived",
+      "note": "VHS DR5 官方星表目录 MOC（CDS/II/367/vhs_dr5，McMahon et al. 2020，与 Datalab DR5 对应），反映 YJHKs 星表源位置分布而非无缝曝光 mask"
+    }
+  ]
+}

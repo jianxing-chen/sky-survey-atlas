@@ -1,0 +1,803 @@
+{
+  "hppsc2_70": {
+    "table": "hppsc2_bs",
+    "sampling": "IRSA TAP SELECT TOP/OFFSET 自然存储顺序分段抽样（未按天区排序，非随机抽样，精确 SQL 见 infos）",
+    "infos": [
+      {
+        "offset": 0,
+        "got": 3000,
+        "sec": 13.58,
+        "err": null,
+        "sql": "SELECT TOP 3000 f70, e_f70, s_n, fwhmx FROM hppsc2_bs"
+      },
+      {
+        "offset": 50000,
+        "got": 0,
+        "sec": 0.73,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 f70, e_f70, s_n, fwhmx FROM hppsc2_bs OFFSET 50000"
+      },
+      {
+        "offset": 200000,
+        "got": 0,
+        "sec": 0.71,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 f70, e_f70, s_n, fwhmx FROM hppsc2_bs OFFSET 200000"
+      },
+      {
+        "offset": 600000,
+        "got": 0,
+        "sec": 0.69,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 f70, e_f70, s_n, fwhmx FROM hppsc2_bs OFFSET 600000"
+      }
+    ],
+    "total_rows": 3000,
+    "stats": {
+      "f70": {
+        "unit": "mJy",
+        "qs": {
+          "N": 3000,
+          "p5": 21.4528,
+          "p10": 32.9518,
+          "p25": 167.6178,
+          "p50": 1248.5005,
+          "p75": 4262.073,
+          "p90": 12651.2126,
+          "p95": 27888.5988
+        }
+      },
+      "e_f70": {
+        "unit": "mJy",
+        "qs": {
+          "N": 3000,
+          "p5": 1.8317,
+          "p10": 2.7267,
+          "p25": 12.1485,
+          "p50": 95.678,
+          "p75": 341.432,
+          "p90": 989.568,
+          "p95": 2256.5388
+        }
+      },
+      "s_n": {
+        "unit": "",
+        "qs": {
+          "N": 3000,
+          "p5": 3.7648,
+          "p10": 4.6437,
+          "p25": 7.8455,
+          "p50": 12.288,
+          "p75": 19.0448,
+          "p90": 28.0026,
+          "p95": 50.159
+        }
+      },
+      "fwhmx": {
+        "unit": "arcsec",
+        "qs": {
+          "N": 1540,
+          "p5": 4.2383,
+          "p10": 4.8559,
+          "p25": 5.557,
+          "p50": 7.295,
+          "p75": 15.2495,
+          "p90": 28.579,
+          "p95": 36.6706
+        }
+      }
+    }
+  },
+  "hppsc2_100": {
+    "table": "hppsc2_bl",
+    "sampling": "IRSA TAP SELECT TOP/OFFSET 自然存储顺序分段抽样（未按天区排序，非随机抽样，精确 SQL 见 infos）",
+    "infos": [
+      {
+        "offset": 0,
+        "got": 3000,
+        "sec": 3.73,
+        "err": null,
+        "sql": "SELECT TOP 3000 f100, e_f100, s_n, fwhmx FROM hppsc2_bl"
+      },
+      {
+        "offset": 50000,
+        "got": 0,
+        "sec": 0.64,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 f100, e_f100, s_n, fwhmx FROM hppsc2_bl OFFSET 50000"
+      },
+      {
+        "offset": 200000,
+        "got": 0,
+        "sec": 0.66,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 f100, e_f100, s_n, fwhmx FROM hppsc2_bl OFFSET 200000"
+      },
+      {
+        "offset": 600000,
+        "got": 0,
+        "sec": 0.66,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 f100, e_f100, s_n, fwhmx FROM hppsc2_bl OFFSET 600000"
+      }
+    ],
+    "total_rows": 3000,
+    "stats": {
+      "f100": {
+        "unit": "mJy",
+        "qs": {
+          "N": 3000,
+          "p5": 6.31,
+          "p10": 8.3099,
+          "p25": 18.589,
+          "p50": 53.473,
+          "p75": 147.9805,
+          "p90": 705.7916,
+          "p95": 3001.1571
+        }
+      },
+      "e_f100": {
+        "unit": "mJy",
+        "qs": {
+          "N": 3000,
+          "p5": 1.5899,
+          "p10": 1.813,
+          "p25": 3.2698,
+          "p50": 10.0725,
+          "p75": 19.2263,
+          "p90": 46.7673,
+          "p95": 159.7357
+        }
+      },
+      "s_n": {
+        "unit": "",
+        "qs": {
+          "N": 3000,
+          "p5": 3.2139,
+          "p10": 3.407,
+          "p25": 3.8777,
+          "p50": 5.0775,
+          "p75": 7.8347,
+          "p90": 14.7024,
+          "p95": 35.4903
+        }
+      },
+      "fwhmx": {
+        "unit": "arcsec",
+        "qs": {
+          "N": 2027,
+          "p5": 1.5765,
+          "p10": 3.272,
+          "p25": 5.9135,
+          "p50": 7.097,
+          "p75": 9.354,
+          "p90": 13.2374,
+          "p95": 18.4057
+        }
+      }
+    }
+  },
+  "hppsc2_160": {
+    "table": "hppsc2_r",
+    "sampling": "IRSA TAP SELECT TOP/OFFSET 自然存储顺序分段抽样（未按天区排序，非随机抽样，精确 SQL 见 infos）",
+    "infos": [
+      {
+        "offset": 0,
+        "got": 3000,
+        "sec": 5.26,
+        "err": null,
+        "sql": "SELECT TOP 3000 f160, e_f160, s_n, fwhmx FROM hppsc2_r"
+      },
+      {
+        "offset": 50000,
+        "got": 0,
+        "sec": 0.59,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 f160, e_f160, s_n, fwhmx FROM hppsc2_r OFFSET 50000"
+      },
+      {
+        "offset": 200000,
+        "got": 0,
+        "sec": 0.67,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 f160, e_f160, s_n, fwhmx FROM hppsc2_r OFFSET 200000"
+      },
+      {
+        "offset": 600000,
+        "got": 0,
+        "sec": 0.96,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 f160, e_f160, s_n, fwhmx FROM hppsc2_r OFFSET 600000"
+      }
+    ],
+    "total_rows": 3000,
+    "stats": {
+      "f160": {
+        "unit": "mJy",
+        "qs": {
+          "N": 3000,
+          "p5": 119.798,
+          "p10": 232.9987,
+          "p25": 703.4,
+          "p50": 1532.729,
+          "p75": 3456.994,
+          "p90": 14049.5945,
+          "p95": 31666.7992
+        }
+      },
+      "e_f160": {
+        "unit": "mJy",
+        "qs": {
+          "N": 3000,
+          "p5": 22.9367,
+          "p10": 57.5144,
+          "p25": 130.7763,
+          "p50": 305.578,
+          "p75": 660.0025,
+          "p90": 2164.2837,
+          "p95": 5099.9673
+        }
+      },
+      "s_n": {
+        "unit": "",
+        "qs": {
+          "N": 3000,
+          "p5": 3.212,
+          "p10": 3.3949,
+          "p25": 3.8958,
+          "p50": 4.856,
+          "p75": 6.3045,
+          "p90": 9.1285,
+          "p95": 13.3528
+        }
+      },
+      "fwhmx": {
+        "unit": "arcsec",
+        "qs": {
+          "N": 1395,
+          "p5": 2.6647,
+          "p10": 8.0748,
+          "p25": 11.667,
+          "p50": 14.393,
+          "p75": 19.4725,
+          "p90": 29.907,
+          "p95": 37.1031
+        }
+      }
+    }
+  },
+  "spsc250": {
+    "table": "spsc250",
+    "sampling": "IRSA TAP SELECT TOP/OFFSET 自然存储顺序分段抽样（未按天区排序，非随机抽样，精确 SQL 见 infos）",
+    "infos": [
+      {
+        "offset": 0,
+        "got": 3000,
+        "sec": 12.76,
+        "err": null,
+        "sql": "SELECT TOP 3000 flux, flux_err, conf_err, snr FROM spsc250"
+      },
+      {
+        "offset": 200000,
+        "got": 0,
+        "sec": 0.66,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 flux, flux_err, conf_err, snr FROM spsc250 OFFSET 200000"
+      },
+      {
+        "offset": 500000,
+        "got": 0,
+        "sec": 0.66,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 flux, flux_err, conf_err, snr FROM spsc250 OFFSET 500000"
+      },
+      {
+        "offset": 1000000,
+        "got": 0,
+        "sec": 0.76,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 flux, flux_err, conf_err, snr FROM spsc250 OFFSET 1000000"
+      }
+    ],
+    "total_rows": 3000,
+    "stats": {
+      "flux": {
+        "unit": "mJy",
+        "qs": {
+          "N": 3000,
+          "p5": 20.795,
+          "p10": 23.9,
+          "p25": 31.775,
+          "p50": 46.1,
+          "p75": 70.3,
+          "p90": 110.12,
+          "p95": 153.515
+        }
+      },
+      "flux_err": {
+        "unit": "mJy",
+        "qs": {
+          "N": 3000,
+          "p5": 5.295,
+          "p10": 6.2,
+          "p25": 7.8,
+          "p50": 11.0,
+          "p75": 15.9,
+          "p90": 23.31,
+          "p95": 30.405
+        }
+      },
+      "conf_err": {
+        "unit": "mJy",
+        "qs": {
+          "N": 3000,
+          "p5": 5.2,
+          "p10": 6.1,
+          "p25": 7.6,
+          "p50": 10.7,
+          "p75": 15.5,
+          "p90": 23.0,
+          "p95": 30.105
+        }
+      },
+      "snr": {
+        "unit": "",
+        "qs": {
+          "N": 3000,
+          "p5": 3.1,
+          "p10": 3.1,
+          "p25": 3.4,
+          "p50": 3.9,
+          "p75": 4.9,
+          "p90": 6.8,
+          "p95": 9.0
+        }
+      }
+    }
+  },
+  "spsc350": {
+    "table": "spsc350",
+    "sampling": "IRSA TAP SELECT TOP/OFFSET 自然存储顺序分段抽样（未按天区排序，非随机抽样，精确 SQL 见 infos）",
+    "infos": [
+      {
+        "offset": 0,
+        "got": 3000,
+        "sec": 7.27,
+        "err": null,
+        "sql": "SELECT TOP 3000 flux, flux_err, conf_err, snr FROM spsc350"
+      },
+      {
+        "offset": 100000,
+        "got": 0,
+        "sec": 1.0,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 flux, flux_err, conf_err, snr FROM spsc350 OFFSET 100000"
+      },
+      {
+        "offset": 250000,
+        "got": 0,
+        "sec": 1.29,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 flux, flux_err, conf_err, snr FROM spsc350 OFFSET 250000"
+      },
+      {
+        "offset": 400000,
+        "got": 0,
+        "sec": 1.22,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 flux, flux_err, conf_err, snr FROM spsc350 OFFSET 400000"
+      }
+    ],
+    "total_rows": 3000,
+    "stats": {
+      "flux": {
+        "unit": "mJy",
+        "qs": {
+          "N": 3000,
+          "p5": 24.0,
+          "p10": 27.69,
+          "p25": 35.2,
+          "p50": 44.6,
+          "p75": 60.7,
+          "p90": 99.28,
+          "p95": 145.65
+        }
+      },
+      "flux_err": {
+        "unit": "mJy",
+        "qs": {
+          "N": 3000,
+          "p5": 6.7,
+          "p10": 7.5,
+          "p25": 9.4,
+          "p50": 11.8,
+          "p75": 14.8,
+          "p90": 23.2,
+          "p95": 34.4
+        }
+      },
+      "conf_err": {
+        "unit": "mJy",
+        "qs": {
+          "N": 3000,
+          "p5": 6.6,
+          "p10": 7.4,
+          "p25": 9.1,
+          "p50": 11.4,
+          "p75": 14.4,
+          "p90": 22.9,
+          "p95": 34.205
+        }
+      },
+      "snr": {
+        "unit": "",
+        "qs": {
+          "N": 3000,
+          "p5": 3.0,
+          "p10": 3.1,
+          "p25": 3.3,
+          "p50": 3.6,
+          "p75": 4.3,
+          "p90": 5.3,
+          "p95": 6.2
+        }
+      }
+    }
+  },
+  "spsc500": {
+    "table": "spsc500",
+    "sampling": "IRSA TAP SELECT TOP/OFFSET 自然存储顺序分段抽样（未按天区排序，非随机抽样，精确 SQL 见 infos）",
+    "infos": [
+      {
+        "offset": 0,
+        "got": 3000,
+        "sec": 7.83,
+        "err": null,
+        "sql": "SELECT TOP 3000 flux, flux_err, conf_err, snr FROM spsc500"
+      },
+      {
+        "offset": 30000,
+        "got": 0,
+        "sec": 0.73,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 flux, flux_err, conf_err, snr FROM spsc500 OFFSET 30000"
+      },
+      {
+        "offset": 80000,
+        "got": 0,
+        "sec": 1.03,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 flux, flux_err, conf_err, snr FROM spsc500 OFFSET 80000"
+      },
+      {
+        "offset": 150000,
+        "got": 0,
+        "sec": 0.81,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 flux, flux_err, conf_err, snr FROM spsc500 OFFSET 150000"
+      }
+    ],
+    "total_rows": 3000,
+    "stats": {
+      "flux": {
+        "unit": "mJy",
+        "qs": {
+          "N": 3000,
+          "p5": 23.6,
+          "p10": 27.0,
+          "p25": 33.5,
+          "p50": 40.9,
+          "p75": 51.5,
+          "p90": 73.3,
+          "p95": 106.15
+        }
+      },
+      "flux_err": {
+        "unit": "mJy",
+        "qs": {
+          "N": 3000,
+          "p5": 6.3,
+          "p10": 7.2,
+          "p25": 9.2,
+          "p50": 11.4,
+          "p75": 13.7,
+          "p90": 17.41,
+          "p95": 23.5
+        }
+      },
+      "conf_err": {
+        "unit": "mJy",
+        "qs": {
+          "N": 3000,
+          "p5": 6.095,
+          "p10": 6.9,
+          "p25": 8.7,
+          "p50": 10.7,
+          "p75": 13.1,
+          "p90": 16.8,
+          "p95": 22.905
+        }
+      },
+      "snr": {
+        "unit": "",
+        "qs": {
+          "N": 3000,
+          "p5": 3.0,
+          "p10": 3.1,
+          "p25": 3.2,
+          "p50": 3.5,
+          "p75": 4.1,
+          "p90": 5.0,
+          "p95": 5.8
+        }
+      }
+    }
+  },
+  "hermes250": {
+    "table": "hermesscat250",
+    "sampling": "IRSA TAP SELECT TOP/OFFSET 自然存储顺序分段抽样（未按天区排序，非随机抽样，精确 SQL 见 infos）",
+    "infos": [
+      {
+        "offset": 0,
+        "got": 3000,
+        "sec": 5.66,
+        "err": null,
+        "sql": "SELECT TOP 3000 f250, e_f250 FROM hermesscat250"
+      },
+      {
+        "offset": 50000,
+        "got": 0,
+        "sec": 0.72,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 f250, e_f250 FROM hermesscat250 OFFSET 50000"
+      },
+      {
+        "offset": 150000,
+        "got": 0,
+        "sec": 0.67,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 f250, e_f250 FROM hermesscat250 OFFSET 150000"
+      },
+      {
+        "offset": 300000,
+        "got": 0,
+        "sec": 0.68,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 f250, e_f250 FROM hermesscat250 OFFSET 300000"
+      }
+    ],
+    "total_rows": 3000,
+    "stats": {
+      "f250": {
+        "unit": "mJy",
+        "qs": {
+          "N": 2539,
+          "p5": 5.6346,
+          "p10": 7.9232,
+          "p25": 13.158,
+          "p50": 20.465,
+          "p75": 31.449,
+          "p90": 45.3664,
+          "p95": 60.5587
+        }
+      },
+      "e_f250": {
+        "unit": "mJy",
+        "qs": {
+          "N": 3000,
+          "p5": 2.2186,
+          "p10": 2.2439,
+          "p25": 2.2861,
+          "p50": 2.3384,
+          "p75": 2.4177,
+          "p90": 3.2824,
+          "p95": 3.9966
+        }
+      }
+    }
+  },
+  "bolocam21": {
+    "table": "bolocamv21",
+    "sampling": "IRSA TAP SELECT TOP/OFFSET 自然存储顺序分段抽样（未按天区排序，非随机抽样，精确 SQL 见 infos）",
+    "infos": [
+      {
+        "offset": 0,
+        "got": 0,
+        "sec": 0.92,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 2000 flux, err_flux, maj, min FROM bolocamv21"
+      },
+      {
+        "offset": 2000,
+        "got": 0,
+        "sec": 0.64,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 2000 flux, err_flux, maj, min FROM bolocamv21 OFFSET 2000"
+      },
+      {
+        "offset": 5000,
+        "got": 0,
+        "sec": 0.92,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 2000 flux, err_flux, maj, min FROM bolocamv21 OFFSET 5000"
+      },
+      {
+        "offset": 7000,
+        "got": 0,
+        "sec": 0.7,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 2000 flux, err_flux, maj, min FROM bolocamv21 OFFSET 7000"
+      }
+    ],
+    "total_rows": 0,
+    "stats": {
+      "flux": {
+        "unit": "Jy",
+        "qs": {}
+      },
+      "err_flux": {
+        "unit": "Jy",
+        "qs": {}
+      },
+      "maj": {
+        "unit": "arcsec",
+        "qs": {}
+      },
+      "min": {
+        "unit": "arcsec",
+        "qs": {}
+      }
+    }
+  },
+  "hermes_dr4_xid": {
+    "table": "hermesdr4xid250",
+    "sampling": "IRSA TAP SELECT TOP/OFFSET 自然存储顺序分段抽样（未按天区排序，非随机抽样，精确 SQL 见 infos）",
+    "infos": [
+      {
+        "offset": 0,
+        "got": 3000,
+        "sec": 14.62,
+        "err": null,
+        "sql": "SELECT TOP 3000 ra, dec, f250, f350, f500 FROM hermesdr4xid250"
+      },
+      {
+        "offset": 50000,
+        "got": 0,
+        "sec": 0.68,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 ra, dec, f250, f350, f500 FROM hermesdr4xid250 OFFSET 50000"
+      },
+      {
+        "offset": 150000,
+        "got": 0,
+        "sec": 0.63,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 ra, dec, f250, f350, f500 FROM hermesdr4xid250 OFFSET 150000"
+      },
+      {
+        "offset": 300000,
+        "got": 0,
+        "sec": 0.69,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 ra, dec, f250, f350, f500 FROM hermesdr4xid250 OFFSET 300000"
+      }
+    ],
+    "total_rows": 3000,
+    "stats": {
+      "f250": {
+        "unit": "mJy",
+        "qs": {
+          "N": 2991,
+          "p5": 9.8682,
+          "p10": 12.4602,
+          "p25": 17.1814,
+          "p50": 23.0409,
+          "p75": 27.7717,
+          "p90": 32.2528,
+          "p95": 35.2691
+        }
+      },
+      "f350": {
+        "unit": "mJy",
+        "qs": {
+          "N": 2906,
+          "p5": 4.0097,
+          "p10": 6.0936,
+          "p25": 10.5621,
+          "p50": 16.3854,
+          "p75": 22.8587,
+          "p90": 28.7644,
+          "p95": 32.2079
+        }
+      },
+      "f500": {
+        "unit": "mJy",
+        "qs": {
+          "N": 2503,
+          "p5": 1.2336,
+          "p10": 2.2315,
+          "p25": 5.172,
+          "p50": 9.7265,
+          "p75": 15.3885,
+          "p90": 21.0157,
+          "p95": 25.3369
+        }
+      }
+    }
+  },
+  "ptf_lightcurves": {
+    "table": "ptf_lightcurves",
+    "sampling": "IRSA TAP SELECT TOP/OFFSET 自然存储顺序分段抽样（未排序；fid=1 为 g，fid=2 为 R 来自 IRSA 列描述）",
+    "infos": [
+      {
+        "offset": 0,
+        "got": 3000,
+        "sec": 9.02,
+        "err": null,
+        "sql": "SELECT TOP 3000 fid, limitmag, magerr_auto, fwhm_image FROM ptf_lightcurves"
+      },
+      {
+        "offset": 1000000,
+        "got": 0,
+        "sec": 0.65,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 fid, limitmag, magerr_auto, fwhm_image FROM ptf_lightcurves OFFSET 1000000"
+      },
+      {
+        "offset": 3000000,
+        "got": 0,
+        "sec": 0.7,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 fid, limitmag, magerr_auto, fwhm_image FROM ptf_lightcurves OFFSET 3000000"
+      },
+      {
+        "offset": 6000000,
+        "got": 0,
+        "sec": 0.66,
+        "err": "st=200 <?xml version=\"1.0\" encoding=\"utf-8\"?>\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmln",
+        "sql": "SELECT TOP 3000 fid, limitmag, magerr_auto, fwhm_image FROM ptf_lightcurves OFFSET 6000000"
+      }
+    ],
+    "stats": {
+      "g (fid=1)": {
+        "N_rows": 0,
+        "limitmag": {},
+        "fwhm_pixel": {},
+        "magerr_auto": {}
+      },
+      "R (fid=2)": {
+        "N_rows": 3000,
+        "limitmag": {
+          "N": 2907,
+          "p5": 19.2316,
+          "p10": 19.8052,
+          "p25": 20.2645,
+          "p50": 20.639,
+          "p75": 20.9435,
+          "p90": 21.16,
+          "p95": 21.291
+        },
+        "fwhm_pixel": {
+          "N": 2987,
+          "p5": 1.9853,
+          "p10": 2.1466,
+          "p25": 2.5185,
+          "p50": 3.126,
+          "p75": 3.918,
+          "p90": 4.822,
+          "p95": 5.5637
+        },
+        "magerr_auto": {
+          "N": 3000,
+          "p5": 0.048,
+          "p10": 0.061,
+          "p25": 0.101,
+          "p50": 0.15,
+          "p75": 0.205,
+          "p90": 0.2851,
+          "p95": 0.456
+        }
+      }
+    }
+  }
+}

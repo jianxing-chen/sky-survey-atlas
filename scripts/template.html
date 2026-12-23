@@ -1,0 +1,2554 @@
+<!doctype html>
+<html lang="zh-CN" data-zcode-design>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23f7f6f2%27%2F%3E%3Cellipse%20cx%3D%2732%27%20cy%3D%2732%27%20rx%3D%2724%27%20ry%3D%279%27%20transform%3D%27rotate%28-30%2032%2032%29%27%20fill%3D%27none%27%20stroke%3D%27%231d3557%27%20stroke-width%3D%273%27%2F%3E%3Cellipse%20cx%3D%2732%27%20cy%3D%2732%27%20rx%3D%2724%27%20ry%3D%279%27%20transform%3D%27rotate%2830%2032%2032%29%27%20fill%3D%27none%27%20stroke%3D%27%231d3557%27%20stroke-width%3D%273%27%20opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%275%27%20fill%3D%27%23b45f3c%27%2F%3E%3C%2Fsvg%3E" />
+  <meta name="description" content="按波段、数据类型和银道覆盖范围检索公开巡天数据，查看官方来源、适用方向与上手指南。" />
+  <title>巡天图谱 · 公开巡天数据目录</title>
+  <script id="auto-designer-preview-contract" type="application/json">
+    {
+      "artifactRole": "web-page",
+      "authoringViewport": { "width": 1440, "height": 900 },
+      "deviceAdaptation": { "enabled": true, "strategy": "responsive", "supportedDevices": ["desktop", "tablet", "mobile"] },
+      "breakpoints": { "mobileMax": 767, "tabletMin": 768, "tabletMax": 1023, "desktopMin": 1024 },
+      "defaultDevice": "canvas"
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #edf1f4;
+      --surface: #fbfcfd;
+      --surface-2: #e3e9ee;
+      --ink: #142433;
+      --muted: #5b6b78;
+      --line: #d3dce3;
+      --accent: #b84a32;
+      --accent-ink: #8f3523;
+      --chart: #0b1a27;
+      --chart-2: #132838;
+      --chart-grid: #294254;
+      --chart-text: #b8c8d4;
+      --band-optical: #d9a441;
+      --band-near-ir: #d76b57;
+      --band-mid-ir: #b34f6f;
+      --band-far-ir: #8f5b86;
+      --band-uv: #5b8def;
+      --band-x-ray: #9a86d6;
+      --band-gamma-ray: #6fae7a;
+      --band-radio: #4fb3c5;
+      --band-mm-submm: #b68c5a;
+      --band-cmb: #8f9aa6;
+      --font-display: "Iowan Old Style", "Palatino Linotype", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+      --font-body: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      --font-mono: "SFMono-Regular", "Cascadia Code", "Liberation Mono", Menlo, monospace;
+      --fs-display: clamp(46px, 6.2vw, 82px);
+      --fs-h1: clamp(36px, 4.6vw, 60px);
+      --fs-h2: clamp(28px, 3.2vw, 42px);
+      --fs-h3: 22px;
+      --fs-lead: clamp(17px, 1.5vw, 20px);
+      --fs-body: 16px;
+      --fs-small: 13px;
+      --fs-micro: 11px;
+      --gap-xs: 8px;
+      --gap-sm: 12px;
+      --gap-md: 20px;
+      --gap-lg: 32px;
+      --gap-xl: 52px;
+      --gap-2xl: 84px;
+      --container: 1320px;
+      --gutter: clamp(18px, 3.2vw, 44px);
+      --radius: 10px;
+      --radius-lg: 16px;
+      --shadow: 0 18px 50px color-mix(in oklch, var(--ink) 10%, transparent);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--fs-body);
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.menu-open { overflow: hidden; }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    p { margin: 0; text-wrap: pretty; }
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.018em;
+      text-wrap: balance;
+    }
+    h1 { font-size: var(--fs-h1); }
+    h2 { font-size: var(--fs-h2); }
+    h3 { font-size: var(--fs-h3); }
+    ul, ol { margin: 0; padding-inline-start: 1.2em; }
+    li + li { margin-top: 0.35em; }
+    ::selection { background: color-mix(in oklch, var(--accent) 24%, transparent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .skip-link {
+      position: fixed; inset-inline-start: 16px; top: -80px; z-index: 100;
+      padding: 10px 16px; background: var(--ink); color: var(--surface); border-radius: var(--radius);
+    }
+    .skip-link:focus { top: 12px; }
+    .container { width: min(100%, var(--container)); margin-inline: auto; padding-inline: var(--gutter); }
+    .section { padding-block: clamp(48px, 7vw, var(--gap-2xl)); }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section-tight { padding-block: clamp(30px, 4vw, 52px); }
+    .stack { display: flex; flex-direction: column; gap: var(--gap-md); }
+    .row { display: flex; align-items: center; gap: var(--gap-sm); flex-wrap: wrap; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-md); flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-lg); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-md); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-md); }
+    .grid-hero { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+    .grid-detail { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: clamp(28px, 4vw, 64px); align-items: start; }
+    .eyebrow {
+      margin: 0 0 var(--gap-md);
+      font-family: var(--font-mono);
+      font-size: var(--fs-micro);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .lead { max-width: 58ch; color: var(--muted); font-size: var(--fs-lead); line-height: 1.65; }
+    .muted { color: var(--muted); }
+    .small { font-size: var(--fs-small); }
+    .micro { font-family: var(--font-mono); font-size: var(--fs-micro); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .nowrap { white-space: nowrap; }
+    .text-link { text-decoration: underline; text-decoration-color: color-mix(in oklch, var(--ink) 35%, transparent); text-underline-offset: 3px; }
+    .text-link:hover { text-decoration-color: var(--ink); }
+    .external-link { display: inline-flex; align-items: center; gap: 4px; }
+    .external-link .icon { width: 13px; height: 13px; }
+
+    .topnav {
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in oklch, var(--bg) 90%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topnav-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-md); min-height: 70px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 0 auto; }
+    .brand-mark { width: 34px; height: 34px; color: var(--ink); }
+    .brand-name { font-family: var(--font-display); font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
+    .brand-sub { display: block; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+    .topnav nav { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 26px); }
+    .topnav nav a { position: relative; padding-block: 24px; font-size: 14px; color: var(--muted); }
+    .topnav nav a:hover, .topnav nav a[aria-current="page"] { color: var(--ink); }
+    .topnav nav a[aria-current="page"]::after { content: ""; position: absolute; inset-inline: 0; bottom: 16px; height: 1px; background: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: var(--gap-sm); }
+    .menu-toggle { display: none; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 10px 18px;
+      border: 1px solid transparent; border-radius: var(--radius);
+      font-size: 14px; font-weight: 550; letter-spacing: 0.01em;
+      transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 80ms ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
+    .btn-secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-secondary:hover { border-color: var(--ink); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: transparent; padding-inline: 8px; }
+    .btn-ghost:hover { color: var(--accent-ink); }
+    .btn-small { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+    .btn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+    .icon-btn { width: 42px; height: 42px; padding: 0; }
+
+    .hero { padding-top: clamp(44px, 6vw, 82px); padding-bottom: clamp(42px, 6vw, 76px); }
+    .hero h1 { font-size: var(--fs-display); line-height: 1.02; letter-spacing: -0.03em; }
+    .hero h1 span { display: block; }
+    .hero .lead { margin-top: var(--gap-md); }
+    .hero-actions { display: flex; gap: var(--gap-sm); flex-wrap: wrap; margin-top: var(--gap-lg); }
+    .hero-note { margin-top: var(--gap-md); color: var(--muted); font-size: var(--fs-small); }
+    .map-console {
+      position: relative; overflow: hidden;
+      background: var(--chart); color: var(--chart-text);
+      border: 1px solid color-mix(in oklch, var(--chart-grid) 80%, transparent);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow);
+    }
+    .console-head { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-sm); padding: 14px 18px; border-bottom: 1px solid var(--chart-grid); }
+    .console-title { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .console-status { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 12px; color: var(--chart-text); }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--band-gamma-ray); }
+    .console-map { position: relative; padding: 8px 8px 0; }
+    .sky-map { width: 100%; height: auto; color: var(--chart-text); }
+    .sky-map .graticule { fill: none; stroke: var(--chart-grid); stroke-width: 0.7; vector-effect: non-scaling-stroke; }
+    .sky-map .graticule-major { stroke: color-mix(in oklch, var(--chart-grid) 75%, var(--chart-text)); }
+    .sky-map .sky-outline { fill: var(--chart-2); stroke: var(--chart-grid); stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .sky-map .galactic-plane { fill: none; stroke: color-mix(in oklch, var(--chart-text) 34%, transparent); stroke-width: 0.8; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+    .sky-map .map-label { fill: var(--chart-text); font-family: var(--font-mono); font-size: 20px; letter-spacing: 0.02em; }
+    .sky-map .map-footprint { stroke-width: 0.8; vector-effect: non-scaling-stroke; transition: opacity 150ms ease; }
+    .sky-map .map-footprint-group.is-muted .map-footprint { opacity: 0.08; }
+    .sky-map .map-footprint-group.is-active .map-footprint { opacity: 0.82; stroke-width: 1.15; }
+    .sky-map .map-footprint-group { transition: opacity 150ms ease; }
+    .sky-map .map-marker { fill: var(--accent); stroke: var(--chart); stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .zoom-map .zoom-grid { fill: none; stroke: var(--chart-grid); stroke-width: 0.7; vector-effect: non-scaling-stroke; }
+    .zoom-map .zoom-plane { stroke: color-mix(in oklch, var(--chart-text) 34%, transparent); stroke-width: 0.8; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+    .zoom-map .zoom-label { fill: var(--chart-text); font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.02em; }
+    .zoom-map .zoom-footprint { stroke-width: 1; vector-effect: non-scaling-stroke; transition: opacity 150ms ease; }
+    .zoom-map .is-muted .zoom-footprint { opacity: 0.16; }
+    .zoom-map .is-active .zoom-footprint { opacity: 0.9; stroke-width: 1.4; }
+    .zoom-map .zoom-marker { fill: var(--chart-text); stroke: var(--chart); stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .console-readout { min-height: 38px; padding: 8px 18px 12px; font-family: var(--font-mono); font-size: 12px; color: var(--chart-text); }
+    .console-layers { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 16px 16px; border-top: 1px solid var(--chart-grid); }
+    .layer-chip {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 4px 9px;
+      border: 1px solid var(--chart-grid); border-radius: 999px; background: transparent; color: var(--chart-text);
+      font-family: var(--font-mono); font-size: 12px;
+    }
+    .layer-chip:hover { border-color: var(--chart-text); }
+    .layer-chip[aria-pressed="true"] { background: color-mix(in oklch, var(--chart-text) 12%, transparent); border-color: color-mix(in oklch, var(--chart-text) 50%, transparent); }
+    .layer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dot-color, var(--chart-text)); }
+
+    .stat-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .stat-cell { padding: 22px clamp(14px, 2vw, 28px); }
+    .stat-cell + .stat-cell { border-inline-start: 1px solid var(--line); }
+    .stat-value { font-family: var(--font-display); font-size: clamp(32px, 3.5vw, 48px); line-height: 1; letter-spacing: -0.03em; }
+    .stat-label { margin-top: 8px; color: var(--muted); font-size: var(--fs-small); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: var(--gap-lg); margin-bottom: var(--gap-lg); }
+    .section-head h2 { max-width: 18ch; }
+    .section-head .lead { max-width: 46ch; font-size: 16px; }
+    .band-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+    .band-cell { display: flex; flex-direction: column; gap: 6px; min-height: 142px; padding: 20px; background: var(--surface); }
+    .band-cell:hover { background: var(--surface-2); }
+    .band-cell .band-swatch { width: 28px; height: 3px; background: var(--band-color); }
+    .band-cell strong { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
+    .band-cell span { color: var(--muted); font-size: 12px; }
+    .question-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+    .question-card { display: flex; flex-direction: column; gap: 12px; padding: 26px; background: var(--surface); }
+    .question-card:hover { background: var(--surface-2); }
+    .question-card h3 { font-size: 21px; }
+    .question-card p { color: var(--muted); font-size: 14px; }
+    .question-card .micro { margin-top: auto; }
+
+    .page-head { padding-block: clamp(38px, 5vw, 68px) clamp(26px, 3vw, 42px); }
+    .page-head h1 { font-size: clamp(40px, 5vw, 66px); }
+    .page-head .lead { margin-top: var(--gap-md); }
+    .page-head-compact { padding-block: 22px 14px; }
+    .page-head-compact h1 { font-size: clamp(28px, 3vw, 38px); letter-spacing: -0.02em; }
+    .page-head-compact .eyebrow { margin-bottom: 6px; }
+    .page-head-compact .lead { margin-top: 8px; font-size: 14px; max-width: 92ch; line-height: 1.5; }
+    .filter-note { margin-top: 7px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .export-controls { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; }
+    .active-filter-pills { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: -8px 0 14px; }
+    .active-filter-pills:empty { display: none; }
+    .active-filter-pills .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; border: 1px solid color-mix(in oklch, var(--accent) 35%, var(--line)); background: color-mix(in oklch, var(--accent) 8%, var(--surface)); color: var(--accent-ink); font-size: 11.5px; }
+    .active-filter-pills .pill:hover { background: color-mix(in oklch, var(--accent) 16%, var(--surface)); }
+    .fact-group-label { margin: 22px 0 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--accent-ink); font-weight: 600; }
+    .fact-group-label:first-of-type { margin-top: 4px; }
+    .breadcrumb { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: var(--gap-md); color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+    .breadcrumb a:hover { color: var(--ink); }
+    .filter-panel { position: relative; z-index: 2; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+    .search-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--gap-sm); align-items: center; }
+    .sort-controls { display: flex; gap: 8px; min-width: 0; }
+    .sort-controls select { min-height: 46px; max-width: 220px; padding: 10px 34px 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--ink); }
+    .sort-direction { min-height: 46px; padding-inline: 12px; white-space: nowrap; }
+    .search-field { position: relative; }
+    .search-field .icon { position: absolute; inset-inline-start: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    .search-field input { width: 100%; min-height: 46px; padding: 10px 14px 10px 42px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--ink); }
+    .search-field input:focus { border-color: var(--ink); outline: 2px solid color-mix(in oklch, var(--ink) 12%, transparent); }
+    .filter-groups { display: grid; grid-template-columns: 1.35fr 1fr 0.8fr 0.8fr; gap: var(--gap-md); margin-top: 20px; }
+    .filter-group { min-width: 0; }
+    .filter-label { display: block; margin-bottom: 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 5px 10px;
+      border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font-size: 12px;
+    }
+    .chip:hover { border-color: var(--ink); color: var(--ink); }
+    .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+    .chip .layer-dot { width: 6px; height: 6px; }
+    .results-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-md); margin-block: 24px 16px; flex-wrap: wrap; }
+    .results-count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    .view-toggle { display: inline-flex; flex: 0 0 auto; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .view-toggle button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 36px; padding: 6px 12px; border: 0; background: transparent; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .view-toggle .icon { width: 15px; height: 15px; }
+    .view-toggle button + button { border-inline-start: 1px solid var(--line); }
+    .view-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+    .catalog-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .survey-card { display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); transition: border-color 150ms ease, transform 150ms ease; }
+    .survey-card:hover { border-color: color-mix(in oklch, var(--ink) 45%, var(--line)); transform: translateY(-2px); }
+    .card-map { position: relative; background: var(--chart); border-bottom: 1px solid var(--line); }
+    .card-map .sky-map { padding: 3px; }
+    .card-map .map-label { font-size: 12px; }
+    .card-map .graticule { stroke: color-mix(in oklch, var(--chart-grid) 70%, transparent); }
+    .card-body { display: flex; flex-direction: column; gap: 9px; padding: 14px 15px 15px; flex: 1; }
+    .card-kicker { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .card-kicker .band-tag { font-size: 11px; }
+    .band-tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.02em; color: var(--muted); text-transform: uppercase; }
+    .status-tag { display: inline-flex; align-items: center; min-height: 22px; padding: 2px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; }
+    .survey-card h3 { font-size: 20px; line-height: 1.25; }
+    .survey-card h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .card-en { font-family: var(--font-mono); font-size: 10px; line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
+    .card-summary { color: var(--muted); font-size: 12px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-spec { display: flex; flex-direction: column; gap: 3px; padding: 7px 9px; background: var(--bg); border: 1px solid color-mix(in oklch, var(--line) 75%, transparent); border-radius: 7px; font-size: 11px; line-height: 1.4; }
+    .card-spec .cs-area { font-family: var(--font-mono); color: var(--ink); font-weight: 600; font-size: 11px; }
+    .card-spec .cs-depth { color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .spec-text { margin: 0 !important; max-width: 78ch !important; line-height: 1.55; color: var(--ink); }
+    .spec-muted { color: var(--muted); font-size: 12.5px; }
+    .spec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; margin: 5px 0 8px; }
+    .spec-cell { display: flex; flex-direction: column; gap: 2px; padding: 6px 9px; background: var(--bg); border: 1px solid color-mix(in oklch, var(--line) 75%, transparent); border-radius: 6px; min-width: 0; }
+    .spec-cell .spec-k { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
+    .spec-cell .spec-v { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .spec-kv-list { display: flex; flex-direction: column; gap: 4px; }
+    .compare-table .spec-text { font-size: 12px; line-height: 1.45; }
+    .spec-kv { display: grid; grid-template-columns: minmax(110px, 0.42fr) minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 2px 0; }
+    .spec-kv > .spec-k { color: var(--muted); font-size: 12px; }
+    .spec-kv > .spec-v { font-size: 13px; color: var(--ink); line-height: 1.45; }
+    .spec-sub-label { margin: 9px 0 2px; font-size: 12px; font-weight: 600; color: var(--ink); }
+    .dot-swatch { display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
+    .fact-range { font-family: var(--font-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .access-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+    .access-pill { font-family: var(--font-mono); font-size: 11px; padding: 2px 7px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); text-decoration: none; }
+    .access-pill:hover { border-color: var(--accent); color: var(--accent-ink); }
+    .map-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .matrix-more { display: inline-block; margin-top: 8px; font-size: 11px; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+    .compare-bullets { margin: 0; padding-inline-start: 1.15em; font-size: 12.5px; line-height: 1.5; }
+    .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+    .card-body .tag-row { gap: 4px; }
+    .tag { display: inline-flex; align-items: center; min-height: 25px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; }
+    .card-body .tag { min-height: 21px; padding: 2px 6px; font-size: 10px; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10.5px; }
+    .card-foot span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .catalog-list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+    .list-row { display: grid; grid-template-columns: 150px minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: var(--gap-md); align-items: center; padding: 18px 4px; border-bottom: 1px solid var(--line); }
+    .list-row:hover { background: color-mix(in oklch, var(--surface) 60%, transparent); }
+    .list-row h3 { font-size: 20px; }
+    .empty-state { padding: 64px 24px; text-align: center; border: 1px dashed var(--line); border-radius: var(--radius-lg); background: color-mix(in oklch, var(--surface) 55%, transparent); }
+    .empty-state h3 { margin-bottom: 8px; }
+    .empty-state p { max-width: 48ch; margin: 0 auto 20px; color: var(--muted); }
+
+    .matrix-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+    .matrix { width: 100%; min-width: 980px; border-collapse: separate; border-spacing: 0; }
+    .matrix th, .matrix td { padding: 14px; border-bottom: 1px solid var(--line); border-inline-end: 1px solid var(--line); text-align: start; vertical-align: top; }
+    .matrix th:last-child, .matrix td:last-child { border-inline-end: 0; }
+    .matrix thead th { position: sticky; top: 0; z-index: 1; background: var(--surface-2); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .matrix tbody th { width: 150px; background: color-mix(in oklch, var(--surface-2) 55%, var(--surface)); font-family: var(--font-display); font-size: 18px; }
+    .matrix-cell { display: flex; gap: 5px; flex-wrap: wrap; }
+    .matrix-link { display: inline-flex; align-items: center; min-height: 26px; padding: 3px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); font-size: 11px; }
+    .matrix-link:hover { border-color: var(--ink); background: var(--surface); }
+
+    .atlas-layout { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: var(--gap-lg); align-items: start; }
+    .atlas-sidebar { display: flex; flex-direction: column; gap: var(--gap-md); position: sticky; top: 92px; }
+    .panel { padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+    .panel h3 { margin-bottom: 12px; font-size: 20px; }
+    .coordinate-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .coordinate-form input, .coordinate-form select { width: 100%; min-height: 42px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--ink); }
+    .coordinate-form .full { grid-column: 1 / -1; }
+    .field-label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 12px; }
+    .coordinate-result { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow: auto; }
+    .coordinate-result a { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .coordinate-result a:hover { color: var(--accent-ink); }
+    .layer-list { display: flex; flex-direction: column; gap: 4px; max-height: 360px; overflow: auto; }
+    .layer-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+    .layer-item label { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; }
+    .layer-item input { accent-color: var(--ink); }
+    .layer-item small { color: var(--muted); font-family: var(--font-mono); font-size: 9px; }
+
+    .detail-hero { padding-block: clamp(30px, 4vw, 54px); border-bottom: 1px solid var(--line); }
+    .detail-title-row { display: flex; align-items: start; justify-content: space-between; gap: var(--gap-lg); }
+    .detail-title-row h1 { font-size: clamp(40px, 5vw, 68px); }
+    .detail-en { margin-top: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+    .detail-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .detail-summary { max-width: 70ch; margin-top: var(--gap-md); color: var(--muted); font-size: var(--fs-lead); }
+    .detail-tags { margin-top: var(--gap-md); }
+    .article-section { padding-block: clamp(24px, 3.2vw, 40px); border-bottom: 1px solid var(--line); }
+    .article-section:last-child { border-bottom: 0; }
+    .article-section h2 { margin-bottom: var(--gap-md); font-size: clamp(23px, 2.4vw, 30px); }
+    .article-section h3 { margin: 24px 0 10px; font-size: 20px; }
+    .article-section p { max-width: 74ch; }
+    .article-section p + p { margin-top: 12px; }
+    .fact-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .fact-table th, .fact-table td { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+    .fact-table th { width: 21%; padding-inline-end: 14px; color: var(--muted); font-weight: 500; }
+    .fact-table td { overflow-wrap: anywhere; }
+    .toc { position: sticky; top: 92px; display: flex; flex-direction: column; gap: 4px; }
+    .toc button { padding: 8px 10px; border: 0; border-inline-start: 1px solid var(--line); background: transparent; color: var(--muted); text-align: start; font-size: 13px; }
+    .toc a { display: block; margin-bottom: 8px; }
+    .toc button:hover { border-inline-start-color: var(--ink); color: var(--ink); }
+    .map-caption { display: flex; align-items: start; justify-content: space-between; gap: var(--gap-md); margin-top: 10px; color: var(--muted); font-size: 12px; }
+    .map-caption p { max-width: 70ch; }
+    .callout { padding: 16px 18px; border: 1px solid var(--line); border-inline-start: 3px solid var(--ink); border-radius: 0 var(--radius) var(--radius) 0; background: var(--surface); }
+    .callout strong { display: block; margin-bottom: 4px; }
+    .callout p { color: var(--muted); font-size: 14px; }
+    .step-list { counter-reset: step; display: grid; gap: 12px; }
+    .step-item { position: relative; padding: 18px 18px 18px 54px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .step-item::before { counter-increment: step; content: counter(step, decimal-leading-zero); position: absolute; inset-inline-start: 16px; top: 18px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    .step-item h3 { margin: 0 0 6px; font-size: 19px; }
+    .step-item p { color: var(--muted); font-size: 14px; }
+    .source-list { display: grid; gap: 10px; }
+    .source-item { display: flex; align-items: start; justify-content: space-between; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .source-item span { color: var(--muted); font-family: var(--font-mono); font-size: 12px; overflow-wrap: anywhere; }
+    .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .related-card { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .related-card:hover { border-color: var(--ink); }
+    .related-card h3 { font-size: 18px; }
+    .related-card p { margin-top: 6px; color: var(--muted); font-size: 12px; }
+
+    .compare-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: var(--gap-md); }
+    .compare-controls select { min-height: 42px; max-width: 280px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+    .compare-map { margin-bottom: var(--gap-lg); }
+    .compare-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+    .compare-table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 13px; }
+    .compare-table th, .compare-table td { padding: 13px 14px; border-bottom: 1px solid var(--line); border-inline-end: 1px solid var(--line); text-align: start; vertical-align: top; }
+    .compare-table th:first-child, .compare-table td:first-child { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--surface-2); min-width: 150px; }
+    .compare-table thead th { background: var(--surface-2); font-family: var(--font-display); font-size: 18px; }
+    .compare-table tbody th { color: var(--muted); font-weight: 500; }
+
+    .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-md); }
+    .guide-card { padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+    .guide-card h3 { margin-bottom: 10px; }
+    .guide-card p, .guide-card li { color: var(--muted); font-size: 14px; }
+    .code-block { position: relative; margin-top: 16px; padding: 16px; overflow-x: auto; border-radius: var(--radius); background: var(--chart); color: var(--chart-text); font-family: var(--font-mono); font-size: 12px; line-height: 1.65; }
+    .code-block pre { margin: 0; }
+    .code-copy { position: absolute; top: 8px; inset-inline-end: 8px; min-height: 28px; padding: 3px 8px; border: 1px solid var(--chart-grid); border-radius: 6px; background: var(--chart-2); color: var(--chart-text); font-size: 10px; }
+    .glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+    .glossary div { padding: 18px 20px; background: var(--surface); }
+    .glossary dt { font-family: var(--font-display); font-size: 18px; font-weight: 600; }
+    .glossary dd { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--gap-xl); align-items: start; }
+    .about-list { display: grid; gap: 12px; }
+    .about-item { padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .about-item h3 { margin-bottom: 6px; font-size: 20px; }
+    .about-item p { color: var(--muted); font-size: 14px; }
+    .source-group { border-bottom: 1px solid var(--line); }
+    .source-group summary { padding: 16px 0; cursor: pointer; font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+    .source-group .source-list { padding-bottom: 16px; }
+    .method-badge { display: inline-flex; align-items: center; min-height: 25px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+
+    .pagefoot { padding-block: var(--gap-xl); color: var(--muted); border-top: 1px solid var(--line); font-size: 13px; }
+    .pagefoot .row-between { align-items: start; }
+    .footer-brand { font-family: var(--font-display); font-size: 20px; color: var(--ink); }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-links a { display: inline-flex; align-items: center; min-height: 32px; }
+    .footer-links a:hover { color: var(--ink); }
+    .toast { position: fixed; inset-inline-end: 22px; bottom: 22px; z-index: 80; max-width: min(420px, calc(100vw - 44px)); padding: 12px 16px; border-radius: var(--radius); background: var(--ink); color: var(--surface); box-shadow: var(--shadow); font-size: 13px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 150ms ease, transform 150ms ease; }
+    .toast.is-visible { opacity: 1; transform: translateY(0); }
+    .route-enter { animation: route-enter 180ms ease both; }
+    @keyframes route-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .noscript { padding: 40px; text-align: center; }
+
+    @media (max-width: 1120px) {
+      .topnav nav { gap: 14px; }
+      .topnav nav a { font-size: 13px; }
+      .grid-hero { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+      .filter-groups { grid-template-columns: 1fr 1fr; }
+      .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .atlas-layout { grid-template-columns: minmax(0, 1fr) 310px; }
+    }
+    @media (max-width: 920px) {
+      .topnav-inner { min-height: 64px; }
+      .menu-toggle { display: inline-flex; }
+      .topnav nav {
+        position: fixed; inset: 64px 0 auto 0; display: none; flex-direction: column; align-items: stretch; gap: 0;
+        padding: 12px var(--gutter) 22px; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
+      }
+      .topnav nav.is-open { display: flex; }
+      .topnav nav a { padding: 13px 0; font-size: 16px; }
+      .topnav nav a[aria-current="page"]::after { display: none; }
+      .nav-search-label { display: none; }
+      .grid-hero, .grid-detail, .atlas-layout, .about-grid { grid-template-columns: minmax(0, 1fr); }
+      .grid-3, .grid-4, .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .band-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .question-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-cell:nth-child(3) { border-inline-start: 0; border-top: 1px solid var(--line); }
+      .stat-cell:nth-child(4) { border-top: 1px solid var(--line); }
+      .atlas-sidebar, .toc { position: static; }
+      .toc { flex-direction: row; flex-wrap: wrap; }
+      .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .grid-2, .grid-3, .grid-4, .guide-grid, .glossary { grid-template-columns: 1fr; }
+      .catalog-grid, .question-grid, .related-grid { grid-template-columns: 1fr; }
+      .band-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section-head { align-items: start; flex-direction: column; }
+      .search-row { grid-template-columns: minmax(0, 1fr); }
+      .sort-controls { width: 100%; }
+      .sort-controls select { flex: 1 1 0; max-width: none; min-width: 0; }
+      .filter-groups { grid-template-columns: 1fr; }
+      .list-row { grid-template-columns: 1fr auto; }
+      .list-row .list-band { grid-column: 1 / -1; }
+      .detail-title-row { flex-direction: column; }
+      .detail-actions { justify-content: flex-start; }
+      .map-caption { flex-direction: column; }
+      .sky-map .map-label, .zoom-map .zoom-label { display: none; }
+      .stat-cell { padding: 18px 14px; }
+      .hero-actions .btn { flex: 1 1 auto; }
+    }
+    @media (max-width: 430px) {
+      .brand-sub { display: none; }
+      .brand-name { font-size: 19px; }
+      .band-grid { grid-template-columns: 1fr; }
+      .stat-strip { grid-template-columns: 1fr; }
+      .stat-cell + .stat-cell { border-inline-start: 0; border-top: 1px solid var(--line); }
+      .console-head, .console-readout { padding-inline: 12px; }
+      .console-layers { padding-inline: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+    @media print {
+      .topnav, .pagefoot, .detail-actions, .toc, .toast, .btn { display: none !important; }
+      body { background: #fff; color: #111; }
+      .container { max-width: none; padding: 0; }
+      .grid-detail { grid-template-columns: minmax(0, 1fr); }
+      .map-console { box-shadow: none; }
+    }
+  
+    .adql-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 14px; margin: 12px 0 14px; }
+    .adql-meta-item { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); font-size: 13.5px; }
+    .adql-meta-item .micro { display: block; margin-bottom: 4px; color: var(--muted); }
+    .adql-meta-item .mono { overflow-wrap: anywhere; word-break: break-word; }
+    .guide-card { min-width: 0; }
+    .adql-code-wrap pre { white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
+    .adql-dialects { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 12px; }
+    .adql-dialect-box { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); }
+    .adql-dialect-box h4 { margin: 0 0 6px; font-size: 15px; }
+    .grid-detail > *, .atlas-layout > *, .about-grid > * { min-width: 0; }
+    .article-section p .mono { overflow-wrap: anywhere; word-break: break-word; }
+    .search-field, .sort-controls { min-width: 0; }
+    /* Round 6 (2026-12-23) narrow-viewport hardening: break plain-text URLs/long tokens in prose
+       and lists (anywhere shrinks intrinsic min-content size for CSS grid/flex tracks too). */
+    .step-list { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+    .step-item { min-width: 0; }
+    .step-item p, .step-item h3, .callout li, .callout p, .article-section li, .article-section p, .article-section h3, .article-section h4 { overflow-wrap: anywhere; }
+    .detail-title-row > * { min-width: 0; }
+    .detail-title-row h1, .detail-en { overflow-wrap: anywhere; }
+    @media (max-width: 560px) {
+      .detail-title-row h1 { font-size: clamp(26px, 9vw, 40px); }
+      .step-item { padding: 14px 14px 14px 46px; }
+      .step-item::before { inset-inline-start: 13px; top: 14px; }
+    }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"></path><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"></path></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"></path></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h4"></path></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16M4 8h8M12 16h8"></path></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><rect x="14" y="14" width="6" height="6" rx="1"></rect></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7h.01"></path></symbol>
+    <symbol id="i-sort-asc" viewBox="0 0 24 24"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"></path></symbol>
+    <symbol id="i-sort-desc" viewBox="0 0 24 24"><path d="M8 20V4M4 16l4 4 4-4M16 4v16M12 8l4-4 4 4"></path></symbol>
+  </svg>
+
+  <header class="topnav" data-od-id="topnav">
+    <div class="container topnav-inner">
+      <a class="brand" href="#/" aria-label="巡天图谱首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <ellipse cx="20" cy="20" rx="17" ry="9" fill="none" stroke="currentColor" stroke-width="1.4"></ellipse>
+          <ellipse cx="20" cy="20" rx="9" ry="17" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".55"></ellipse>
+          <path d="M3 20h34M20 3v34" stroke="currentColor" stroke-width=".8" opacity=".35"></path>
+          <circle cx="20" cy="20" r="2.2" fill="currentColor"></circle>
+        </svg>
+        <span><span class="brand-name">巡天图谱</span><span class="brand-sub">Sky Survey Atlas</span></span>
+      </a>
+      <nav id="primary-nav" aria-label="主导航">
+        <a href="#/atlas" data-nav="atlas">覆盖图谱</a>
+        <a href="#/catalog" data-nav="catalog">数据目录</a>
+        <a href="#/matrix" data-nav="matrix">巡天矩阵</a>
+        <a href="#/questions" data-nav="questions">科研问题</a>
+        <a href="#/guide" data-nav="guide">上手指南</a>
+        <a href="#/about" data-nav="about">来源与标准</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-small" href="#/catalog" data-focus-search aria-label="搜索巡天目录">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><span class="nav-search-label">搜索</span>
+        </a>
+        <button class="btn btn-secondary btn-small icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="打开导航菜单">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1"></main>
+
+  <footer class="pagefoot" data-od-id="footer">
+    <div class="container row-between">
+      <div class="stack" style="gap:4px">
+        <span class="footer-brand">巡天图谱</span>
+        <span>公开巡天数据目录 · 更新于 <span class="mono">__UPDATED__</span></span>
+      </div>
+      <div class="stack" style="gap:10px; align-items:flex-end">
+        <div class="footer-links">
+          <a href="#/catalog">数据目录</a><a href="#/atlas">覆盖图谱</a><a href="#/guide">上手指南</a><a href="#/about">收录标准</a>
+        </div>
+        <span class="micro">Coverage ≠ sensitivity ≠ completeness</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">巡天图谱需要启用 JavaScript 才能显示交互式目录与覆盖图。</div></noscript>
+  <script>
+    const SURVEYS = __SURVEYS_JSON__;
+    const FOOTPRINTS = __FOOTPRINTS_JSON__;
+    const META = __META_JSON__;
+
+    const BAND_META = {
+      optical: { label: "光学", color: "var(--band-optical)" },
+      "near-ir": { label: "近红外", color: "var(--band-near-ir)" },
+      "mid-ir": { label: "中红外", color: "var(--band-mid-ir)" },
+      "far-ir": { label: "远红外", color: "var(--band-far-ir)" },
+      uv: { label: "紫外", color: "var(--band-uv)" },
+      "x-ray": { label: "X 射线", color: "var(--band-x-ray)" },
+      "gamma-ray": { label: "伽马射线", color: "var(--band-gamma-ray)" },
+      radio: { label: "射电", color: "var(--band-radio)" },
+      "mm-submm": { label: "毫米/亚毫米", color: "var(--band-mm-submm)" },
+      cmb: { label: "CMB/微波", color: "var(--band-cmb)" }
+    };
+    const TYPE_META = {
+      imaging: "图像", photometry: "测光", spectroscopy: "光谱", astrometry: "天体测量",
+      "time-domain": "时域", events: "事件/光子", hi: "中性氢", polarization: "偏振", ifu: "积分场"
+    };
+    const STATUS_META = { completed: "已完成", ongoing: "持续观测", archive: "档案", partial: "部分公开", planned: "计划中" };
+    const METHOD_META = {
+      "official-moc": "官方 MOC", "official-footprint": "官方 footprint", "official-boundary": "官方边界重绘",
+      "catalog-derived": "目录分布", "official-image": "官方覆盖图", "nominal-allsky": "名义全天", "archive-geometry": "档案几何",
+      "planned-footprint": "计划 footprint"
+    };
+    const COVERAGE_META = { "all-sky": "全天/近全天", "wide-field": "大片天区", fields: "离散场/样本", pointed: "点源/指向目录" };
+
+    const main = document.getElementById("main-content");
+    const toast = document.getElementById("toast");
+    const publishedSurveys = SURVEYS.filter((survey) => survey.publicationState !== "draft");
+    const draftSurveys = SURVEYS.filter((survey) => survey.publicationState === "draft");
+    const surveyById = new Map(SURVEYS.map((survey) => [survey.id, survey]));
+    const footprintCache = new Map();
+    let toastTimer = null;
+    let homeBands = [];
+    let atlasBands = [];
+    let atlasSelected = new Set();
+    let atlasMarker = null;
+    let catalogState = { q: "", bands: [], types: [], statuses: [], coverage: [], sort: "name", dir: "asc", view: "cards" };
+    const CATALOG_SORTS = new Set(["name", "band", "status", "coverage"]);
+    const NAME_COLLATOR = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+    let compareIds = loadCompare();
+
+    function esc(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    }
+    function unique(values) { return [...new Set(values.filter(Boolean))]; }
+    function displayName(survey) { return survey.shortName || survey.name || survey.nameZh || survey.id; }
+    function secondaryName(survey) {
+      const parts = [survey.nameZh];
+      if (survey.name && survey.name !== displayName(survey)) parts.push(survey.name);
+      return parts.filter(Boolean).join(" · ");
+    }
+    function compareSurveyNames(a, b) {
+      return NAME_COLLATOR.compare(displayName(a), displayName(b)) || a.id.localeCompare(b.id);
+    }
+    function bandsOf(survey) {
+      const value = survey.bandGroup;
+      return Array.isArray(value) ? value : value ? [value] : [];
+    }
+    function typesOf(survey) {
+      const value = survey.dataCategories;
+      return Array.isArray(value) ? value : value ? [value] : [];
+    }
+    function coverageGroup(survey) {
+      // Driven by explicit curated regionType; never regex-scan Chinese free-text coverage.
+      if (survey.regionType && COVERAGE_META[survey.regionType]) return survey.regionType;
+      const cc = String(survey.coverageClass || "").toLowerCase();
+      if (/^(near-)?all-sky|^all sky/.test(cc)) return "all-sky";
+      if (/^pointed|^point.source/.test(cc)) return "pointed";
+      if (/discrete|sample|selected.*fields|^fields/.test(cc) && !/wide field/.test(cc)) return "fields";
+      return "wide-field";
+    }
+    function bandColor(survey) {
+      const band = bandsOf(survey)[0];
+      return BAND_META[band]?.color || "var(--chart-text)";
+    }
+    function bandLabel(survey) {
+      return bandsOf(survey).map((band) => BAND_META[band]?.label || band).join(" / ") || survey.band || "波段待核";
+    }
+    function methodLabel(survey) {
+      return METHOD_META[survey.mapPrecision] || METHOD_META[survey.mapMethod] || survey.mapMethod || "覆盖图";
+    }
+    function sourceUrls(survey) { return unique([...(survey.sources || []), ...(survey.access || [])]); }
+    function mapUrls(survey) {
+      const values = Array.isArray(survey.mapSource) ? survey.mapSource : survey.mapSource ? [survey.mapSource] : [];
+      return unique([...values, ...(survey.access || [])]);
+    }
+    function formatValue(value) {
+      if (value === null || value === undefined || value === "") return "待核";
+      if (Array.isArray(value)) return value.map(formatValue).join("；");
+      if (typeof value === "object") return Object.entries(value).map(([key, item]) => `${prettySpecKey(key)}：${formatValue(item)}`).join("；");
+      return String(value);
+    }
+    const PRETTY_SPEC_KEYS = {
+      combined_nm: "综合波长范围", stack_5sigma_mag: "叠加图 5σ 极限星等", psf_5sigma_mag: "PSF 5σ 极限星等",
+      auto_5sigma_mag: "AUTO 孔径 5σ 极限星等", DR3_psf_5sigma_mag: "DR3 PSF 5σ 极限星等",
+      DR3_auto_5sigma_mag: "DR3 孔径 5σ 极限星等", DR2_psf_5sigma_mag: "DR2 PSF 5σ 极限星等",
+      median_seeing_arcsec: "中值视宁度 (FWHM)", seeing_fwhm_arcsec: "视宁度 FWHM", DECam_pixel_arcsec: "DECam 像素尺度",
+      HSC_pixel_arcsec: "HSC 像素尺度", pixel_scale_arcsec: "像素尺度", pixel_arcsec: "像素尺度",
+      imaging_arcsec: "成像空间分辨率 (FWHM)", R_approx: "光谱分辨率 R", low_R: "低分辨光谱 R",
+      medium_R: "中分辨光谱 R", BOSS_R: "BOSS 光谱 R", APOGEE_R: "APOGEE 光谱 R",
+      mean_nm: "平均中心波长", imaging_ugriz_mean_nm: "ugriz 中心波长",
+      BOSS_optical_nm: "BOSS 光学波长范围", APOGEE_H_um: "APOGEE H 波段波长范围",
+      "5sigma_mag_grizY": "5σ 极限星等 (grizY)", "ugriz_5sigma_mag": "ugriz 5σ 极限星等",
+      "median_depth_95th_percentile_mag": "中值 95% 深度 (mag)", DR1_median_depth_95th_percentile_mag: "DR1 中值 95% 深度 (mag)",
+      DR1_median_depth_10sigma_mag: "DR1 中值 10σ 深度 (mag)", PSF_5sigma_mag: "PSF 5σ 极限星等",
+      limiting_magnitude: "极限星等", band_coverage: "波段覆盖", depth_note: "深度口径说明",
+      imaging_bands: "成像波段", ground_photometry: "地面测光波段", psf_note: "像质说明",
+      fwhm_median_flag1_arcsec: "中值 seeing（flag=1 IFU，″）", fluxlimit_4600: "4600 Å 50% 完备度流量极限",
+      median_depth_10sigma_mag: "中值 10σ 深度 (mag)",
+    };
+    const FILTER_COLORS = {
+      u: "#5b8def", U: "#5b8def", g: "#3aa981", r: "#d76b57", i: "#c04d5c", z: "#9a5fb0", y: "#8f5b86", Y: "#8f5b86",
+      V: "#4fae62", R: "#d1493f", I: "#9b3a4a", J: "#c9823b", H: "#a8642c", Ks: "#8a4c1f", K: "#8a4c1f",
+      FUV: "#4f7df0", NUV: "#7c68d8", W1: "#5b9bd5", W2: "#4aa37a", W3: "#d98c3a", W4: "#c9563c",
+    };
+    function prettySpecKey(key) {
+      const raw = String(key ?? "");
+      if (!raw) return "";
+      if (PRETTY_SPEC_KEYS[raw]) return PRETTY_SPEC_KEYS[raw];
+      if (/[一-鿿]/.test(raw)) return raw;
+      return raw.replace(/5sigma/gi, "5σ")
+        .replace(/psf/gi, "PSF").replace(/fwhm/gi, "FWHM")
+        .replace(/_nm\b/g, " (nm)").replace(/_um\b/g, " (µm)").replace(/_arcsec\b/g, " (″)").replace(/_mag\b/g, " (mag)")
+        .replace(/_/g, " ");
+    }
+    function unitForKey(key) {
+      const k = String(key || "");
+      if (/μJy|µJy|uJy/i.test(k)) return "μJy";
+      if (/mJy/i.test(k)) return "mJy";
+      if (/(?:^|[^A-Za-z])Jy(?:$|[^A-Za-z])/.test(k)) return "Jy";
+      if (/μK|µK|uK/i.test(k)) return "μK";
+      if (/mK/i.test(k)) return "mK";
+      if (/nm/i.test(k)) return "nm";
+      if (/um|µm/i.test(k)) return "µm";
+      if (/kev/i.test(k)) return "keV";
+      if (/mev/i.test(k)) return "MeV";
+      if (/gev/i.test(k)) return "GeV";
+      if (/ghz/i.test(k)) return "GHz";
+      if (/mhz/i.test(k)) return "MHz";
+      if (/arcsec|seeing|fwhm|pixel.*arc|视宁度|像素尺度/i.test(k)) return "″";
+      if (/mag|星等|深度.*mag/i.test(k)) return "";
+      return "";
+    }
+    function formatInlineSpec(val, keyHint = "") {
+      const unit = unitForKey(keyHint);
+      if (val === null || val === undefined || val === "") return "未单列";
+      if (typeof val === "number") return unit && unit !== "mag" && !String(val).includes(unit) ? `${val} ${unit}` : String(val);
+      if (Array.isArray(val)) {
+        const numsOnly = val.every((v) => typeof v === "number" || (typeof v === "string" && v.trim() !== "" && Number.isFinite(Number(v))));
+        if (numsOnly && val.length === 2 && Number(val[1]) > Number(val[0])) {
+          const range = `${val[0]}–${val[1]}`;
+          return unit && !range.includes(unit) ? `${range} ${unit}` : range;
+        }
+        const joined = val.map((v) => formatInlineSpec(v, keyHint)).join(" / ");
+        return unit && numsOnly && val.length > 0 ? `${joined} ${unit}` : joined;
+      }
+      return String(val);
+    }
+    function isFlatBandMap(obj) {
+      const entries = Object.entries(obj);
+      if (!entries.length || entries.length > 24) return false;
+      return entries.every(([k, v]) => k.length <= 10 && (typeof v === "number" || (typeof v === "string" && v.length <= 22 && /^[-+~≈\d\.]/.test(v))));
+    }
+    function isMetaSpecKey(key) {
+      const k = String(key || "");
+      return /(口径说明|深度口径$|深度口径说明|分辨率说明|极限星等说明|极限说明|拥挤.*说明|版本说明|角分辨率说明|像素与分辨率$|说明$|^口径$|^备注$|note$|^原有口径$|caveat|limitation_note)/i.test(k);
+    }
+    function specEntryPriority(key, value) {
+      const k = String(key || "");
+      if (isMetaSpecKey(k)) return 1000;
+      let p = 0;
+      if (value && typeof value === "object" && !Array.isArray(value) && isFlatBandMap(value)) p -= 8;
+      if (/5\s*σ|5sigma|5-sigma/i.test(k)) p -= 6;
+      if (/极限星等|limiting|PSF|灵敏度|flux.?limit|fluxlimit|流量极限|rms|噪声/i.test(k)) p -= 4;
+      if (/选源|完备|SNR|S\/N|信噪比/i.test(k)) p -= 2;
+      if (/参考|对照/.test(k)) p += 3;
+      return p;
+    }
+    function cleanInlineText(s, maxLen = 46) {
+      let t = String(s ?? "").replace(/\s+/g, " ").trim();
+      if (t.length <= maxLen) return t;
+      const cutChars = ["；", ";", "（", "(", "，"];
+      for (const c of cutChars) {
+        const idx = t.indexOf(c);
+        if (idx >= 8 && idx <= maxLen) { t = t.slice(0, idx).trim(); break; }
+      }
+      if (t.length <= maxLen) return t;
+      let head = t.slice(0, Math.max(8, maxLen - 1));
+      if (/[A-Za-z0-9.\-]$/.test(head) && /[A-Za-z0-9]/.test(t[head.length] || "")) {
+        head = head.replace(/[A-Za-z0-9.\-]+$/, "").trim();
+      }
+      return (head || t.slice(0, maxLen - 1)) + "…";
+    }
+    function shortSpecLabel(key) {
+      let label = String(key || "").replace(/[（(][^）)]*[）)]/g, " ").replace(/\s+/g, " ").trim();
+      label = label.replace(/^(?:官方\s*Datalab\s*|Datalab\s*官方\s*|Datalab\s*)/i, "");
+      if (label.length > 16) {
+        const s = label.slice(0, 16);
+        const sp = s.lastIndexOf(" ");
+        label = (sp >= 9 ? s.slice(0, sp) : s.slice(0, 15)) + "…";
+      }
+      return prettySpecKey(label);
+    }
+    function formatBandMapInline(mapObj, keyHint = "") {
+      const entries = Object.entries(mapObj || {});
+      const shown = entries.slice(0, 6).map(([kk, vv]) => `${kk}=${formatInlineSpec(vv, kk)}`).join(" · ");
+      const more = entries.length > 6 ? ` 等${entries.length}波段` : "";
+      const unit = unitForKey(keyHint);
+      const valsLookMag = entries.length > 0 && entries.every(([, v]) => typeof v === "number" && v > 3 && v < 40)
+        && /mag|星等|深度|magnitude|psf/i.test(keyHint) && !/mJy|μJy|µJy|uJy|flux|流量/i.test(keyHint);
+      const unitEsc = unit ? unit.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") : "";
+      const alreadyHasUnit = unit ? new RegExp(unitEsc + "(?![A-Za-z])").test(shown) : false;
+      const alreadyMag = /mag\b|星等/i.test(shown);
+      const suffix = (unit && !alreadyHasUnit) ? ` ${unit}` : (!unit && valsLookMag && !alreadyMag ? " mag" : "");
+      return `${shown}${more}${suffix}`;
+    }
+    function formatHeadlineValue(v, k) {
+      if (v === null || v === undefined || v === "") return "";
+      if (typeof v === "number") {
+        const u = unitForKey(k);
+        return `${v}${u ? " " + u : ""}`;
+      }
+      if (Array.isArray(v)) return cleanInlineText(formatInlineSpec(v, k), 40);
+      if (typeof v === "object") {
+        if (isFlatBandMap(v)) return formatBandMapInline(v, k);
+        const entries = Object.entries(v);
+        if (!entries.length) return "";
+        // Show up to 3 sub-entries concisely
+        const sub = entries.slice(0, 3).map(([kk, vv]) => `${kk}=${formatInlineSpec(vv, kk)}`).join(" · ");
+        return cleanInlineText(sub + (entries.length > 3 ? " …" : ""), 44);
+      }
+      return cleanInlineText(v, 44);
+    }
+    function pickHeadlineEntry(obj, isDepth) {
+      if (!obj || typeof obj !== "object" || Array.isArray(obj)) return null;
+      const cands = [];
+      for (const [k, v] of Object.entries(obj)) {
+        if (isMetaSpecKey(k)) continue;
+        let score = isDepth ? specEntryPriority(k, v) * -1 : 0;
+        if (!isDepth) {
+          score = 0;
+          if (/R\b|光谱分辨率|resolving/i.test(k)) score += 8;
+          if (/seeing|FWHM|角分辨率|角分辨/i.test(k)) score += 6;
+          if (/像素|pixel/i.test(k)) score -= 2;
+          if (/仪器|波段|设施|望远镜|telescope|instrument/i.test(k) && typeof v === "string" && v.length > 30) score -= 8;
+          if (isFlatBandMap(v)) score += 3;
+          if (typeof v === "number") score += 2;
+        }
+        cands.push({ k, v, score });
+      }
+      cands.sort((a, b) => b.score - a.score);
+      return cands.length ? cands[0] : null;
+    }
+    function renderSpecHtml(value, keyHint = "", compact = false) {
+      if (value === null || value === undefined || value === "" || (typeof value === "object" && !Array.isArray(value) && Object.keys(value).length === 0)) {
+        return `<span class="spec-muted">未单列（见覆盖范围与官方说明）</span>`;
+      }
+      if (typeof value !== "object") {
+        const s = String(value);
+        if (typeof value === "string" && s.length > (compact ? 90 : 55) && !/^\d/.test(s)) {
+          return `<p class="spec-text">${esc(compact ? cleanInlineText(s, 140) : s)}</p>`;
+        }
+        return `<span class="fact-range">${esc(formatInlineSpec(value, keyHint))}</span>`;
+      }
+      if (Array.isArray(value)) {
+        return `<span class="fact-range">${esc(formatInlineSpec(value, keyHint))}</span>`;
+      }
+      let entries = Object.entries(value);
+      if (compact) {
+        // Compact mode (compare table): top quantitative entries rendered inline so columns align
+        const filtered = entries.filter(([k]) => !isMetaSpecKey(k));
+        filtered.sort((a, b) => specEntryPriority(a[0], a[1]) - specEntryPriority(b[0], b[1]));
+        const top = filtered.slice(0, 3);
+        if (!top.length) return `<span class="spec-muted">详见项目页</span>`;
+        return `<div class="spec-kv-list">${top.map(([k, v]) => {
+          const valHtml = (v && typeof v === "object" && !Array.isArray(v))
+            ? esc(formatBandMapInline(v, k))
+            : `<span class="${typeof v === "string" && v.length > 50 ? "spec-text" : "fact-range"}" style="font-size:12.5px">${esc(cleanInlineText(formatInlineSpec(v, k), 95))}</span>`;
+          return `<div class="spec-kv" style="grid-template-columns:minmax(90px,0.45fr) minmax(0,1fr);padding:3px 0"><span class="spec-k">${esc(prettySpecKey(k).slice(0, 28))}</span><span class="spec-v">${valHtml}</span></div>`;
+        }).join("")}</div>`;
+      }
+      // Normal detail mode: keep quantitative entries first (band grids up front), push meta notes to bottom
+      const nonMeta = entries.filter(([k]) => !isMetaSpecKey(k));
+      const meta = entries.filter(([k]) => isMetaSpecKey(k));
+      nonMeta.sort((a, b) => {
+        const af = isFlatBandMap(a[1]) ? 0 : 1;
+        const bf = isFlatBandMap(b[1]) ? 0 : 1;
+        return af - bf;
+      });
+      let html = "";
+      if (isFlatBandMap(value)) {
+        const list = entries.slice(0, 16);
+        return `<div class="spec-grid">${list.map(([k, v]) => `<div class="spec-cell"><span class="spec-k">${FILTER_COLORS[k] ? `<span class="dot-swatch" style="background:${FILTER_COLORS[k]}"></span>` : ""}${esc(k)}</span><span class="spec-v">${esc(formatInlineSpec(v, keyHint))}</span></div>`).join("")}</div>`;
+      }
+      const scalarRows = [];
+      const complexRows = [];
+      for (const [k, v] of nonMeta) {
+        const isScalar = v === null || typeof v !== "object";
+        const isLongStr = typeof v === "string" && v.length > 42;
+        if (isScalar && !isLongStr) scalarRows.push([k, v]);
+        else complexRows.push([k, v]);
+      }
+      if (scalarRows.length) {
+        html += `<div class="spec-kv-list">${scalarRows.map(([k, v]) => `<div class="spec-kv"><span class="spec-k">${esc(prettySpecKey(k))}</span><span class="spec-v">${esc(formatInlineSpec(v, k))}</span></div>`).join("")}</div>`;
+      }
+      for (const [k, v] of complexRows) {
+        html += `<div class="spec-sub-label">${esc(prettySpecKey(k))}</div>`;
+        if (typeof v === "string") html += `<p class="spec-text" style="font-size:12.5px">${esc(v)}</p>`;
+        else html += renderSpecHtml(v, k, false);
+      }
+      for (const [k, v] of meta) {
+        const mv = typeof v === "string" ? v : formatValue(v);
+        const line = mv.length > 24 || Object.keys(value).length === 1 ? `${k.replace(/[:：]$/, "")}：${mv}` : mv;
+        html += `<p class="spec-muted" style="margin-top:6px">${esc(line)}</p>`;
+      }
+      return html;
+    }
+    function headlineSpecText(survey) {
+      // Computed live from structured depth/resolution so headlines never truncate mid-key and match CSV export
+      const d = survey.depth;
+      if (d && typeof d === "object" && !Array.isArray(d)) {
+        const best = pickHeadlineEntry(d, true);
+        if (best && best.score > 0) {
+          const vtxt = formatHeadlineValue(best.v, best.k);
+          if (vtxt) return cleanInlineText(`${shortSpecLabel(best.k)}: ${vtxt}`, 62);
+        }
+        // Any non-meta entry with useful text
+        const anyNonMeta = Object.entries(d).find(([k, v]) => !isMetaSpecKey(k) && typeof v === "string" && v.length >= 4 && !/^(见|详见)/.test(v));
+        if (anyNonMeta) return cleanInlineText(`${shortSpecLabel(anyNonMeta[0])}: ${formatHeadlineValue(anyNonMeta[1], anyNonMeta[0])}`, 62);
+        const onlyVal = Object.values(d)[0];
+        if (typeof onlyVal === "string" && onlyVal.length > 6) return cleanInlineText(onlyVal, 62);
+      } else if (typeof d === "string" && d.trim()) {
+        return cleanInlineText(d, 62);
+      }
+      // Resolution fallback (for spectroscopic surveys with no single photometric depth)
+      const r = survey.resolution;
+      if (r && typeof r === "object") {
+        const bestR = pickHeadlineEntry(r, false);
+        if (bestR) {
+          const vt = formatHeadlineValue(bestR.v, bestR.k);
+          if (vt) return cleanInlineText(`${shortSpecLabel(bestR.k)}: ${vt}`, 60);
+        }
+      } else if (typeof r === "string" && r.trim()) {
+        return cleanInlineText(r, 60);
+      }
+      return "参数详情见项目页";
+    }
+function tapBrowserUrl(tap) {
+      if (!tap || !tap.endpoint) return "";
+      const ep = String(tap.endpoint).replace(/\/+$/, "");
+      if (tap.service === "xamin") return "https://heasarc.gsfc.nasa.gov/xamin/";
+      if (tap.service === "nea_custom") return ep + "/capabilities";
+      return ep;
+    }
+    function accessModeBadges(survey) {
+      const tags = [];
+      const push = (label, url) => { if (!tags.some((t) => t.label === label)) tags.push({ label, url }); };
+      if (survey.tap && survey.tap.endpoint) push("TAP / ADQL", tapBrowserUrl(survey.tap));
+      for (const url of survey.access || []) {
+        const u = String(url);
+        if (/\/tap\b|\/TAP\b/i.test(u)) push("TAP / ADQL", u);
+        else if (/\/sia\b/i.test(u)) push("SIA 图像", u);
+        else if (/MocServer/i.test(u)) push("MOC 服务", u);
+        else if (/data-explorer/i.test(u)) push("表浏览器", u);
+        else if (/viz-bin|vizier/i.test(u)) push("VizieR", u);
+      }
+      for (const url of (survey.access || []).slice(0, 2)) push("官方入口", url);
+      return `<div class="access-pills">${tags.slice(0, 4).map((t) => `<a class="access-pill" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.label)} ↗</a>`).join("")}</div>`;
+    }
+    function galToEquat(l, b) {
+      // Exact transpose inverse of equatToGalactic (gal_to_icrs_matrix from prepare_footprints.py)
+      const lRad = l * DEG, bRad = b * DEG;
+      const cb = Math.cos(bRad);
+      const xg = cb * Math.cos(lRad), yg = cb * Math.sin(lRad), zg = Math.sin(bRad);
+      const x = -0.0548756577125922 * xg + 0.4941094371927267 * yg - 0.8676661375596585 * zg;
+      const y = -0.873437051955616 * xg - 0.4448297212232957 * yg - 0.1980763372730006 * zg;
+      const z = -0.4838350736167157 * xg + 0.7469821839866677 * yg + 0.4559838136873021 * zg;
+      let ra = Math.atan2(y, x) * RAD;
+      if (ra < 0) ra += 360;
+      return [ra, Math.asin(clamp(z, -1, 1)) * RAD];
+    }
+    function sourceHost(url) {
+      try { return new URL(url).hostname.replace(/^www\./, ""); }
+      catch { return url; }
+    }
+    function sourceTitle(url) {
+      try {
+        const parsed = new URL(url);
+        const parts = parsed.pathname.split("/").filter(Boolean);
+        return parts.length ? decodeURIComponent(parts[parts.length - 1]).replace(/[-_]/g, " ") : parsed.hostname;
+      } catch { return url; }
+    }
+    function icon(name, className = "icon") { return `<svg class="${className}" aria-hidden="true"><use href="#i-${name}"></use></svg>`; }
+    function external(url, label) { return `<a class="external-link text-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label || sourceHost(url))}${icon("external")}</a>`; }
+    function toastMessage(message) {
+      toast.textContent = message;
+      toast.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 3600);
+    }
+    function loadCompare() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("sky-survey-atlas:compare") || "[]");
+        return Array.isArray(saved) ? saved.filter((id) => surveyById.has(id)).slice(0, 4) : [];
+      } catch { return []; }
+    }
+    function saveCompare() {
+      try { localStorage.setItem("sky-survey-atlas:compare", JSON.stringify(compareIds)); } catch { /* file:// may deny storage */ }
+    }
+    function compareHref(ids = compareIds) { return `#/compare${ids.length ? `?ids=${ids.join(",")}` : ""}`; }
+
+    const DEG = Math.PI / 180;
+    const RAD = 180 / Math.PI;
+    function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
+    function signedLongitude(lon) {
+      return ((lon + 180) % 360 + 360) % 360 - 180;
+    }
+    function mapLongitude(lon) {
+      // Wrap into [-180, 180), but keep positive 180 on the right map edge.
+      const l = ((lon + 180) % 360 + 360) % 360 - 180;
+      return l === -180 && lon > 0 ? 180 : l;
+    }
+    function projectMollweide(lon, lat) {
+      const phi = clamp(lat, -90, 90) * DEG;
+      const lambda = mapLongitude(lon) * DEG;
+      let theta = phi;
+      if (Math.abs(phi) < Math.PI / 2 - 1e-8) {
+        for (let i = 0; i < 12; i += 1) {
+          const numerator = 2 * theta + Math.sin(2 * theta) - Math.PI * Math.sin(phi);
+          const denominator = 2 + 2 * Math.cos(2 * theta);
+          if (Math.abs(denominator) < 1e-10) break;
+          const delta = numerator / denominator;
+          theta -= delta;
+          if (Math.abs(delta) < 1e-10) break;
+        }
+      } else {
+        theta = Math.sign(phi) * Math.PI / 2;
+      }
+      return [500 + (lambda / Math.PI) * 500 * Math.cos(theta), 250 - (Math.sin(theta) / Math.SQRT2) * 250];
+    }
+    function unprojectMollweide(x, y) {
+      const nx = (x - 500) / 500;
+      const ny = (250 - y) / 250;
+      const theta = Math.asin(clamp(ny * Math.SQRT2, -1, 1));
+      const sinPhi = (2 * theta + Math.sin(2 * theta)) / Math.PI;
+      const phi = Math.asin(clamp(sinPhi, -1, 1));
+      const cosTheta = Math.cos(theta);
+      const lambda = Math.abs(cosTheta) < 1e-8 ? 0 : Math.PI * nx / cosTheta;
+      let lon = lambda * RAD;
+      lon = ((lon % 360) + 360) % 360;
+      return [lon, phi * RAD];
+    }
+    function equatToGalactic(ra, dec) {
+      const a = ra * DEG;
+      const d = dec * DEG;
+      const x = Math.cos(d) * Math.cos(a);
+      const y = Math.cos(d) * Math.sin(a);
+      const z = Math.sin(d);
+      const xg = -0.0548756577125922 * x - 0.873437051955616 * y - 0.4838350736167157 * z;
+      const yg = 0.4941094371927267 * x - 0.4448297212232957 * y + 0.7469821839866677 * z;
+      const zg = -0.8676661375596585 * x - 0.1980763372730006 * y + 0.4559838136873021 * z;
+      return [((Math.atan2(yg, xg) * RAD) + 360) % 360, Math.asin(clamp(zg, -1, 1)) * RAD];
+    }
+    function destinationPoint(lon, lat, bearing, distance) {
+      const l1 = lon * DEG;
+      const b1 = lat * DEG;
+      const br = bearing * DEG;
+      const dr = distance * DEG;
+      const b2 = Math.asin(Math.sin(b1) * Math.cos(dr) + Math.cos(b1) * Math.sin(dr) * Math.cos(br));
+      const l2 = l1 + Math.atan2(Math.sin(br) * Math.sin(dr) * Math.cos(b1), Math.cos(dr) - Math.sin(b1) * Math.sin(b2));
+      return [((l2 * RAD) + 360) % 360, b2 * RAD];
+    }
+    function angularDistance(lon1, lat1, lon2, lat2) {
+      const l1 = lon1 * DEG, b1 = lat1 * DEG, l2 = lon2 * DEG, b2 = lat2 * DEG;
+      const value = Math.sin(b1) * Math.sin(b2) + Math.cos(b1) * Math.cos(b2) * Math.cos(l1 - l2);
+      return Math.acos(clamp(value, -1, 1)) * RAD;
+    }
+    function sphVec(lon, lat) {
+      const l = lon * DEG, b = lat * DEG, cb = Math.cos(b);
+      return [cb * Math.cos(l), cb * Math.sin(l), Math.sin(b)];
+    }
+    function sphericalContainsPoint(points, targetLon, targetLat) {
+      const p = sphVec(targetLon, targetLat);
+      let sum = 0;
+      for (let i = 0, j = points.length - 1; i < points.length; j = i, i += 1) {
+        const a = sphVec(points[j][0], points[j][1]);
+        const b = sphVec(points[i][0], points[i][1]);
+        const da = a[0] * p[0] + a[1] * p[1] + a[2] * p[2];
+        const db = b[0] * p[0] + b[1] * p[1] + b[2] * p[2];
+        const at = [a[0] - da * p[0], a[1] - da * p[1], a[2] - da * p[2]];
+        const bt = [b[0] - db * p[0], b[1] - db * p[1], b[2] - db * p[2]];
+        const cx = at[1] * bt[2] - at[2] * bt[1], cy = at[2] * bt[0] - at[0] * bt[2], cz = at[0] * bt[1] - at[1] * bt[0];
+        sum += Math.atan2(cx * p[0] + cy * p[1] + cz * p[2], at[0] * bt[0] + at[1] * bt[1] + at[2] * bt[2]);
+      }
+      return Math.abs(sum) > Math.PI;
+    }
+    function clipPolygonToMeridianStrip(points, minL, maxL) {
+      const clipPass = (pts, isMin, bound) => {
+        if (!pts.length) return [];
+        const out = [];
+        const inside = (p) => isMin ? p[0] >= bound - 1e-9 : p[0] <= bound + 1e-9;
+        for (let i = 0; i < pts.length; i += 1) {
+          const prev = pts[(i - 1 + pts.length) % pts.length];
+          const curr = pts[i];
+          const pin = inside(prev), cin = inside(curr);
+          if (pin !== cin) {
+            const denom = curr[0] - prev[0];
+            const t = Math.abs(denom) < 1e-12 ? 0 : (bound - prev[0]) / denom;
+            out.push([bound, prev[1] + t * (curr[1] - prev[1])]);
+          }
+          if (cin) out.push(curr);
+        }
+        return out;
+      };
+      return clipPass(clipPass(points, true, minL), false, maxL);
+    }
+    function directRingPieces(points) {
+      // Input is a simple planar ring with longitude already in [-180, 180].
+      if (!points || points.length < 3) return [];
+      const pts = points.map((p) => [clamp(p[0], -180, 180), clamp(p[1], -90, 90)]);
+      if (Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]) < 1e-6) pts.pop();
+      if (pts.length < 3) return [];
+      const pr = [];
+      for (let i = 0; i < pts.length; i += 1) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
+        const steps = Math.max(1, Math.ceil(Math.max(Math.abs(b[0] - a[0]) / 3, Math.abs(b[1] - a[1]) / 1.5)));
+        for (let k = 0; k < steps; k += 1) {
+          const f = k / steps;
+          const q = projectMollweide(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f);
+          if (!pr.length || Math.hypot(q[0] - pr[pr.length - 1][0], q[1] - pr[pr.length - 1][1]) > 1e-5) pr.push(q);
+        }
+      }
+      while (pr.length > 1 && Math.hypot(pr[0][0] - pr[pr.length - 1][0], pr[0][1] - pr[pr.length - 1][1]) < 1e-5) pr.pop();
+      if (pr.length < 3) return [];
+      let area = 0;
+      for (let i = 0; i < pr.length; i += 1) {
+        const prev = pr[(i - 1 + pr.length) % pr.length];
+        area += prev[0] * pr[i][1] - pr[i][0] * prev[1];
+      }
+      return Math.abs(area) > 1e-3 ? [pr] : [];
+    }
+    function smallCirclePieces(circle) {
+      const [lonc, latc, rad] = circle;
+      if (!(rad > 0)) return [];
+      const steps = rad > 10 ? 180 : 72;
+      const raw = [];
+      for (let k = 0; k < steps; k += 1) raw.push(destinationPoint(lonc, latc, (360 * k) / steps, rad));
+      // Unwrap longitudes continuously relative to previous point (small circle never wraps full 360°).
+      const un = [];
+      let prev = ((raw[0][0] + 180) % 360 + 360) % 360 - 180;
+      un.push([prev, raw[0][1]]);
+      for (let i = 1; i < raw.length; i += 1) {
+        const d = (((raw[i][0] - raw[i - 1][0]) % 360) + 540) % 360 - 180;
+        prev += d;
+        un.push([prev, raw[i][1]]);
+      }
+      const clipped = clipPolygonToMeridianStrip(un, -180, 180);
+      if (clipped.length < 3) return [];
+      return directRingPieces(clipped);
+    }
+    const projectedGroupsCache = new Map();
+    function footprintGroupsForSurvey(survey) {
+      const footprint = FOOTPRINTS[survey.id];
+      if (!footprint || footprint.error) return [];
+      if (projectedGroupsCache.has(survey.id)) return projectedGroupsCache.get(survey.id);
+      const groups = [];
+      if (footprint.type === "allsky" && !(footprint.polygonGroups && footprint.polygonGroups.length)) {
+        groups.push({ mode: "outline", allsky: true, outer: [], holes: [] });
+      } else if (footprint.polygonGroups && footprint.polygonGroups.length) {
+        for (const g of footprint.polygonGroups) {
+          const outer = [];
+          const holes = [];
+          if (!g.allsky) outer.push(...directRingPieces(g.outer || []));
+          for (const r of g.holes || []) holes.push(...directRingPieces(r));
+          if (outer.length || g.allsky) groups.push({ mode: "fill", allsky: !!g.allsky, outer, holes });
+        }
+      } else if (footprint.type === "polygons") {
+        for (const r of footprint.polygons || []) {
+          const outer = directRingPieces(r);
+          if (outer.length) groups.push({ mode: "fill", allsky: false, outer, holes: [] });
+        }
+      } else if (footprint.type === "circles" || footprint.type === "cells") {
+        const list = footprint.type === "circles" ? footprint.circles || [] : footprint.cells || [];
+        const outer = [];
+        for (const c of list) outer.push(...smallCirclePieces(c));
+        if (outer.length) groups.push({ mode: "fill", allsky: false, outer, holes: [] });
+      }
+      projectedGroupsCache.set(survey.id, groups);
+      return groups;
+    }
+    function piecesToPath(pieces) {
+      return pieces.map((piece) => piece.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(" ") + " Z").join(" ");
+    }
+    function polygonPath(points) {
+      return piecesToPath(directRingPieces(points));
+    }
+    function skyOutlinePath() {
+      const left = [], right = [];
+      for (let lat = -90; lat <= 90; lat += 2) left.push(projectMollweide(-180, lat));
+      for (let lat = 90; lat >= -90; lat -= 2) right.push(projectMollweide(180, lat));
+      return [...left, ...right].map((point, index) => `${index === 0 ? "M" : "L"}${point[0].toFixed(2)},${point[1].toFixed(2)}`).join(" ") + " Z";
+    }
+    const SKY_OUTLINE = skyOutlinePath();
+    function graticuleMarkup(labels = true) {
+      let markup = "";
+      for (let lon = 0; lon < 360; lon += 30) {
+        const points = [];
+        const drawLon = signedLongitude(lon);
+        for (let lat = -90; lat <= 90; lat += 3) points.push(projectMollweide(drawLon, lat));
+        markup += `<path class="graticule ${lon % 90 === 0 ? "graticule-major" : ""}" d="${points.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")}"></path>`;
+      }
+      for (let lat = -60; lat <= 60; lat += 30) {
+        const points = [];
+        for (let lon = -180; lon <= 180; lon += 3) points.push(projectMollweide(lon, lat));
+        markup += `<path class="graticule ${lat === 0 ? "galactic-plane" : lat % 60 === 0 ? "graticule-major" : ""}" d="${points.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")}"></path>`;
+      }
+      if (labels) {
+        for (const lon of [0, 90, 180, 270]) {
+          const drawLon = lon === 180 ? 180 : signedLongitude(lon);
+          const point = projectMollweide(drawLon, 0);
+          const labelX = lon === 180 ? point[0] - 8 : point[0];
+          const anchor = lon === 180 ? "end" : "middle";
+          markup += `<text class="map-label" x="${labelX}" y="458" text-anchor="${anchor}">l=${lon}°</text>`;
+        }
+        for (const lat of [-60, -30, 30, 60]) {
+          const point = projectMollweide(0, lat);
+          markup += `<text class="map-label" x="${point[0] + 6}" y="${point[1] - 3}" text-anchor="start">b=${lat > 0 ? "+" : ""}${lat}°</text>`;
+        }
+      }
+      return markup;
+    }
+    function footprintMarkup(survey, options = {}) {
+      const footprint = FOOTPRINTS[survey.id];
+      if (!footprint || footprint.error) {
+        return `<g class="map-footprint is-muted" aria-label="${esc(displayName(survey))}覆盖图待补"><title>${esc(displayName(survey))}：覆盖图待补</title></g>`;
+      }
+      const cacheKey = `${survey.id}:${options.mini ? "mini" : "full"}`;
+      let geometry = footprintCache.get(cacheKey);
+      if (!geometry) {
+        const isCells = footprint.type === "cells";
+        const isDenseCircles = footprint.type === "circles" && (footprint.circles || []).length >= 50;
+        const opacity = isCells ? "0.2" : (isDenseCircles ? "0.6" : "0.24");
+        const strokeAttr = isCells
+          ? 'stroke="none"'
+          : (isDenseCircles ? `stroke="${bandColor(survey)}" stroke-opacity="0.85"` : `stroke="${bandColor(survey)}" stroke-opacity="0.9"`);
+        const denseStyle = isDenseCircles ? ' style="stroke-width:1.1"' : "";
+        const parts = [];
+        const allGroups = footprintGroupsForSurvey(survey);
+        if (footprint.singlePath) {
+          // All singlePath groups come from non-overlapping level-set contours (or nested
+          // islands inside holes). One combined even-odd path equals footprintContains' any().
+          let combinedD = "";
+          for (const group of allGroups) {
+            if (group.mode === "outline") {
+              parts.push(`<path class="map-footprint" d="${SKY_OUTLINE}" fill="none" stroke="${bandColor(survey)}" stroke-width="1.4" stroke-dasharray="4 3"></path>`);
+            } else {
+              combinedD += `${group.allsky ? SKY_OUTLINE : piecesToPath(group.outer)} ${piecesToPath(group.holes)} `;
+            }
+          }
+          if (combinedD.trim()) {
+            parts.push(`<path class="map-footprint" fill-rule="evenodd" d="${combinedD.trim()}" fill="${bandColor(survey)}" fill-opacity="${opacity}" ${strokeAttr}${denseStyle}></path>`);
+          }
+        } else {
+          for (const group of allGroups) {
+            if (group.mode === "outline") {
+              parts.push(`<path class="map-footprint" d="${SKY_OUTLINE}" fill="none" stroke="${bandColor(survey)}" stroke-width="1.4" stroke-dasharray="4 3"></path>`);
+            } else {
+              const baseD = group.allsky ? SKY_OUTLINE : piecesToPath(group.outer);
+              const holesD = piecesToPath(group.holes);
+              const fillRule = group.holes.length ? "evenodd" : "nonzero";
+              parts.push(`<path class="map-footprint" fill-rule="${fillRule}" d="${baseD} ${holesD}" fill="${bandColor(survey)}" fill-opacity="${opacity}" ${strokeAttr}${denseStyle}></path>`);
+            }
+          }
+        }
+        geometry = parts.join("");
+        // Tiny footprints (< 20 px across on the 1000px map) get a dashed locator ring
+        // so surveys of a few deg² remain findable without inflating their geometry.
+        // Loop-based bounds avoid Math.min(...xs) call-stack overflow on large point sets.
+        const pieces = footprintGroupsForSurvey(survey).flatMap((g) => g.outer);
+        if (pieces.length) {
+          let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+          for (const piece of pieces) {
+            for (const [x, y] of piece) {
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+          if (Number.isFinite(minX) && maxX - minX < 20 && maxY - minY < 20) {
+            const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+            geometry += `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="6" fill="none" stroke="${bandColor(survey)}" stroke-width="1.3" stroke-dasharray="2 2" stroke-opacity="0.95"><title>小面积巡天位置指示环（仅为定位，非实际覆盖边界）</title></circle>`;
+          }
+        }
+        footprintCache.set(cacheKey, geometry);
+      }
+      const stateClass = options.muted ? " is-muted" : options.active ? " is-active" : "";
+      return `<g class="map-footprint-group${stateClass}" data-survey-layer="${esc(survey.id)}"><title>${esc(displayName(survey))} · ${esc(methodLabel(survey))}</title>${geometry}</g>`;
+    }
+    function renderMap(options = {}) {
+      const surveys = options.surveys || [];
+      const activeIds = options.activeIds || new Set();
+      const labels = options.labels !== false;
+      const mapId = options.mapId || "sky-map";
+      const description = surveys.length ? `银道 Mollweide 投影（中央经线 l=0°，银心位于图心），显示 ${surveys.map((survey) => displayName(survey)).join("、")} 的覆盖范围。覆盖图不代表灵敏度或完备度。` : "银道 Mollweide 投影（中央经线 l=0°，银心位于图心），当前没有选中巡天。";
+      let layers = "";
+      for (const survey of surveys) {
+        const muted = activeIds.size > 0 && !activeIds.has(survey.id);
+        layers += footprintMarkup(survey, { muted, active: activeIds.has(survey.id), mini: options.mini });
+      }
+      const gc = projectMollweide(0, 0);
+      let marker = "";
+      if (options.marker) {
+        const point = projectMollweide(signedLongitude(options.marker[0]), options.marker[1]);
+        marker = `<g><circle class="map-marker" cx="${point[0]}" cy="${point[1]}" r="4.5"></circle><path d="M${point[0] - 9},${point[1]}h18M${point[0]},${point[1] - 9}v18" stroke="var(--accent)" stroke-width="1" vector-effect="non-scaling-stroke"></path></g>`;
+      }
+      return `<svg class="sky-map${options.mini ? " mini" : ""}" viewBox="0 0 1000 500" role="img" aria-labelledby="${mapId}-title ${mapId}-desc" ${options.interactive ? 'data-interactive-map="true"' : ""}>
+        <title id="${mapId}-title">${esc(options.title || "巡天覆盖图")}</title>
+        <desc id="${mapId}-desc">${esc(description)}</desc>
+        <path class="sky-outline" d="${SKY_OUTLINE}"></path>
+        ${graticuleMarkup(labels)}
+        ${layers}
+        <circle cx="${gc[0]}" cy="${gc[1]}" r="2.2" fill="var(--chart-text)" opacity=".75"></circle>
+        ${labels ? `<text class="map-label" x="${gc[0] + 7}" y="${gc[1] - 7}">银心</text>` : ""}
+        ${marker}
+      </svg>`;
+    }
+    function projectGalacticZoom(lon, lat, bounds) {
+      const adjustedLon = lon > 180 ? lon - 360 : lon;
+      const [lmin, lmax, bmin, bmax] = bounds;
+      return [
+        (adjustedLon - lmin) / (lmax - lmin) * 1000,
+        (1 - (lat - bmin) / (bmax - bmin)) * 700,
+      ];
+    }
+    function zoomPolygonPath(points, bounds, close = true) {
+      if (!points || points.length < 2) return "";
+      return points.map((point, index) => {
+        const projected = projectGalacticZoom(point[0], point[1], bounds);
+        return `${index === 0 ? "M" : "L"}${projected[0].toFixed(2)},${projected[1].toFixed(2)}`;
+      }).join(" ") + (close ? " Z" : "");
+    }
+    function zoomFootprintMarkup(survey, bounds, color, options = {}) {
+      const footprint = FOOTPRINTS[survey.id];
+      if (!footprint || footprint.error) return "";
+      let geometry = "";
+      if (footprint.type === "polygons") {
+        geometry = (footprint.polygons || []).map((polygon) => `<path class="zoom-footprint" d="${zoomPolygonPath(polygon, bounds)}" fill="${color}" fill-opacity="0.16" stroke="${color}" stroke-opacity="0.95"></path>`).join("");
+      } else if (footprint.type === "circles") {
+        geometry = (footprint.circles || []).map((circle) => {
+          const points = [];
+          for (let bearing = 0; bearing <= 360; bearing += 6) points.push(destinationPoint(circle[0], circle[1], bearing, circle[2]));
+          return `<path class="zoom-footprint" d="${zoomPolygonPath(points, bounds)}" fill="${color}" fill-opacity="0.16" stroke="${color}" stroke-opacity="0.95"></path>`;
+        }).join("");
+      } else if (footprint.type === "cells") {
+        geometry = (footprint.cells || []).map((cell) => {
+          const points = [];
+          for (let bearing = 0; bearing <= 360; bearing += 8) points.push(destinationPoint(cell[0], cell[1], bearing, cell[2]));
+          return `<path class="zoom-footprint" d="${zoomPolygonPath(points, bounds)}" fill="${color}" fill-opacity="0.12" stroke="none"></path>`;
+        }).join("");
+      }
+      const stateClass = options.muted ? " is-muted" : " is-active";
+      return `<g class="map-footprint-group${stateClass}" data-zoom-layer="${esc(survey.id)}"><title>${esc(displayName(survey))} · ${esc(methodLabel(survey))}</title>${geometry}</g>`;
+    }
+    function renderBulgeZoom(activeId, mapId = `bulge-zoom-${activeId}`) {
+      const bounds = [-1.6, 2.5, -3.2, 0.5];
+      const dreams = surveyById.get("dreams");
+      const roman = surveyById.get("roman");
+      const dreamsColor = "#e76f51";
+      const romanColor = "#168aad";
+      let layers = "";
+      if (dreams) layers += zoomFootprintMarkup(dreams, bounds, dreamsColor, { muted: activeId !== "dreams" });
+      if (roman) layers += zoomFootprintMarkup(roman, bounds, romanColor, { muted: activeId !== "roman" });
+      let grid = "";
+      for (let lon = -1.5; lon <= 2.5; lon += 0.5) {
+        const top = projectGalacticZoom(lon, bounds[3], bounds);
+        const bottom = projectGalacticZoom(lon, bounds[2], bounds);
+        grid += `<path class="zoom-grid" d="M${top[0]},${top[1]}L${bottom[0]},${bottom[1]}"></path>`;
+      }
+      for (let lat = -3; lat <= 0; lat += 0.5) {
+        const left = projectGalacticZoom(bounds[0], lat, bounds);
+        const right = projectGalacticZoom(bounds[1], lat, bounds);
+        grid += `<path class="zoom-grid${lat === 0 ? " zoom-plane" : ""}" d="M${left[0]},${left[1]}L${right[0]},${right[1]}"></path>`;
+      }
+      let labels = "";
+      for (const lon of [-1, 0, 1, 2]) {
+        const point = projectGalacticZoom(lon, bounds[2], bounds);
+        labels += `<text class="zoom-label" x="${point[0]}" y="680" text-anchor="middle">l=${lon}°</text>`;
+      }
+      for (const lat of [-3, -2, -1, 0]) {
+        const point = projectGalacticZoom(bounds[0], lat, bounds);
+        labels += `<text class="zoom-label" x="18" y="${point[1] + 5}">b=${lat}°</text>`;
+      }
+      const gc = projectGalacticZoom(0, 0, bounds);
+      const markers = [
+        [0.93081, -1.68099, "D01", dreamsColor],
+        [-0.04315, -1.89930, "D02", dreamsColor],
+        [-0.31785, -1.40007, "1", romanColor],
+        [0.09104, -1.40005, "2", romanColor],
+        [0.50003, -1.40004, "3", romanColor],
+        [0.90904, -1.40005, "4", romanColor],
+        [1.31795, -1.40006, "5", romanColor],
+        [0.05514, -0.22135, "GC", romanColor],
+      ];
+      const markerMarkup = markers.map(([lon, lat, label, color]) => {
+        const point = projectGalacticZoom(lon, lat, bounds);
+        return `<g><circle class="zoom-marker" cx="${point[0]}" cy="${point[1]}" r="4" style="fill:${color}"></circle><text class="zoom-label" x="${point[0] + 8}" y="${point[1] - 8}" style="fill:${color}">${label}</text></g>`;
+      }).join("");
+      return `<svg class="sky-map zoom-map" viewBox="0 0 1000 700" role="img" aria-labelledby="${mapId}-title ${mapId}-desc">
+        <title id="${mapId}-title">DREAMS 与 Roman GBTDS 银心局部放大图</title>
+        <desc id="${mapId}-desc">Galactic l/b 局部放大：DREAMS DR1 源表重建 footprint 与 Roman GBTDS 2026.4.3 计划探测器布局。Roman 覆盖为计划状态。</desc>
+        <rect x="0" y="0" width="1000" height="700" fill="var(--chart)"></rect>
+        ${grid}${layers}${markerMarkup}
+        <circle cx="${gc[0]}" cy="${gc[1]}" r="5" fill="#e9b949" stroke="#6b5317" stroke-width="1"></circle>
+        <text class="zoom-label" x="${gc[0] + 10}" y="${gc[1] - 10}" style="fill:#e9b949">银心</text>
+        ${labels}
+      </svg>`;
+    }
+    function pointInPolygon(point, polygon) {
+      let inside = false;
+      for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i, i += 1) {
+        const xi = polygon[i][0], yi = polygon[i][1];
+        const xj = polygon[j][0], yj = polygon[j][1];
+        if (Math.hypot(point[0] - xi, point[1] - yi) < 1e-4) return true;
+        const intersect = ((yi > point[1]) !== (yj > point[1])) && (point[0] < (xj - xi) * (point[1] - yi) / ((yj - yi) || 1e-12) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+    function pointInOuterRobust(point, pieces) {
+      if (pieces.some((p) => pointInPolygon(point, p))) return true;
+      // Near boundary vertices/poles, check 4 tiny neighbours to avoid ray-cast degeneracy.
+      const offsets = [[0.6, 0], [-0.6, 0], [0, 0.6], [0, -0.6]];
+      return offsets.some(([dx, dy]) => pieces.some((p) => pointInPolygon([point[0] + dx, point[1] + dy], p)));
+    }
+    function footprintContains(survey, lon, lat) {
+      const footprint = FOOTPRINTS[survey.id];
+      if (!footprint || footprint.error) return false;
+      if (footprint.type === "allsky" && !(footprint.polygonGroups && footprint.polygonGroups.length)) return true;
+      if (footprint.type === "circles") return (footprint.circles || []).some((circle) => angularDistance(lon, lat, circle[0], circle[1]) <= circle[2]);
+      if (footprint.type === "cells") return (footprint.cells || []).some((cell) => angularDistance(lon, lat, cell[0], cell[1]) <= cell[2]);
+      const point = projectMollweide(lon, clamp(lat, -89.99, 89.99));
+      for (const group of footprintGroupsForSurvey(survey)) {
+        if (group.mode !== "fill") continue;
+        const inOuter = group.allsky || pointInOuterRobust(point, group.outer);
+        if (!inOuter) continue;
+        const inHole = group.holes.some((p) => pointInPolygon(point, p));
+        if (!inHole) return true;
+      }
+      return false;
+    }
+
+    function statusTag(survey) {
+      return `<span class="status-tag">${esc(STATUS_META[survey.statusGroup] || survey.statusGroup || "状态见详情")}</span>`;
+    }
+    function bandTag(survey) {
+      return `<span class="band-tag"><span class="layer-dot" style="--dot-color:${bandColor(survey)}"></span>${esc(bandLabel(survey))}</span>`;
+    }
+    function typeTags(survey, limit = 4) {
+      return `<div class="tag-row">${typesOf(survey).slice(0, limit).map((type) => `<span class="tag">${esc(TYPE_META[type] || type)}</span>`).join("")}</div>`;
+    }
+    function surveyCard(survey) {
+      return `<article class="survey-card" data-od-id="survey-card-${esc(survey.id)}">
+        <a class="card-map" href="#/survey/${esc(survey.id)}" aria-label="查看 ${esc(displayName(survey))} 覆盖图与详情">
+          ${renderMap({ surveys: [survey], mapId: `card-${survey.id}`, mini: true, labels: false, title: `${displayName(survey)}覆盖图` })}
+        </a>
+        <div class="card-body">
+          <div class="card-kicker">${bandTag(survey)}${statusTag(survey)}</div>
+          <div>
+            <h3><a href="#/survey/${esc(survey.id)}">${esc(displayName(survey))}</a></h3>
+            <div class="card-en">${esc(secondaryName(survey))}</div>
+          </div>
+          <p class="card-summary">${esc(survey.summary || survey.originalGoal || "项目摘要待补。")}</p>
+          <div class="card-spec"><span class="cs-area">${esc(survey.areaLabel || "面积见详情")} · ${esc(COVERAGE_META[coverageGroup(survey)] || "天区")}</span><span class="cs-depth" title="${esc(headlineSpecText(survey))}">${esc(headlineSpecText(survey))}</span></div>
+          ${typeTags(survey, 2)}
+          <div class="card-foot"><span title="${esc(survey.release || "公开版本见详情")}">${esc(survey.release || "公开版本见详情")}</span><span title="${esc(methodLabel(survey))}">${esc(methodLabel(survey))}</span></div>
+        </div>
+      </article>`;
+    }
+    function surveyListRow(survey) {
+      return `<article class="list-row" data-od-id="survey-row-${esc(survey.id)}">
+        <div class="list-band">${bandTag(survey)}</div>
+        <div><h3><a href="#/survey/${esc(survey.id)}">${esc(displayName(survey))}</a></h3><div class="card-en">${esc(secondaryName(survey))}</div></div>
+        <div class="small"><div class="mono" style="font-size:11.5px;color:var(--ink)">${esc(survey.areaLabel || "面积见详情")} · ${esc(COVERAGE_META[coverageGroup(survey)] || "")}</div><div class="muted" style="font-size:12px;margin-top:3px">${esc(headlineSpecText(survey))}</div></div>
+        <a class="btn btn-secondary btn-small" href="#/survey/${esc(survey.id)}">详情 ${icon("arrow")}</a>
+      </article>`;
+    }
+    function sectionHead(title, text, action = "") {
+      return `<div class="section-head"><div><p class="eyebrow">Sky Survey Atlas</p><h2>${esc(title)}</h2></div>${text ? `<p class="lead">${esc(text)}</p>` : ""}${action}</div>`;
+    }
+    function renderHome() {
+      const bandCount = new Set(publishedSurveys.flatMap(bandsOf)).size;
+      const referenceCount = new Set(publishedSurveys.flatMap(sourceUrls)).size;
+      const mapCount = publishedSurveys.filter((survey) => FOOTPRINTS[survey.id] && !FOOTPRINTS[survey.id].error).length;
+      const visible = homeBands.length ? publishedSurveys.filter((survey) => bandsOf(survey).some((band) => homeBands.includes(band))) : publishedSurveys;
+      return `<section class="section hero" data-od-id="hero">
+        <div class="container grid-hero">
+          <div>
+            <p class="eyebrow">Public survey data · ${esc(META.updated || "2026-12-22")}</p>
+            <h1><span>先看天空，</span><span>再选数据。</span></h1>
+            <p class="lead">把公开巡天摊在一张银道图上：按波段、数据类型和天区范围找到项目，再看清里面有什么、适合做什么、从哪里下载。</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#/atlas">打开覆盖图谱 ${icon("arrow")}</a>
+              <a class="btn btn-secondary" href="#/catalog">浏览全部巡天</a>
+            </div>
+            <p class="hero-note">当前收录 ${publishedSurveys.length} 个公开巡天/巡天型档案；每个条目都有独立覆盖图与官方来源。</p>
+          </div>
+          <div class="map-console" data-od-id="hero-map">
+            <div class="console-head"><span class="console-title">Galactic coverage console</span><span class="console-status"><span class="status-dot"></span>Mollweide · l / b</span></div>
+            <div class="console-map">${renderMap({ surveys: visible, mapId: "home-map", title: "公开巡天银道覆盖叠图" })}</div>
+            <div class="console-readout" id="home-readout">点击波段可隔离覆盖层；覆盖范围不等于灵敏度或完备度。</div>
+            <div class="console-layers" aria-label="首页波段筛选">
+              ${Object.entries(BAND_META).map(([key, meta]) => `<button class="layer-chip" type="button" data-home-band="${key}" aria-pressed="${homeBands.includes(key)}"><span class="layer-dot" style="--dot-color:${meta.color}"></span>${meta.label}</button>`).join("")}
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section-tight" data-od-id="stats">
+        <div class="container stat-strip">
+          <div class="stat-cell"><div class="stat-value mono">${publishedSurveys.length}</div><div class="stat-label">公开巡天与巡天型档案</div></div>
+          <div class="stat-cell"><div class="stat-value mono">${bandCount}</div><div class="stat-label">覆盖波段家族</div></div>
+          <div class="stat-cell"><div class="stat-value mono">${mapCount}</div><div class="stat-label">已生成银道覆盖图</div></div>
+          <div class="stat-cell"><div class="stat-value mono">${referenceCount}</div><div class="stat-label">官方访问与参考链接</div></div>
+        </div>
+      </section>
+      <section class="section" data-od-id="bands">
+        <div class="container">
+          ${sectionHead("从波段进入", "不同波段回答不同问题。先选观测窗口，再比较项目之间的数据形态。")}
+          <div class="band-grid">
+            ${Object.entries(BAND_META).map(([key, meta]) => {
+              const count = publishedSurveys.filter((survey) => bandsOf(survey).includes(key)).length;
+              return `<a class="band-cell" href="#/catalog?band=${key}" style="--band-color:${meta.color}"><span class="band-swatch"></span><strong>${meta.label}</strong><span>${count} 个条目</span></a>`;
+            }).join("")}
+          </div>
+        </div>
+      </section>
+      <section class="section" data-od-id="questions-preview">
+        <div class="container">
+          ${sectionHead("从科研问题进入", "如果你已经知道要做什么，可以直接查看推荐的数据组合。", `<a class="btn btn-ghost" href="#/questions">全部问题 ${icon("arrow")}</a>`)}
+          <div class="question-grid">
+            ${QUESTION_SETS.slice(0, 6).map((question) => `<a class="question-card" href="#/questions?focus=${encodeURIComponent(question.id)}"><span class="micro">${esc(question.eyebrow)}</span><h3>${esc(question.title)}</h3><p>${esc(question.summary)}</p><span class="micro">${question.ids.filter((id) => surveyById.has(id) && surveyById.get(id).publicationState !== "draft").length} 个推荐条目</span></a>`).join("")}
+          </div>
+        </div>
+      </section>
+      <section class="section" data-od-id="workflow">
+        <div class="container grid-2">
+          <div><p class="eyebrow">A practical route</p><h2>把“想用数据”变成可执行的四步。</h2></div>
+          <div class="step-list">
+            <div class="step-item"><h3>先明确科学量与选择函数</h3><p>你需要测光、光谱、位置、时域变化还是事件？目标样本是否受巡天深度与观测策略限制？</p></div>
+            <div class="step-item"><h3>用覆盖图排除不适用天区</h3><p>在覆盖图谱输入 RA/Dec 或银道坐标，查看候选巡天；注意每个结果标注的几何精度。</p></div>
+            <div class="step-item"><h3>进入项目详情核对产品</h3><p>确认公开版本、数据层级、单位、定标、flag 和官方引用，再决定下载目录、图像还是原始数据。</p></div>
+            <div class="step-item"><h3>用小样本验证再放大</h3><p>先做圆锥查询或 cutout，检查 WCS、测光系统、红移测区和 completeness，再运行批量任务。</p></div>
+          </div>
+        </div>
+      </section>`;
+    }
+
+    const QUESTION_SETS = [
+      { id: "milky-way", eyebrow: "Galactic archaeology", title: "银河系考古与三维结构", summary: "用天体测量建立距离与自行，用光谱获得速度与丰度，再用红外目录补足尘埃遮蔽区与冷天体。", ids: ["gaia", "lamost", "apogee", "galah", "rave", "twomass", "catwise", "vhs_dr5"] },
+      { id: "morphology", eyebrow: "Galaxy morphology", title: "星系形态与大尺度结构", summary: "宽场图像负责选样本，红移巡天负责三维位置，弱透镜巡天补充质量分布。", ids: ["panstarrs1", "des", "legacy", "kids", "hsc_ssp", "sdss", "desi", "euclid"] },
+      { id: "quasars", eyebrow: "AGN & quasars", title: "类星体与活动星系", summary: "光学光谱测红移，红外测尘埃与选源，射电与高能数据识别不同吸积和喷流状态。", ids: ["sdss", "panstarrs1", "wise_neowise", "first", "nvss", "fermi_lat", "swift_bat", "vhs_dr5"] },
+      { id: "star-formation", eyebrow: "Star formation & dust", title: "恒星形成与尘埃", summary: "红外和亚毫米看冷尘埃与遮蔽恒星形成，X 射线看年轻星与热气体，紫外追踪近期恒星形成。", ids: ["twomass", "wise_neowise", "herschel", "spitzer", "chandra", "erosita", "galex", "iphas"] },
+      { id: "resolved-stellar-pop", eyebrow: "Resolved stellar populations", title: "近邻星系解析星族与星团", summary: "哈勃空间望远镜高分辨解析单颗恒星，紫外到近红外六波段重建近邻星系的空间分辨恒星形成历史。", ids: ["phat", "phast", "phatter"] },
+      { id: "clusters", eyebrow: "Clusters & hot gas", title: "星系团与热气体", summary: "X 射线找热气体，光学/NIR 做成员星系与弱透镜，SZ 数据补高质量团样本。", ids: ["erosita", "chandra", "xmm_newton", "des", "kids", "planck", "act", "spt"] },
+      { id: "neutral-hydrogen", eyebrow: "Neutral hydrogen", title: "中性氢与星系气体", summary: "盲 HI 巡天建气体质量函数，射电连续谱看恒星形成与 AGN 的混合。", ids: ["alfalfa", "hipass", "wallaby", "mightee_early_science", "hi4pi", "vlass", "first"] },
+      { id: "transients", eyebrow: "Time-domain", title: "暂现源与变星", summary: "光学宽场与南天深参考底图做发现与分类，红外跟踪尘埃演化，高能数据定位瞬变与余辉。", ids: ["ztf", "asas_sn", "ks4", "atlas", "ogle", "tess", "fermi_lat", "swift_bat", "maxi", "dreams"] },
+      { id: "microlensing", eyebrow: "Microlensing & exoplanets", title: "微透镜与流浪行星", summary: "用高节奏宽场测光寻找恒星与行星的引力微透镜事件；DREAMS 提供分钟级核球深场，Roman GBTDS 为计划中的空间巡天。", ids: ["ogle", "moa", "kmtnet", "dreams", "roman"] }
+    ];
+
+    function parseMultiParam(params, key, allowedSet) {
+      const raw = params.get(key);
+      if (!raw) return [];
+      const vals = unique(raw.split(",").map((s) => s.trim()).filter(Boolean));
+      return allowedSet ? vals.filter((v) => allowedSet.has(v)) : vals;
+    }
+    function renderCatalog(params) {
+      // Route is the single source of truth: URL fully determines filter state (share/back/forward safe).
+      catalogState = {
+        q: params.get("q") || "",
+        bands: parseMultiParam(params, "band", new Set(Object.keys(BAND_META))),
+        types: parseMultiParam(params, "type", new Set(Object.keys(TYPE_META))),
+        statuses: parseMultiParam(params, "status", new Set(Object.keys(STATUS_META))),
+        coverage: parseMultiParam(params, "coverage", new Set(Object.keys(COVERAGE_META))),
+        sort: CATALOG_SORTS.has(params.get("sort")) ? params.get("sort") : "name",
+        dir: ["asc", "desc"].includes(params.get("dir")) ? params.get("dir") : "asc",
+        view: ["cards", "list"].includes(params.get("view")) ? params.get("view") : "cards",
+      };
+      const bandOptions = Object.entries(BAND_META).map(([key, meta]) => `<button class="chip" type="button" data-filter-band="${key}" aria-pressed="${catalogState.bands.includes(key)}"><span class="layer-dot" style="--dot-color:${meta.color}"></span>${meta.label}</button>`).join("");
+      const typeOptions = Object.entries(TYPE_META).map(([key, label]) => `<button class="chip" type="button" data-filter-type="${key}" aria-pressed="${catalogState.types.includes(key)}">${label}</button>`).join("");
+      const statusOptions = Object.entries(STATUS_META).map(([key, label]) => `<button class="chip" type="button" data-filter-status="${key}" aria-pressed="${catalogState.statuses.includes(key)}">${label}</button>`).join("");
+      const coverageOptions = Object.entries(COVERAGE_META).map(([key, label]) => `<button class="chip" type="button" data-filter-coverage="${key}" aria-pressed="${catalogState.coverage.includes(key)}">${label}</button>`).join("");
+      const descending = catalogState.dir === "desc";
+      return `<section class="page-head page-head-compact" data-od-id="catalog-head"><div class="container">
+        <p class="eyebrow">Survey catalogue</p><h1>数据目录</h1>
+        <p class="lead">按波段、数据类型、状态和天区形态组合筛选；卡片直接显示覆盖面积与核心深度/分辨率，点击“在覆盖图谱中查看”可叠加对比。筛选条件实时写入地址栏，可直接分享。</p>
+      </div></section>
+      <section class="section-tight" style="padding-top:14px" data-od-id="catalog-filters"><div class="container">
+        <div class="filter-panel" style="padding:18px 20px">
+          <div class="search-row">
+            <label class="search-field"><span class="micro" style="position:absolute;left:-9999px">搜索巡天</span>${icon("search")}<input id="catalog-search" type="search" placeholder="搜索缩写、中英文名、别名、科学目标或数据类型（快捷键 /）" value="${esc(catalogState.q)}" autocomplete="off" /></label>
+            <div class="sort-controls">
+              <select id="catalog-sort" aria-label="排序方式"><option value="name">常用名称（缩写优先）</option><option value="band">按波段</option><option value="status">按状态</option><option value="coverage">按覆盖类型</option></select>
+              <button class="btn btn-secondary sort-direction" type="button" data-sort-direction aria-label="切换为${descending ? "升序" : "降序"}" title="切换为${descending ? "升序" : "降序"}">${icon(descending ? "sort-desc" : "sort-asc")}${descending ? "降序" : "升序"}</button>
+            </div>
+            <div class="export-controls"><button class="btn btn-secondary btn-small" type="button" data-export-csv title="导出为 Excel/pandas 可直接读取的 CSV（UTF-8 BOM）">${icon("download")}CSV</button><button class="btn btn-secondary btn-small" type="button" data-export-catalog title="导出筛选结果为完整 JSON 字段">JSON</button></div>
+          </div>
+          <div class="filter-groups" style="margin-top:16px">
+            <div class="filter-group"><span class="filter-label">波段</span><div class="chip-row">${bandOptions}</div></div>
+            <div class="filter-group"><span class="filter-label">数据类型</span><div class="chip-row">${typeOptions}</div></div>
+            <div class="filter-group"><span class="filter-label">公开状态</span><div class="chip-row">${statusOptions}</div></div>
+            <div class="filter-group"><span class="filter-label">天区类型</span><div class="chip-row">${coverageOptions}</div><p class="filter-note">口径：全天/近全天为南北广覆盖或全天扫描；大片天区含连续宽场与银道面条带；离散场/样本为分立视场或目标样本；点源/指向目录为点源与定点观测汇编。</p></div>
+          </div>
+        </div>
+        <div class="results-bar">
+          <div><span class="results-count" id="catalog-count" aria-live="polite"></span> <button class="btn btn-ghost btn-small" type="button" data-clear-filters>清除筛选</button></div>
+          <div class="view-toggle" aria-label="目录视图"><button type="button" data-view="cards" aria-pressed="${catalogState.view === "cards"}">${icon("grid")} 卡片</button><button type="button" data-view="list" aria-pressed="${catalogState.view === "list"}">${icon("list")} 列表</button></div>
+        </div>
+        <div id="catalog-active-filters" class="active-filter-pills"></div>
+        <div id="catalog-results"></div>
+      </div></section>`;
+    }
+    function filteredSurveys() {
+      const query = catalogState.q.trim().toLowerCase();
+      const list = publishedSurveys.filter((survey) => {
+        if (catalogState.bands.length && !bandsOf(survey).some((band) => catalogState.bands.includes(band))) return false;
+        if (catalogState.types.length && !typesOf(survey).some((type) => catalogState.types.includes(type))) return false;
+        if (catalogState.statuses.length && !catalogState.statuses.includes(survey.statusGroup)) return false;
+        if (catalogState.coverage.length && !catalogState.coverage.includes(coverageGroup(survey))) return false;
+        if (!query) return true;
+        const haystack = [survey.id, displayName(survey), survey.shortName, survey.name, survey.nameZh, survey.summary, survey.originalGoal, survey.band, survey.coverage, ...(survey.aliases || []), ...(survey.bestFor || []), ...(survey.dataTypes || [])].join(" ").toLowerCase();
+        return haystack.includes(query);
+      });
+      const bandOrder = Object.keys(BAND_META);
+      const statusOrder = ["planned", "ongoing", "completed", "partial", "archive"];
+      const coverageOrder = ["all-sky", "wide-field", "fields", "pointed"];
+      const direction = catalogState.dir === "desc" ? -1 : 1;
+      list.sort((a, b) => {
+        let result = 0;
+        if (catalogState.sort === "name") result = compareSurveyNames(a, b);
+        else if (catalogState.sort === "status") result = statusOrder.indexOf(a.statusGroup) - statusOrder.indexOf(b.statusGroup);
+        else if (catalogState.sort === "coverage") result = coverageOrder.indexOf(coverageGroup(a)) - coverageOrder.indexOf(coverageGroup(b));
+        else result = bandOrder.indexOf(bandsOf(a)[0]) - bandOrder.indexOf(bandsOf(b)[0]);
+        if (!result) result = compareSurveyNames(a, b);
+        return result * direction;
+      });
+      return list;
+    }
+    function renderCatalogResults() {
+      const target = document.getElementById("catalog-results");
+      if (!target) return;
+      const list = filteredSurveys();
+      const count = document.getElementById("catalog-count");
+      if (count) count.textContent = `${list.length} / ${publishedSurveys.length} 个条目`;
+      const activeBox = document.getElementById("catalog-active-filters");
+      if (activeBox) {
+        const pills = [];
+        if (catalogState.q.trim()) pills.push({ kind: "q", val: "", label: `关键词：${catalogState.q.trim()}` });
+        for (const b of catalogState.bands) pills.push({ kind: "band", val: b, label: `波段：${BAND_META[b]?.label || b}` });
+        for (const t of catalogState.types) pills.push({ kind: "type", val: t, label: `类型：${TYPE_META[t] || t}` });
+        for (const s of catalogState.statuses) pills.push({ kind: "status", val: s, label: `状态：${STATUS_META[s] || s}` });
+        for (const c of catalogState.coverage) pills.push({ kind: "coverage", val: c, label: `天区：${COVERAGE_META[c] || c}` });
+        activeBox.innerHTML = pills.map((p) => `<button class="pill" type="button" data-remove-filter="${esc(p.kind)}" data-remove-value="${esc(p.val)}" title="点击移除该筛选条件">${esc(p.label)} ×</button>`).join("");
+      }
+      const sort = document.getElementById("catalog-sort");
+      if (sort) sort.value = catalogState.sort;
+      if (!list.length) {
+        target.innerHTML = `<div class="empty-state"><h3>没有符合条件的巡天</h3><p>试试缩短关键词、减少筛选条件，或清除筛选后从波段进入。</p><button class="btn btn-primary" type="button" data-clear-filters>清除筛选</button></div>`;
+        return;
+      }
+      const safeCards = [];
+      const safeRows = [];
+      for (const survey of list) {
+        try { safeCards.push(surveyCard(survey)); }
+        catch (err) { console.warn("Card map render failed for", survey.id, err); safeCards.push(`<article class="survey-card"><div class="card-body"><h3><a href="#/survey/${esc(survey.id)}">${esc(displayName(survey))}</a></h3><p class="card-summary">${esc(survey.summary || "")}</p></div></article>`); }
+        safeRows.push(surveyListRow(survey));
+      }
+      target.innerHTML = catalogState.view === "cards" ? `<div class="catalog-grid">${safeCards.join("")}</div>` : `<div class="catalog-list">${safeRows.join("")}</div>`;
+    }
+    function syncCatalogFilters() {
+      document.querySelectorAll("[data-filter-band]").forEach((button) => button.setAttribute("aria-pressed", String(catalogState.bands.includes(button.dataset.filterBand))));
+      document.querySelectorAll("[data-filter-type]").forEach((button) => button.setAttribute("aria-pressed", String(catalogState.types.includes(button.dataset.filterType))));
+      document.querySelectorAll("[data-filter-status]").forEach((button) => button.setAttribute("aria-pressed", String(catalogState.statuses.includes(button.dataset.filterStatus))));
+      document.querySelectorAll("[data-filter-coverage]").forEach((button) => button.setAttribute("aria-pressed", String(catalogState.coverage.includes(button.dataset.filterCoverage))));
+      document.querySelectorAll("[data-view]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.view === catalogState.view)));
+      const search = document.getElementById("catalog-search");
+      if (search && search.value !== catalogState.q) search.value = catalogState.q;
+      const sort = document.getElementById("catalog-sort");
+      if (sort) sort.value = catalogState.sort;
+      const direction = document.querySelector("[data-sort-direction]");
+      if (direction) {
+        const descending = catalogState.dir === "desc";
+        direction.innerHTML = `${icon(descending ? "sort-desc" : "sort-asc")}${descending ? "降序" : "升序"}`;
+        direction.setAttribute("aria-label", `切换为${descending ? "升序" : "降序"}`);
+        direction.title = `切换为${descending ? "升序" : "降序"}`;
+      }
+      renderCatalogResults();
+    }
+    function updateCatalogUrl() {
+      const params = new URLSearchParams();
+      if (catalogState.q) params.set("q", catalogState.q);
+      if (catalogState.bands.length) params.set("band", catalogState.bands.join(","));
+      if (catalogState.types.length) params.set("type", catalogState.types.join(","));
+      if (catalogState.statuses.length) params.set("status", catalogState.statuses.join(","));
+      if (catalogState.coverage.length) params.set("coverage", catalogState.coverage.join(","));
+      if (catalogState.sort !== "name") params.set("sort", catalogState.sort);
+      if (catalogState.dir !== "asc") params.set("dir", catalogState.dir);
+      if (catalogState.view !== "cards") params.set("view", catalogState.view);
+      history.replaceState(null, "", `#/catalog${params.toString() ? `?${params}` : ""}`);
+    }
+
+    function renderTapSection(survey) {
+      const tap = survey.tap;
+      if (!tap || !tap.adql) return "";
+      const metaCards = [];
+      const browserUrl = tapBrowserUrl(tap);
+      metaCards.push(`<div class="adql-meta-item"><span class="micro">TAP 服务（根地址供 TOPCAT 粘贴）</span><strong>${esc(tap.label || tap.service || "官方 TAP 服务")}</strong><div class="mono small" style="margin-top:4px">${esc(tap.endpoint)}</div><div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button type="button" class="btn btn-secondary" style="font-size:12px;padding:5px 10px;min-height:30px" data-copy-tap-endpoint="${esc(survey.id)}">复制服务根地址</button>${browserUrl ? `<a class="text-link small" href="${esc(browserUrl)}" target="_blank" rel="noopener noreferrer">浏览器打开 ↗</a>` : ""}</div></div>`);
+      metaCards.push(`<div class="adql-meta-item"><span class="micro">查询目标表 (schema.table)</span><strong class="mono">${esc(tap.table || "")}</strong>${tap.columns && tap.columns.length ? `<div class="small muted" style="margin-top:4px">示例列：${esc(tap.columns.join(", "))}</div>` : ""}</div>`);
+      const rowsInfo = tap.totalRowsCount != null
+        ? `该表 COUNT(*) 实测 ${Number(tap.totalRowsCount).toLocaleString()} 行`
+        : `本示例实测返回 ${tap.verifiedRows != null ? tap.verifiedRows : "—"} 行`;
+      metaCards.push(`<div class="adql-meta-item"><span class="micro">线上实测验证</span><strong>${esc(tap.verifiedOn || "2026-12-22")}</strong><div class="small muted" style="margin-top:4px">${esc(rowsInfo)}</div></div>`);
+      const hasAnchor = tap.anchorRa != null && tap.anchorDec != null;
+      metaCards.push(`<div class="adql-meta-item"><span class="micro">示例中心天区 / 半径参考</span>${hasAnchor ? `<span class="mono">RA ${esc(tap.anchorRa)}°, Dec ${esc(tap.anchorDec)}°</span>` : `<span>见 WHERE 条件</span>`}${tap.radiusDeg != null ? `<div class="small muted" style="margin-top:4px">示例半径/区间尺度参考：${esc(tap.radiusDeg)}°</div>` : ""}</div>`);
+      return `<section class="article-section" id="adql-tap" data-od-id="tap-adql-section">
+            <p class="eyebrow">Live-verified ADQL · ${esc(tap.verifiedOn || "2026-12-22")}</p>
+            <h2>ADQL / TAP 快速查询（已线上实测）</h2>
+            <p class="small muted">下面这条示例查询已在对应官方 TAP 服务上真实执行并返回数据。首次上手建议先原样跑通，再把表名、列名和中心天区换成你的研究对象。</p>
+            ${tap.tableLabel ? `<div class="callout" style="margin-top:12px"><strong>目标星表与版本提示</strong><p>${esc(tap.tableLabel)}</p></div>` : ""}
+            <div class="adql-meta">${metaCards.join("")}</div>
+            <div class="code-block adql-code-wrap"><button class="code-copy" type="button" data-copy-adql="${esc(survey.id)}">复制 ADQL</button><pre>${esc(tap.adql)}</pre></div>
+            ${tap.dialectNote ? `<div class="callout" style="margin-top:12px"><strong>方言与执行注意</strong><p>${esc(tap.dialectNote)}</p></div>` : ""}
+            <p class="small muted" style="margin-top:10px">在 TOPCAT（VO → Table Access Protocol）或 astroquery 中填写服务根地址 <span class="mono">${esc(tap.endpoint)}</span>（TOPCAT 会自动补 /sync，若手动粘贴完整 /sync 地址报 404，请去掉末尾 /sync）。正式样本请去掉示例中的 TOP 限制或改用官方异步查询与分页下载。</p>
+          </section>`;
+    }
+    function renderDetail(id) {
+      const survey = surveyById.get(id);
+      if (!survey || survey.publicationState === "draft") return renderNotFound("该项目尚未发布或不存在");
+      const footprint = FOOTPRINTS[survey.id];
+      const mapLinks = mapUrls(survey);
+      const hasBulgeZoom = ["dreams", "roman"].includes(survey.id);
+      const relatedScored = publishedSurveys
+        .filter((item) => item.id !== survey.id)
+        .map((item) => {
+          const b1 = bandsOf(survey), b2 = bandsOf(item);
+          const t1 = typesOf(survey), t2 = typesOf(item);
+          const bShared = b1.filter((x) => b2.includes(x)).length;
+          const tShared = t1.filter((x) => t2.includes(x)).length;
+          const bJacc = bShared / Math.max(1, new Set([...b1, ...b2]).size);
+          const tJacc = tShared / Math.max(1, new Set([...t1, ...t2]).size);
+          const sameFam = Boolean(survey.familyId && item.familyId && survey.familyId === item.familyId);
+          const sameRegion = coverageGroup(item) === coverageGroup(survey);
+          const primaryBandMatch = (bandsOf(survey)[0] && bandsOf(survey)[0] === bandsOf(item)[0]);
+          const score = (sameFam ? 70 : 0) + bJacc * 32 + tJacc * 24 + (primaryBandMatch ? 8 : 0) + (sameRegion ? 5 : 0);
+          const why = sameFam ? "同巡天家族" : (bShared && tShared ? "同波段 · 同类数据" : bShared ? `同为${bandLabel(item).split(" / ")[0]}` : tShared ? "数据类型相近" : "天区形态相近");
+          return { item, score, why };
+        })
+        .sort((a, b) => b.score - a.score || compareSurveyNames(a.item, b.item))
+        .slice(0, 5);
+      const listMarkup = (items, empty = "待补。") => Array.isArray(items) && items.length
+        ? `<ul>${items.map((item) => `<li>${esc(formatValue(item))}</li>`).join("")}</ul>`
+        : `<p class="muted">${esc(empty)}</p>`;
+      const factRows = (rows) => `<table class="fact-table"><tbody>${rows.filter(Boolean).map(([label, html]) => `<tr><th scope="row">${esc(label)}</th><td>${html}</td></tr>`).join("")}</tbody></table>`;
+      const group1 = factRows([
+        ["波段", `<span class="fact-range">${esc(bandLabel(survey))}</span>`],
+        ["波长 / 能量范围", renderSpecHtml(survey.wavelength)],
+        ["数据类型", `<span>${esc(typesOf(survey).map((type) => TYPE_META[type] || type).join(" / "))}</span>`],
+        ["任务状态", `<span>${esc(STATUS_META[survey.statusGroup] || survey.statusGroup || "")}${survey.status && survey.status !== survey.statusGroup ? ` · ${esc(survey.status)}` : ""}</span>`],
+        ["观测年份", `<span>${esc(survey.years || "见官方说明")}</span>`],
+        ["观测设施", `<p class="spec-text">${esc(survey.facility || "见官方说明")}</p>`],
+      ]);
+      const group2 = factRows([
+        ["极限深度 / 灵敏度", renderSpecHtml(survey.depth, "depth")],
+        ["空间/光谱分辨率与像素", renderSpecHtml(survey.resolution, "resolution")],
+        ["数据规模", survey.volume ? `<p class="spec-text">${esc(survey.volume)}</p>` : `<span class="spec-muted">详见上方数据产品与官方星表</span>`],
+        survey.unitNote ? ["定标与单位说明", `<p class="spec-text">${esc(survey.unitNote)}</p>`] : null,
+      ]);
+      const group3 = factRows([
+        ["天区覆盖形态", `<span>${esc(COVERAGE_META[coverageGroup(survey)] || "")} · ${esc(survey.areaLabel || "面积口径见下方说明")}</span>`],
+        ["公开版本", `<p class="spec-text">${esc(survey.release || "见官方档案")}</p>`],
+        ["覆盖范围与口径", `<p class="spec-text" style="font-size:12.5px;color:var(--muted)">${esc(survey.coverage || "")}</p>`],
+        ["数据获取方式", accessModeBadges(survey) + `<div class="stack" style="gap:4px">${(survey.access || []).slice(0, 3).map((url) => external(url, sourceHost(url) + " · 直达")).join("")}</div>`],
+      ]);
+      return `<section class="detail-hero" data-od-id="detail-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="面包屑"><a href="#/catalog">数据目录</a><span>/</span><span>${esc(bandLabel(survey))}</span></nav>
+          <div class="detail-title-row">
+            <div><h1>${esc(displayName(survey))}</h1><div class="detail-en">${esc(secondaryName(survey))}</div><div class="detail-tags tag-row">${bandTag(survey)}${statusTag(survey)}<span class="method-badge">${esc(methodLabel(survey))}</span></div></div>
+            <div class="detail-actions">
+              <button class="btn ${compareIds.includes(survey.id) ? "btn-primary" : "btn-secondary"}" type="button" data-compare-id="${esc(survey.id)}" aria-pressed="${compareIds.includes(survey.id)}">${icon("compare")}${compareIds.includes(survey.id) ? "已加入对比" : "加入对比"}</button>
+              <a class="btn btn-secondary" href="#/atlas?layers=${encodeURIComponent(survey.id)}" title="在覆盖图谱中只高亮并叠加本巡天图层">在覆盖图谱中查看 ${icon("arrow")}</a>
+            </div>
+          </div>
+          <p class="detail-summary">${esc(survey.summary || survey.originalGoal)}</p>
+        </div>
+      </section>
+      <section class="section-tight" data-od-id="detail-body"><div class="container grid-detail">
+        <article>
+          <section class="article-section" id="overview">
+            <h2>数据身份证</h2>
+            <div class="fact-group-label">观测窗口与设施</div>${group1}
+            <div class="fact-group-label">深度、分辨率与数据规模</div>${group2}
+            <div class="fact-group-label">覆盖、版本与数据获取</div>${group3}
+          </section>
+          ${renderTapSection(survey)}
+          <section class="article-section" id="coverage-map">
+            <h2>银道覆盖图</h2>
+            <div class="map-console" id="detail-map-box">${renderMap({ surveys: [survey], mapId: `detail-${survey.id}`, title: `${displayName(survey)}覆盖图` })}</div>
+            <div class="map-caption"><p><strong>${esc(methodLabel(survey))}</strong> · ${esc(survey.mapNote || footprint?.note || "交互几何为显示目的做了简化；定量研究请使用官方 footprint、mask 或原始产品。")}</p><span class="mono">${footprint?.skyFraction != null ? `${footprint.skyFraction * 100 >= 0.1 ? (footprint.skyFraction * 100).toFixed(1) : (footprint.skyFraction * 100).toFixed(3)}% sky` : "面积未量化"}</span></div>
+            <div class="map-actions"><button class="btn btn-secondary btn-small" type="button" data-download-svg="${esc(survey.id)}" data-map-container="detail-map-box">${icon("download")}下载覆盖 SVG</button><button class="btn btn-secondary btn-small" type="button" data-download-geojson="${esc(survey.id)}">下载覆盖 GeoJSON</button></div>
+            ${mapLinks.length ? `<div class="tag-row" style="margin-top:12px">${mapLinks.map((url) => external(url, `来源 · ${sourceHost(url)}`)).join("")}</div>` : ""}
+            ${hasBulgeZoom ? `<div class="map-console" style="margin-top:18px"><div class="console-head"><span class="console-title">Bulge zoom · DREAMS + Roman GBTDS</span><span class="console-status">Galactic l / b</span></div><div class="console-map">${renderBulgeZoom(survey.id)}</div><div class="console-readout">DREAMS 为 DR1 源表重建 footprint；Roman GBTDS 为计划巡天布局（Roman 已于 2026-08-30 发射、2026-12 发布首批首光图像；GBTDS 巡天数据产品发布进度以官方说明为准）。</div></div>` : ""}
+          </section>
+          <section class="article-section" id="products">
+            <h2>有哪些数据</h2>
+            ${listMarkup(survey.products, "具体产品列表待补。")}
+          </section>
+          <section class="article-section" id="purpose">
+            <h2>原始科学目的</h2>
+            <p>${esc(survey.originalGoal || "待补。")}</p>
+          </section>
+          <section class="article-section" id="use">
+            <h2>现在适合做什么</h2>
+            ${listMarkup(survey.bestFor, "适用方向待补。")}
+          </section>
+          <section class="article-section" id="start">
+            <h2>第一次上手</h2>
+            <div class="step-list">${(survey.quickStart || []).map((step, index) => `<div class="step-item"><h3>步骤 ${index + 1}</h3><p>${esc(formatValue(step))}</p></div>`).join("") || `<p class="muted">上手步骤待补。</p>`}</div>
+          </section>
+          <section class="article-section" id="cautions">
+            <h2>关键限制</h2>
+            <div class="callout"><strong>覆盖范围不等于灵敏度或完备度</strong>${listMarkup(survey.cautions, "暂未记录额外限制；仍应核对官方质量标记与选择函数。")}</div>
+          </section>
+          <section class="article-section" id="sources">
+            <h2>官方访问与参考来源</h2>
+            <div class="source-list">${sourceUrls(survey).map((url) => `<div class="source-item"><a class="text-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(sourceHost(url))} · ${esc(sourceTitle(url))}</a><span>${esc(url)}</span></div>`).join("")}</div>
+          </section>
+        </article>
+        <aside class="toc" aria-label="本项目页目录">
+          <a class="micro" href="#/catalog">返回数据目录</a>
+          <button type="button" data-scroll-target="overview">数据身份证</button>${survey.tap ? '<button type="button" data-scroll-target="adql-tap">ADQL 查询</button>' : ''}<button type="button" data-scroll-target="coverage-map">银道覆盖图</button><button type="button" data-scroll-target="products">数据产品</button><button type="button" data-scroll-target="purpose">原始目的</button><button type="button" data-scroll-target="use">当前用途</button><button type="button" data-scroll-target="start">上手步骤</button><button type="button" data-scroll-target="cautions">关键限制</button><button type="button" data-scroll-target="sources">官方来源</button>
+          ${relatedScored.length ? `<div class="panel" style="margin-top:18px"><p class="eyebrow">相近巡天（按家族、波段与数据类型匹配）</p><div class="stack" style="gap:10px;margin-top:10px">${relatedScored.map(({ item, why }) => `<div><a class="text-link" href="#/survey/${esc(item.id)}">${esc(displayName(item))}</a><div class="micro" style="margin-top:2px;text-transform:none;letter-spacing:0">${esc(why)} · ${esc(bandLabel(item))}</div></div>`).join("")}</div></div>` : ""}
+        </aside>
+      </div></section>`;
+    }
+
+    function renderMatrix() {
+      const columns = Object.keys(TYPE_META);
+      return `<section class="page-head page-head-compact" data-od-id="matrix-head"><div class="container"><p class="eyebrow">Band × data type</p><h1>巡天矩阵</h1><p class="lead">同一波段可以有测光、光谱、时域或事件数据；多波段/多类型项目会同时出现在多个格子。点击格子底部链接可跳到已按该“波段 × 类型”组合筛选好的目录。</p></div></section>
+      <section class="section-tight" style="padding-top:14px" data-od-id="matrix-table"><div class="container"><div class="matrix-wrap"><table class="matrix"><caption class="micro" style="text-align:left;padding:12px 14px">按波段与数据类型交叉索引公开巡天</caption><thead><tr><th scope="col">波段</th>${columns.map((key) => `<th scope="col">${esc(TYPE_META[key])}</th>`).join("")}</tr></thead><tbody>
+        ${Object.entries(BAND_META).map(([band, meta]) => `<tr><th scope="row"><span class="layer-dot" style="--dot-color:${meta.color};display:inline-block;margin-inline-end:7px"></span>${meta.label}</th>${columns.map((type) => {
+          const list = publishedSurveys.filter((survey) => bandsOf(survey).includes(band) && typesOf(survey).includes(type));
+          return `<td><div class="matrix-cell">${list.length ? list.map((survey) => `<a class="matrix-link" href="#/survey/${esc(survey.id)}">${esc(displayName(survey))}</a>`).join("") : `<span class="muted small">—</span>`}</div>${list.length ? `<a class="matrix-more" href="#/catalog?band=${band}&type=${type}">在目录中筛选全部 ${list.length} 个 →</a>` : ""}</td>`;
+        }).join("")}</tr>`).join("")}
+      </tbody></table></div></div></section>`;
+    }
+
+    function renderAtlas(params) {
+      // URL-driven state on full route entry; in-page interactions use replaceState and update DOM directly
+      atlasSelected = params.has("layers")
+        ? new Set(params.get("layers").split(",").map((s) => s.trim()).filter((id) => surveyById.has(id) && surveyById.get(id).publicationState !== "draft"))
+        : new Set();
+      atlasBands = parseMultiParam(params, "band", new Set(Object.keys(BAND_META)));
+      atlasMarker = null;
+      if (params.get("l") !== null && params.get("b") !== null && params.get("l") !== undefined && params.get("b") !== undefined) {
+        const lon = Number(params.get("l")), lat = Number(params.get("b"));
+        if (Number.isFinite(lon) && Number.isFinite(lat)) atlasMarker = [((lon % 360) + 360) % 360, clamp(lat, -90, 90)];
+      }
+      const layerSurveys = atlasFilteredSurveys();
+      return `<section class="page-head page-head-compact" data-od-id="atlas-head"><div class="container"><p class="eyebrow">Galactic coverage atlas</p><h1>覆盖图谱</h1><p class="lead">在统一银道 Mollweide 投影中叠加巡天覆盖，或输入坐标反查候选数据。波段按钮直接控制地图显示范围，右侧勾选可单独高亮（最多 24 层）；结果均标注几何精度与公开状态。</p></div></section>
+      <section class="section-tight" style="padding-top:14px" data-od-id="atlas-tool"><div class="container atlas-layout">
+        <div>
+          <div class="map-console compare-map" data-od-id="atlas-map-panel">
+            <div class="console-head"><span class="console-title">Coverage layers</span><span class="console-status"><span class="status-dot"></span><span id="atlas-layer-count">${atlasLayerStatusText()}</span></span></div>
+            <div class="console-map" id="atlas-map">${renderMap({ surveys: layerSurveys, activeIds: atlasSelected, marker: atlasMarker, mapId: "atlas-map-svg", interactive: true, title: "巡天银道覆盖叠图" })}</div>
+            <div class="console-readout" id="atlas-readout">${atlasReadoutText()}</div>
+            <div class="console-layers">
+              ${Object.entries(BAND_META).map(([key, meta]) => `<button class="layer-chip" type="button" data-atlas-band="${key}" aria-pressed="${atlasBands.includes(key)}"><span class="layer-dot" style="--dot-color:${meta.color}"></span>${meta.label}</button>`).join("")}
+              <button class="layer-chip" type="button" data-atlas-select-visible title="把当前波段筛选范围内的巡天加入高亮图层（上限 24 个）">高亮当前波段结果</button>
+              <button class="layer-chip" type="button" data-atlas-clear>清空筛选与图层</button>
+            </div>
+          </div>
+          <div class="row" style="margin-top:12px"><button class="btn btn-secondary btn-small" type="button" data-download-atlas-svg>${icon("download")}下载当前 SVG</button><a class="btn btn-secondary btn-small" href="#/catalog">进入数据目录 ${icon("arrow")}</a></div>
+        </div>
+        <aside class="atlas-sidebar" aria-label="图谱查询与图层">
+          <form class="panel" id="coordinate-form" data-od-id="coordinate-form">
+            <h3>坐标反查</h3>
+            <div class="coordinate-form">
+              <label class="full"><span class="field-label">坐标系</span><select name="frame" data-frame-select><option value="galactic">银道坐标 l, b（度）</option><option value="equatorial">赤道坐标 RA, Dec（十进制度或 时:分:秒 / hms）</option></select></label>
+              <label class="full"><span class="field-label">坐标</span><input name="coordinate" type="text" data-frame-input="galactic" placeholder="例如 166.4 -3.5（银道 l, b 度数）" value="${atlasMarker ? galacticInputForFrame(atlasMarker[0], atlasMarker[1], "galactic") : ""}" required /><span class="filter-note">支持十进制度（RA 用度）、冒号时分秒（05:35:17.3 -05:23:28）、hms/dms（05h35m17s -05d23m28s）或六段格式（05 35 17.3 -05 23 28）。</span></label>
+              <button class="btn btn-primary full" type="submit">查询覆盖巡天</button>
+            </div>
+            <div id="coordinate-results" class="coordinate-result" aria-live="polite" style="margin-top:14px">${atlasMarker ? coordinateResultsMarkup(atlasMarker[0], atlasMarker[1]) : `<p class="small muted">输入坐标后，这里会列出覆盖该位置的已发布巡天（含几何精度与状态标签）；也可以直接在地图上点击取点。</p>`}</div>
+          </form>
+          <div class="panel" data-od-id="layer-panel">
+            <h3>选择图层</h3>
+            <label class="search-field" style="margin-bottom:10px"><span class="micro" style="position:absolute;left:-9999px">搜索图层</span>${icon("search")}<input type="search" data-layer-search placeholder="搜索巡天图层" style="padding-left:38px;min-height:40px" /></label>
+            <div class="layer-list" id="layer-list">${layerListMarkup(layerSurveys)}</div>
+          </div>
+        </aside>
+      </div></section>`;
+    }
+    function atlasFilteredSurveys() {
+      return publishedSurveys.filter((survey) => !atlasBands.length || bandsOf(survey).some((band) => atlasBands.includes(band)));
+    }
+    function atlasLayerStatusText() {
+      return atlasSelected.size ? `高亮 ${atlasSelected.size} / 波段内 ${atlasFilteredSurveys().length}` : `显示 ${atlasFilteredSurveys().length} 层（全部 ${publishedSurveys.length}）`;
+    }
+    function atlasReadoutText() {
+      if (!atlasMarker) return "点击地图设置查询坐标，或在右侧输入 RA/Dec 与银道坐标。";
+      const [ra, dec] = galToEquat(atlasMarker[0], atlasMarker[1]);
+      return `l = ${atlasMarker[0].toFixed(3)}°, b = ${atlasMarker[1].toFixed(3)}°  |  RA = ${ra.toFixed(4)}°, Dec = ${dec >= 0 ? "+" : ""}${dec.toFixed(4)}°`;
+    }
+    function refreshLayerList() {
+      const layerList = document.getElementById("layer-list");
+      if (!layerList) return;
+      const q = (document.querySelector("[data-layer-search]")?.value || "").trim().toLowerCase();
+      const list = atlasFilteredSurveys().filter((survey) => !q || `${displayName(survey)} ${survey.nameZh} ${survey.name} ${survey.id}`.toLowerCase().includes(q));
+      layerList.innerHTML = layerListMarkup(list);
+    }
+    function layerListMarkup(list) {
+      if (!list.length) return `<p class="small muted">当前波段/搜索条件下没有匹配图层。</p>`;
+      return list.map((survey) => `<div class="layer-item" data-layer-item="${esc(survey.id)}"><label><input type="checkbox" data-layer-id="${esc(survey.id)}" ${atlasSelected.has(survey.id) ? "checked" : ""} /><span class="layer-dot" style="--dot-color:${bandColor(survey)}"></span><span>${esc(displayName(survey))}</span></label><small>${esc(survey.statusGroup === "planned" ? "计划中" : methodLabel(survey))}</small></div>`).join("");
+    }
+    function coordinateResultsMarkup(lon, lat) {
+      const precisionRank = {
+        "official-moc": 0, "official-footprint": 1, "official-boundary": 2,
+        "archive-geometry": 3, "catalog-derived": 4, "official-image": 5,
+        "nominal-allsky": 6, "planned-footprint": 7,
+      };
+      const results = publishedSurveys
+        .filter((survey) => footprintContains(survey, lon, lat))
+        .sort((a, b) => {
+          // Released data first; planned footprints (Roman GBTDS etc.) listed after currently available data
+          const pa = a.statusGroup === "planned" || a.mapPrecision === "planned-footprint" ? 1 : 0;
+          const pb = b.statusGroup === "planned" || b.mapPrecision === "planned-footprint" ? 1 : 0;
+          if (pa !== pb) return pa - pb;
+          const ra = precisionRank[a.mapPrecision] ?? 8;
+          const rb = precisionRank[b.mapPrecision] ?? 8;
+          return ra - rb || compareSurveyNames(a, b);
+        });
+      const [ra, dec] = galToEquat(lon, lat);
+      const header = `<p class="micro" style="margin:4px 0;text-transform:none;letter-spacing:0">${results.length} 个覆盖候选 · l=${lon.toFixed(3)}°, b=${lat.toFixed(3)}° · RA=${ra.toFixed(4)}°, Dec=${dec.toFixed(4)}°</p>`;
+      if (!results.length) return `${header}<p class="small muted">当前已发布几何中没有巡天覆盖该坐标（小视场需精确命中）。可点击附近位置重试，或到数据目录按天区类型浏览。</p>`;
+      return `${header}${results.map((survey) => `<a href="#/survey/${esc(survey.id)}"><span>${esc(displayName(survey))}${survey.statusGroup === "planned" || survey.mapPrecision === "planned-footprint" ? ` <span style="color:var(--accent-ink);font-size:11px">（计划中）</span>` : ""}<br><span class="micro" style="text-transform:none">${esc(typesOf(survey).map((type) => TYPE_META[type] || type).join(" / "))}</span></span><span class="method-badge">${esc(methodLabel(survey))}</span></a>`).join("")}`;
+    }
+    function updateAtlasUrl() {
+      const params = new URLSearchParams();
+      if (atlasSelected.size) params.set("layers", [...atlasSelected].join(","));
+      if (atlasBands.length) params.set("band", atlasBands.join(","));
+      if (atlasMarker) { params.set("l", atlasMarker[0].toFixed(3)); params.set("b", atlasMarker[1].toFixed(3)); }
+      history.replaceState(null, "", `#/atlas${params.toString() ? `?${params}` : ""}`);
+    }
+    function updateAtlasMap() {
+      const target = document.getElementById("atlas-map");
+      if (target) target.innerHTML = renderMap({ surveys: atlasFilteredSurveys(), activeIds: atlasSelected, marker: atlasMarker, mapId: "atlas-map-svg", interactive: true, title: "巡天银道覆盖叠图" });
+      const count = document.getElementById("atlas-layer-count");
+      if (count) count.textContent = atlasLayerStatusText();
+      const readout = document.getElementById("atlas-readout");
+      if (readout) readout.textContent = atlasReadoutText();
+      document.querySelectorAll("[data-atlas-band]").forEach((button) => button.setAttribute("aria-pressed", String(atlasBands.includes(button.dataset.atlasBand))));
+      refreshLayerList();
+      updateAtlasUrl();
+    }
+
+    function factTable(survey, rows) {
+      return `<table class="fact-table"><tbody>${rows.filter((row) => row[1] !== null && row[1] !== undefined && row[1] !== "").map(([label, value]) => `<tr><th scope="row">${esc(label)}</th><td>${value}</td></tr>`).join("")}</tbody></table>`;
+    }
+    function renderCompare(params) {
+      if (params.get("ids")) compareIds = unique(params.get("ids").split(",").filter((id) => surveyById.has(id))).slice(0, 4);
+      const selected = compareIds.map((id) => surveyById.get(id)).filter(Boolean);
+      if (!selected.length) {
+        return `<section class="page-head page-head-compact" data-od-id="compare-head"><div class="container"><p class="eyebrow">Side by side</p><h1>并排对比</h1><p class="lead">最多选择 4 个巡天，比较覆盖、波段、数据形态、公开版本与适用方向。</p></div></section><section class="section-tight" data-od-id="compare-empty"><div class="container"><div class="empty-state"><h3>还没有选择项目</h3><p>从下面的推荐组合开始，或到数据目录逐个加入。</p><div class="row" style="justify-content:center">${["gaia","sdss","wise_neowise","fermi_lat"].map((id) => surveyById.has(id) ? `<button class="btn btn-secondary" type="button" data-compare-id="${id}">${esc(displayName(surveyById.get(id)))}</button>` : "").join("")}</div><a class="btn btn-primary" href="#/catalog" style="margin-top:18px">浏览数据目录</a></div></div></section>`;
+      }
+      const shortList = (arr, n, fallback) => Array.isArray(arr) && arr.length
+        ? `<ul class="compare-bullets">${arr.slice(0, n).map((x) => `<li>${esc(String(x).slice(0, 140))}</li>`).join("")}${arr.length > n ? `<li style="color:var(--muted)">…（共 ${arr.length} 条，详见详情页）</li>` : ""}</ul>`
+        : `<span class="muted">${esc(fallback)}</span>`;
+      const rows = [
+        ["覆盖面积口径", (survey) => `<span class="mono" style="font-size:12px">${esc(survey.areaLabel || "见正文")}</span>`],
+        ["天区类型", (survey) => esc(COVERAGE_META[coverageGroup(survey)] || "大片天区")],
+        ["波段", (survey) => esc(bandLabel(survey))],
+        ["波长 / 能量范围", (survey) => renderSpecHtml(survey.wavelength, "nm", true)],
+        ["极限深度 / 灵敏度", (survey) => renderSpecHtml(survey.depth, "depth", true) + `<div><a class="matrix-more" href="#/survey/${esc(survey.id)}">完整深度参数 →</a></div>`],
+        ["空间/光谱分辨率", (survey) => renderSpecHtml(survey.resolution, "resolution", true) + `<div><a class="matrix-more" href="#/survey/${esc(survey.id)}">完整分辨率参数 →</a></div>`],
+        ["数据类型", (survey) => esc(typesOf(survey).map((type) => TYPE_META[type] || type).join(" / "))],
+        ["数据规模", (survey) => `<span style="font-size:12px">${esc(survey.volume || "见详情页数据产品")}</span>`],
+        ["定标与单位", (survey) => survey.unitNote ? `<span style="font-size:12px" title="${esc(survey.unitNote)}">${esc(cleanInlineText(survey.unitNote, 110))}</span>` : `<span class="muted small">见关键限制与官方说明</span>`],
+        ["公开版本与状态", (survey) => `<span style="font-size:12px">${esc(survey.release || "见官方档案")}</span>`],
+        ["原始目的", (survey) => `<span style="font-size:12.5px">${esc(survey.originalGoal)}</span>`],
+        ["适合用途（前 3 条）", (survey) => shortList(survey.bestFor, 3, "待补")],
+        ["关键限制（前 2 条）", (survey) => shortList(survey.cautions, 2, "无额外说明")],
+        ["覆盖图精度", (survey) => esc(methodLabel(survey))],
+        ["数据获取入口", (survey) => accessModeBadges(survey) + (survey.access || []).slice(0, 1).map((url) => external(url, "打开档案")).join("")],
+      ];
+      return `<section class="page-head page-head-compact" data-od-id="compare-head"><div class="container"><p class="eyebrow">Side by side</p><h1>并排对比</h1><p class="lead">已选择 ${selected.length} / 4 个项目。上方覆盖叠图使用同一银道投影；下方参数表按面积、深度、分辨率与获取方式对齐比较。</p></div></section>
+      <section class="section-tight" data-od-id="compare-body"><div class="container">
+        <div class="compare-controls"><label class="small muted" for="add-compare">添加项目</label><select id="add-compare" data-add-compare><option value="">选择一个巡天…</option>${publishedSurveys.filter((survey) => !compareIds.includes(survey.id)).map((survey) => `<option value="${esc(survey.id)}">${esc(displayName(survey))} · ${esc(bandLabel(survey))}</option>`).join("")}</select>${selected.map((survey) => `<button class="chip" type="button" data-remove-compare="${esc(survey.id)}">${esc(displayName(survey))} ×</button>`).join("")}<button class="btn btn-ghost btn-small" type="button" data-copy-compare>复制对比链接</button></div>
+        <div class="map-console compare-map"><div class="console-head"><span class="console-title">Selected footprints</span><span class="console-status">Mollweide · galactic</span></div>${renderMap({ surveys: selected, mapId: "compare-map", title: "所选巡天覆盖叠图" })}</div>
+        <div class="compare-table-wrap"><table class="compare-table"><caption class="micro" style="text-align:left;padding:12px 14px">巡天数据对比</caption><thead><tr><th scope="col">字段</th>${selected.map((survey) => `<th scope="col"><a href="#/survey/${esc(survey.id)}">${esc(displayName(survey))}</a><div class="micro" style="margin-top:4px">${esc(secondaryName(survey))}</div></th>`).join("")}</tr></thead><tbody>${rows.map(([label, renderer]) => `<tr><th scope="row">${label}</th>${selected.map((survey) => `<td>${renderer(survey)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+      </div></section>`;
+    }
+
+    function renderQuestions() {
+      return `<section class="page-head page-head-compact" data-od-id="questions-head"><div class="container"><p class="eyebrow">Start from a science question</p><h1>按科研问题找数据</h1><p class="lead">先确定科学量和样本需求，再组合不同波段与数据形态。推荐清单是入口，不是完备性保证。</p></div></section>
+      <section class="section-tight" data-od-id="questions-list"><div class="container stack" style="gap:18px">
+        ${QUESTION_SETS.map((question) => {
+          const available = question.ids.filter((id) => surveyById.has(id) && surveyById.get(id).publicationState !== "draft");
+          return `<article class="panel" id="${question.id}" data-od-id="question-${question.id}"><div class="row-between"><div><p class="eyebrow">${esc(question.eyebrow)}</p><h2 style="font-size:30px">${esc(question.title)}</h2></div><a class="btn btn-secondary btn-small" href="${compareHref(available.slice(0, 4))}">对比推荐组合 ${icon("arrow")}</a></div><p class="lead" style="margin-top:12px;font-size:16px">${esc(question.summary)}</p><div class="related-grid" style="margin-top:18px">${available.map((id) => { const survey = surveyById.get(id); return `<a class="related-card" href="#/survey/${id}"><h3>${esc(displayName(survey))}</h3><p>${esc((survey.bestFor || []).slice(0, 3).join(" · "))}</p></a>`; }).join("")}</div></article>`;
+        }).join("")}
+      </div></section>`;
+    }
+
+    function renderGuide() {
+      const adqlStd = "SELECT TOP 50 ra, dec, phot_g_mean_mag, phot_bp_mean_mag, phot_rp_mean_mag, parallax\nFROM gaiadr4.gaia_source\nWHERE CONTAINS(\n  POINT('ICRS', ra, dec),\n  CIRCLE('ICRS', 341.9896, 60.5244, 0.2)\n) = 1";
+      const adqlDatalab = "SELECT TOP 50 ra, dec, z\nFROM sdss_dr17.specobj\nWHERE q3c_radial_query(ra, dec, 331.0450, 43.7172, 0.2) = 't'";
+      const adql = `SELECT TOP 100\n  source_id, ra, dec, phot_g_mean_mag, parallax\nFROM gaiadr3.gaia_source\nWHERE 1 = CONTAINS(\n  POINT('ICRS', ra, dec),\n  CIRCLE('ICRS', 83.633, 22.0145, 0.5)\n)\nORDER BY phot_g_mean_mag`;
+      const fitsCode = `from astropy.io import fits\n\nwith fits.open("image.fits") as hdul:\n    hdul.info()\n    header = hdul[0].header\n    data = hdul[0].data\n\nprint(header["CTYPE1"], header["CTYPE2"])\nprint(data.shape, data.dtype)`;
+      return `<section class="page-head page-head-compact" data-od-id="guide-head"><div class="container"><p class="eyebrow">Practical guide</p><h1>上手指南</h1><p class="lead">从坐标、目录和 FITS 文件开始，先验证小样本，再运行批量查询。</p></div></section>
+      <section class="section" data-od-id="guide-cards"><div class="container guide-grid">
+        <article class="guide-card" style="grid-column:1 / -1"><p class="eyebrow">01 · Query · ADQL 多方言</p><h3>空间锥形查询要按 TAP 服务方言写（两套均已线上实测）</h3><p>IVOA 各档案对 ADQL 几何函数和表名的支持并不统一。下面两段代码逐字取自本站已在线上执行并返回数据的实测示例，请对照使用：</p><div class="adql-dialects"><div class="adql-dialect-box"><h4>标准 ADQL 几何（Gaia / IRSA / LAMOST / Xamin 实测可用）</h4><div class="code-block adql-code-wrap"><button class="code-copy" type="button" data-copy-code="adql-std">复制</button><pre id="adql-std-code">${esc(adqlStd)}</pre></div><ul class="small" style="margin-top:10px"><li>标准写法 <span class="mono">CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', ra0, dec0, 半径度)) = 1</span>；Gaia、IRSA、LAMOST 与 Xamin 的实测示例均使用这一形式。</li><li><strong>Gaia Archive</strong> 表名带 schema（DR4 为 <span class="mono">gaiadr4.gaia_source</span>，DR3 为 <span class="mono">gaiadr3.gaia_source</span>），BINARY2 解码特殊，直接下 CSV 更稳。</li><li><strong>IRSA</strong> 表名用 <span class="mono">tap_schema.tables</span> 里的裸表名（如 <span class="mono">fp_psc</span>，自行加 <span class="mono">wise.</span> 前缀会报 ORA-00942），且不支持 OFFSET。</li><li><strong>LAMOST</strong> 示例表 <span class="mono">"public".catalogue</span>（带双引号）；<strong>Xamin</strong> 部分表名也要双引号（如 <span class="mono">"first"</span>），不支持 FORMAT=csv，请用 TOPCAT 或默认 VOTable。</li></ul></div><div class="adql-dialect-box"><h4>NOIRLab Datalab 专用：q3c_radial_query</h4><div class="code-block adql-code-wrap"><button class="code-copy" type="button" data-copy-code="adql-datalab">复制</button><pre id="adql-datalab-code">${esc(adqlDatalab)}</pre></div><ul class="small" style="margin-top:10px"><li>Datalab <strong>不支持</strong> <span class="mono">POINT('ICRS', ...)</span> / <span class="mono">CIRCLE(...)</span>，粘贴标准 ADQL 会报 <span class="mono">PSQLException: function point(...) does not exist</span>。</li><li>必须写 <span class="mono">WHERE q3c_radial_query(ra, dec, ra0, dec0, 0.2) = 't'</span>（半径单位为度）；末尾 <span class="mono">= 't'</span> 不能省略，否则 JSQLParser 报错。</li><li>Datalab 表名带 schema（如 <span class="mono">ls_dr10.tractor</span>、<span class="mono">phast_dr1.object</span>、<span class="mono">ks4_dr1.idual_master</span>）；坐标列不一定是 ra/dec（如 Hipparcos 是 <span class="mono">radeg, dedeg</span>），先用 tap_schema.columns 查列名。</li></ul></div></div><div class="adql-meta" style="margin-top:14px"><div class="adql-meta-item"><span class="micro">MAST TAP（按子库分 endpoint）</span><p class="small" style="margin:0">地址形如 <span class="mono">https://mast.stsci.edu/vo-tap/api/v0.1/&lt;子库&gt;/sync</span>（如 caom、tic、hsc、candels）；锥形半径硬上限 <strong>0.25°</strong>（建议用 0.2°）；HSC 汇总星表坐标列是 <span class="mono">matchra/matchdec</span>；表名按元数据原样（常带 <span class="mono">dbo.</span>）。</p></div><div class="adql-meta-item"><span class="micro">NASA Exoplanet Archive TAP（独立服务）</span><p class="small" style="margin:0">地址 <span class="mono">https://exoplanetarchive.ipac.caltech.edu/TAP/sync</span>；表名区分大小写（如 <span class="mono">KEPLERSTELLAR</span>、<span class="mono">superwasptimeseries</span>），K2 星等列常为 <span class="mono">k2_kepmag</span>；支持 ADQL 范围过滤或空间查询（本站已实测）。</p></div><div class="adql-meta-item"><span class="micro">坐标参考系与单位</span><p class="small" style="margin:0">ADQL 中 RA/Dec 与 CIRCLE 半径均用<strong>十进制度</strong>。WENSS、PMN/GB6、Einstein 原始星表等坐标参考历元是 <strong>B1950</strong>，与 J2000/ICRS 星表交叉匹配前必须做岁差/参考系转换（Python 可用 astropy 的 FK5/B1950 → ICRS）。</p></div><div class="adql-meta-item"><span class="micro">大表查询纪律</span><p class="small" style="margin:0">先加空间或星等约束再取数据，不做全表无约束扫描；<span class="mono">TOP</span> 仅用于测试语法，正式样本应去掉 TOP 或限制天区后分块下载，并核对列单位（如 μJy 与 mJy、ct/s 与 erg cm⁻² s⁻¹）。</p></div></div><p class="small" style="margin-top:10px">${external("https://gea.esac.esa.int/archive/", "Gaia Archive")} · ${external("https://datalab.noirlab.edu/tap", "NOIRLab Datalab TAP")}</p></article>
+        <article class="guide-card"><p class="eyebrow">02 · Inspect</p><h3>先看 FITS header，再读数组</h3><p>检查 <span class="mono">CTYPE</span>、<span class="mono">CRVAL</span>、<span class="mono">CD</span>、<span class="mono">BUNIT</span>、<span class="mono">EXPTIME</span> 和 mask/error 扩展。不要假设第一扩展就是科学数据。</p><div class="code-block"><button class="code-copy" type="button" data-copy-code="fits">复制</button><pre id="fits-code">${esc(fitsCode)}</pre></div></article>
+        <article class="guide-card"><p class="eyebrow">03 · Coordinates</p><h3>赤道坐标与银道坐标不要混用</h3><p>目录通常给 ICRS/J2000 的 RA、Dec；图像 WCS 可能使用其他 equinox 或投影。跨档案联合时，用 Astropy/WCS 显式转换，并检查误差是否可忽略。</p><ul><li>银道坐标：经度 <span class="mono">l</span> 沿银河系，纬度 <span class="mono">b</span> 相对银道面。</li><li>Mollweide 是等面积投影，适合比较覆盖面积。</li><li>覆盖图形状不代表灵敏度或观测次数。</li></ul></article>
+        <article class="guide-card"><p class="eyebrow">04 · Photometry</p><h3>星等、流量与定标不能直接拼接</h3><p>不同项目的测光系统、消光改正、孔径测光和合成方式不同。先统一到同一测光框架，再比较颜色或构造 SED。</p><ul><li>Vega 与 AB 星等不能直接相减。</li><li>流量与星等使用对数关系，注意零点。</li><li>上层目录可能已做 forced photometry，但口径未必一致。</li><li><strong>严格区分四种“深度”口径</strong>：5σ 极限星等、90%/95% 完备度星等、光谱选源阈值、星表 1σ 误差分位数——同一巡天的这几个数值可能相差 1–4 星等，不能直接当成同一“深度”横向比较。</li><li>专用星等不能直接混：Hipparcos Hp、Kepler Kp、TESS Tmag、2MASS JHKs（Vega）与 SDSS/DES 的 AB 星等不同，拼接前做官方颜色变换。</li></ul></article>
+        <article class="guide-card"><p class="eyebrow">05 · Selection</p><h3>目录覆盖不等于样本完备</h3><p>检测阈值、饱和、消光、分辨率、flag、红移测区和目标选择都会改变样本。做统计前先写清 selection function，并保留官方 quality flags。</p><ul><li>先用 footprint 排除不覆盖天区。</li><li>再检查目标类型与检测概率。</li><li>最后才比较不同巡天的源数或光度函数。</li></ul></article>
+        <article class="guide-card"><p class="eyebrow">06 · Reproduce</p><h3>记录可复现信息</h3><p>保存 data release、ADQL、下载日期、文件校验值和官方引用。对持续更新的档案，版本号比“最新数据”更可靠。</p><ul><li>目录：release + table + query + flags。</li><li>图像：产品层级 + WCS + 定标版本。</li><li>光谱：观测 ID + 归约版本 + 响应文件。</li></ul></article>
+      </div></section>
+      <section class="section" data-od-id="glossary"><div class="container">${sectionHead("常用术语", "看懂覆盖图和档案页面最常遇到的词。")}<dl class="glossary">
+        <div><dt>Footprint</dt><dd>观测、图像或目录实际覆盖的天区几何。必须说明是哪一种覆盖。</dd></div>
+        <div><dt>MOC</dt><dd>IVOA Multi-Order Coverage map，用 HEALPix 层级单元描述天空覆盖，适合机器比较。</dd></div>
+        <div><dt>TAP / ADQL</dt><dd>VO 的表访问协议及其 SQL 风格查询语言，用于批量检索目录。</dd></div>
+        <div><dt>FITS / WCS</dt><dd>天文数据文件格式与世界坐标系统，描述数组与天空位置的对应关系。</dd></div>
+        <div><dt>Selection function</dt><dd>样本进入目录或分析集的概率规则，取决于深度、天区、类型与观测策略。</dd></div>
+        <div><dt>Forced photometry</dt><dd>在固定位置测量流量，可用于缺失检测，但必须检查上限与定标。</dd></div>
+      </dl></div></section>`;
+    }
+
+    function renderAbout() {
+      const methodCounts = {};
+      publishedSurveys.forEach((survey) => { const key = methodLabel(survey); methodCounts[key] = (methodCounts[key] || 0) + 1; });
+      return `<section class="page-head page-head-compact" data-od-id="about-head"><div class="container"><p class="eyebrow">Scope, methods & sources</p><h1>来源与收录标准</h1><p class="lead">“完备”依靠明确标准、可核验来源和持续维护，而不是把一个不完整清单称为全量。</p></div></section>
+      <section class="section" data-od-id="about-standards"><div class="container about-grid"><div>
+        <div class="about-list">
+          <div class="about-item"><h3>收录什么</h3><p>公开、可识别、可引用的系统性巡天或巡天型档案；包括已完成、持续观测、历史重处理和正式公共预览。已有首批公共产品或明确计划 footprint 的未来巡天也可收录，但必须标注“计划中”，不能与已完成观测覆盖混淆。</p></div>
+          <div class="about-item"><h3>不收录什么</h3><p>私人/未公开项目、没有公开产品也没有明确计划 footprint 的纯概念、单目标拼接、只有论文或宣传页而没有数据入口的产品，以及与已有记录重复的镜像。</p></div>
+          <div class="about-item"><h3>覆盖图精度</h3><p>官方 MOC/footprint 优先；其次使用官方边界重绘、公开目录分布或档案几何。每个项目页都标注方法，目录分布绝不冒充曝光覆盖。</p></div>
+          <div class="about-item"><h3>版本与更新</h3><p>条目状态按 ${esc(META.updated || "2026-12-22")} 核对。持续观测项目以官方 release 页面为准；无法确认的字段保留“待核”，不猜测。</p></div>
+          <div class="about-item"><h3>数据模型</h3><p>survey family → release → product layer。波段和数据类型允许多标签；影像覆盖、目录选择覆盖与观测覆盖分开记录。</p></div>
+          <div class="about-item"><h3>缺口审计</h3><p>构建校验会交叉检查巡天条目、MOC 清单和最终几何：只有覆盖数据却没有巡天记录、或发布条目缺少覆盖图，都会明确报警，避免静默遗漏。</p></div>
+          <div class="about-item"><h3>待补与核验队列（${draftSurveys.length} 项草稿，未进入正式目录）</h3>
+            ${draftSurveys.length ? `<div class="draft-queue" style="margin-top:10px;max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)">${draftSurveys.map((survey) => `<div style="padding:9px 12px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.5"><strong style="font-family:var(--font-mono)">${esc(displayName(survey))}</strong> <span class="status-tag" style="margin-inline:6px">${esc(STATUS_META[survey.statusGroup] || "待核")}</span><span class="muted">${esc(String(survey.draftReason || survey.status || "资料核验中").replace(/[。；]+$/, ""))}</span></div>`).join("")}</div>` : `<p class="small muted">当前没有待发布条目。</p>`}
+          </div>
+        </div>
+      </div><aside class="panel"><p class="eyebrow">Coverage evidence</p><h3>当前覆盖图方法</h3><div class="stack" style="gap:8px;margin-top:14px">${Object.entries(methodCounts).map(([label, count]) => `<div class="row-between small"><span>${esc(label)}</span><span class="mono">${count}</span></div>`).join("")}</div><p class="small muted" style="margin-top:16px">所有交互几何均为显示目的做了简化。定量研究请下载项目页链接的官方 footprint、mask 或原始产品。</p><button class="btn btn-secondary btn-small" type="button" data-export-all style="margin-top:14px">${icon("download")}导出完整目录 JSON</button></aside></div></section>
+      <section class="section" data-od-id="about-sources"><div class="container">${sectionHead("全部官方来源", "按项目展开查看访问入口与参考链接。")}
+        ${publishedSurveys.map((survey) => `<details class="source-group"><summary>${esc(displayName(survey))} <span class="micro">· ${esc(bandLabel(survey))}</span></summary><div class="source-list">${sourceUrls(survey).map((url) => `<div class="source-item"><a class="text-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(sourceHost(url))} · ${esc(sourceTitle(url))}</a><span>${esc(url)}</span></div>`).join("")}</div></details>`).join("")}
+      </div></section>`;
+    }
+
+    function renderNotFound(message = "页面不存在") {
+      return `<section class="section" data-od-id="not-found"><div class="container empty-state"><p class="eyebrow">404</p><h1 style="font-size:48px;margin-bottom:12px">${esc(message)}</h1><p>链接可能已变化。返回数据目录或覆盖图谱继续查找。</p><div class="row" style="justify-content:center"><a class="btn btn-primary" href="#/catalog">数据目录</a><a class="btn btn-secondary" href="#/atlas">覆盖图谱</a></div></div></section>`;
+    }
+
+    function parseRoute() {
+      const raw = location.hash.replace(/^#/, "") || "/";
+      const [path, query = ""] = raw.split("?");
+      return { path, params: new URLSearchParams(query) };
+    }
+    function renderRoute() {
+      const { path, params } = parseRoute();
+      let html = "";
+      let title = "巡天图谱";
+      if (path === "/" || path === "") { html = renderHome(); title = "巡天图谱 · 公开巡天数据目录"; }
+      else if (path === "/atlas") { html = renderAtlas(params); title = "覆盖图谱 · 巡天图谱"; }
+      else if (path === "/catalog") { html = renderCatalog(params); title = "数据目录 · 巡天图谱"; }
+      else if (path === "/matrix") { html = renderMatrix(); title = "巡天矩阵 · 巡天图谱"; }
+      else if (path === "/questions") { html = renderQuestions(); title = "按科研问题找数据 · 巡天图谱"; }
+      else if (path === "/guide") { html = renderGuide(); title = "上手指南 · 巡天图谱"; }
+      else if (path === "/about") { html = renderAbout(); title = "来源与收录标准 · 巡天图谱"; }
+      else if (path === "/compare") { html = renderCompare(params); title = "并排对比 · 巡天图谱"; saveCompare(); }
+      else if (path.startsWith("/survey/")) { const id = decodeURIComponent(path.split("/")[2] || ""); html = renderDetail(id); const survey = surveyById.get(id); title = `${survey ? displayName(survey) : "项目"} · 巡天图谱`; }
+      else { html = renderNotFound(); title = "页面不存在 · 巡天图谱"; }
+      main.innerHTML = html;
+      main.classList.remove("route-enter");
+      void main.offsetWidth;
+      main.classList.add("route-enter");
+      document.title = title;
+      const navKey = path.startsWith("/survey/") ? "catalog" : path.slice(1);
+      document.querySelectorAll("[data-nav]").forEach((link) => {
+        if (link.dataset.nav === navKey) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      closeMenu();
+      main.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: "instant" });
+      if (path === "/questions" && params.get("focus")) {
+        document.getElementById(params.get("focus"))?.scrollIntoView({ block: "start" });
+      }
+      if (navKey === "catalog") {
+        syncCatalogFilters();
+        let focusSearch = false;
+        try { focusSearch = sessionStorage.getItem("sky-survey-atlas:focus-search") === "1"; } catch { /* ignore */ }
+        if (focusSearch) {
+          const search = document.getElementById("catalog-search");
+          if (search) search.focus({ preventScroll: true });
+          try { sessionStorage.removeItem("sky-survey-atlas:focus-search"); } catch { /* ignore */ }
+        }
+      }
+    }
+
+    function closeMenu() {
+      const nav = document.getElementById("primary-nav");
+      const button = document.querySelector(".menu-toggle");
+      if (!nav || !button) return;
+      nav.classList.remove("is-open");
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-label", "打开导航菜单");
+      document.body.classList.remove("menu-open");
+    }
+    function toggleCompare(id) {
+      if (!surveyById.has(id)) return;
+      if (compareIds.includes(id)) compareIds = compareIds.filter((item) => item !== id);
+      else {
+        if (compareIds.length >= 4) { toastMessage("最多同时对比 4 个项目。请先移除一个。"); return; }
+        compareIds = [...compareIds, id];
+      }
+      saveCompare();
+      document.querySelectorAll("[data-compare-id]").forEach((button) => {
+        const active = compareIds.includes(button.dataset.compareId);
+        button.setAttribute("aria-pressed", String(active));
+        button.classList.toggle("btn-primary", active);
+        button.classList.toggle("btn-secondary", !active);
+        button.innerHTML = `${icon("compare")}${active ? "已加入对比" : "加入对比"}`;
+      });
+      if (parseRoute().path === "/compare") renderRoute();
+      toastMessage(compareIds.includes(id) ? "已加入对比" : "已移出对比");
+    }
+    function downloadBlob(content, filename, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = filename;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function footprintToGeoJSON(survey) {
+      const footprint = FOOTPRINTS[survey.id];
+      const features = [];
+      if (!footprint || footprint.error) return { type: "FeatureCollection", features };
+      const baseProps = {
+        id: survey.id, shortName: displayName(survey), nameZh: survey.nameZh, fullName: survey.name,
+        method: survey.mapPrecision, frame: "galactic (l, b) in degrees", note: footprint.note || survey.mapNote || "",
+      };
+      const closeRing = (pts) => {
+        const clean = (pts || []).filter((p) => Array.isArray(p) && p.length >= 2 && Number.isFinite(Number(p[0])) && Number.isFinite(Number(p[1]))).map((p) => [Number(p[0]), Number(p[1])]);
+        if (clean.length < 3) return null;
+        const first = clean[0], last = clean[clean.length - 1];
+        if (Math.hypot(first[0] - last[0], first[1] - last[1]) > 1e-9) clean.push([first[0], first[1]]);
+        return clean;
+      };
+      if (footprint.type === "allsky" && !(footprint.polygonGroups && footprint.polygonGroups.length)) {
+        const ring = [[-180, 90], [180, 90], [180, -90], [-180, -90], [-180, 90]];
+        features.push({ type: "Feature", properties: baseProps, geometry: { type: "Polygon", coordinates: [ring] } });
+      } else if ((footprint.polygonGroups || []).length) {
+        for (const g of footprint.polygonGroups) {
+          const outer = g.allsky ? [[-180, 90], [180, 90], [180, -90], [-180, -90], [-180, 90]] : closeRing(g.outer);
+          if (!outer) continue;
+          const holes = (g.holes || []).map(closeRing).filter(Boolean);
+          features.push({ type: "Feature", properties: baseProps, geometry: { type: "Polygon", coordinates: [outer, ...holes] } });
+        }
+      } else if (footprint.type === "polygons") {
+        for (const polygon of footprint.polygons || []) {
+          const ring = closeRing(polygon);
+          if (ring) features.push({ type: "Feature", properties: baseProps, geometry: { type: "Polygon", coordinates: [ring] } });
+        }
+      } else if (footprint.type === "circles" || footprint.type === "cells") {
+        const circles = footprint.circles || footprint.cells || [];
+        for (const circle of circles) {
+          const ring = [];
+          for (let bearing = 0; bearing <= 360; bearing += 5) {
+            const pt = destinationPoint(circle[0], circle[1], bearing, circle[2]);
+            ring.push([((pt[0] + 180) % 360 + 360) % 360 - 180, pt[1]]);
+          }
+          ring[ring.length - 1] = ring[0].slice();
+          features.push({ type: "Feature", properties: { ...baseProps, markerRadiusDeg: circle[2], isDisplayMarker: true }, geometry: { type: "Polygon", coordinates: [ring] } });
+        }
+      }
+      return { type: "FeatureCollection", features };
+    }
+    function csvCell(val) {
+      const s = String(val ?? "").replace(/\r?\n/g, " ");
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+    function catalogCsvText(list) {
+      const header = ["ID", "常用缩写", "中文名", "英文全名", "波段", "数据类型", "公开状态", "公开版本", "天区类型", "面积口径", "核心指标摘要", "波长/能量范围", "深度/灵敏度", "分辨率/像素/R", "数据规模", "官方入口链接", "详情页路由"];
+      const rows = list.map((s) => [
+        s.id, displayName(s), s.nameZh || "", s.name || "",
+        bandsOf(s).map((b) => BAND_META[b]?.label || b).join("/"),
+        typesOf(s).map((t) => TYPE_META[t] || t).join("/"),
+        STATUS_META[s.statusGroup] || s.statusGroup || "", s.release || "",
+        COVERAGE_META[coverageGroup(s)] || "", s.areaLabel || "", headlineSpecText(s),
+        formatValue(s.wavelength), formatValue(s.depth), formatValue(s.resolution), s.volume || "",
+        (s.access || []).join(" "), `#/survey/${s.id}`,
+      ]);
+      return "\uFEFF" + [header, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n");
+    }
+    function galacticInputForFrame(lon, lat, frame) {
+      if (frame === "equatorial") {
+        const [ra, dec] = galToEquat(lon, lat);
+        return `${ra.toFixed(5)} ${dec >= 0 ? "+" : ""}${dec.toFixed(5)}`;
+      }
+      return `${lon.toFixed(4)} ${lat.toFixed(4)}`;
+    }
+    function switchCoordinateFrame(sel) {
+      const form = sel.form || document.getElementById("coordinate-form");
+      if (!form) return;
+      const input = form.elements.coordinate;
+      const oldFrame = input.dataset.frameInput || "galactic";
+      const newFrame = sel.value;
+      const parsed = parseCoordinatesInput(input.value, oldFrame);
+      input.dataset.frameInput = newFrame;
+      input.value = parsed ? galacticInputForFrame(parsed[0], parsed[1], newFrame) : "";
+      input.placeholder = newFrame === "equatorial" ? "例如 05:35:17 -05:23:28、05h35m17s -05d23m28s 或 83.82 -5.39（RA Dec）" : "例如 166.4 -3.5（银道 l, b 度数）";
+    }
+    async function copyText(text) {
+      try { await navigator.clipboard.writeText(text); }
+      catch {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+      }
+      toastMessage("已复制到剪贴板");
+    }
+    function parseCoordinateValue(value, isRA) {
+      let text = String(value || "").trim();
+      if (/^[-+]?\d+(?:\.\d+)?$/.test(text)) return Number(text);
+      // Normalize letter/degree-mark sexagesimal forms: 05h35m17.3s, -05d23m28s, 05°35′17″
+      const hasUnitLetters = /[hHdD°′″mMsS'"]/.test(text);
+      if (hasUnitLetters) {
+        text = text
+          .replace(/[hHdD°]/g, ":")
+          .replace(/[mM′']/g, ":")
+          .replace(/[sS″"]/g, "")
+          .replace(/\s+/g, ":");
+      }
+      const parts = text.split(/[\s:]+/).filter(Boolean).map(Number);
+      if (parts.length < 2 || parts.length > 3 || parts.some((part) => !Number.isFinite(part))) return NaN;
+      if (parts[1] < 0 || (parts.length === 3 && parts[2] < 0)) return NaN;
+      const sign = text.trim().startsWith("-") ? -1 : 1;
+      const absolute = parts.map(Math.abs);
+      let result = absolute[0] + absolute[1] / 60 + (absolute[2] || 0) / 3600;
+      if (isRA) result *= 15;
+      return sign * result;
+    }
+    function parseCoordinatesInput(raw, frame) {
+      const text = String(raw || "").trim();
+      if (!text) return null;
+      const isEq = frame === "equatorial";
+      // Comma-separated pair always wins: "RA, Dec" or "l, b"
+      if (text.includes(",")) {
+        const segs = text.split(",").map((s) => s.trim()).filter(Boolean);
+        if (segs.length === 2) {
+          const x = parseCoordinateValue(segs[0], isEq);
+          const y = parseCoordinateValue(segs[1], false);
+          return finalizeParsedPair(x, y, isEq);
+        }
+        return null;
+      }
+      const parts = text.split(/[\s,]+/).filter(Boolean);
+      if (parts.length === 2) {
+        return finalizeParsedPair(parseCoordinateValue(parts[0], isEq), parseCoordinateValue(parts[1], false), isEq);
+      }
+      // Six-token or four-token sexagesimal without separators: "05 35 17.3 -05 23 28" or "05 35 -05 23"
+      if (isEq && (parts.length === 6 || parts.length === 4)) {
+        const half = parts.length / 2;
+        const raTokens = parts.slice(0, half);
+        const decTokens = parts.slice(half);
+        const x = parseCoordinateValue(raTokens.join(":"), true);
+        const decStr = (decTokens[0].startsWith("-") || decTokens[0].startsWith("+") ? "" : "+") + decTokens.join(":");
+        const y = parseCoordinateValue(decStr, false);
+        return finalizeParsedPair(x, y, true);
+      }
+      return null;
+    }
+    function finalizeParsedPair(x, y, isEq) {
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+      if (isEq) {
+        // Sexagesimal RA from parseCoordinateValue with isRA=true is already multiplied by 15;
+        // Decimal RA entered in degrees stays degrees (standard astronomer convention: bare decimals are degrees).
+        if (x < 0 || x > 360 || y < -90 || y > 90) return null;
+        return equatToGalactic(x, y);
+      }
+      if (y < -90 || y > 90) return null;
+      return [((x % 360) + 360) % 360, y];
+    }
+    function submitCoordinate(form) {
+      const data = new FormData(form);
+      const frame = String(data.get("frame") || "galactic");
+      const raw = String(data.get("coordinate") || "").trim();
+      const result = parseCoordinatesInput(raw, frame);
+      if (!result) {
+        toastMessage("坐标格式或范围不正确：支持十进制度、hh:mm:ss、xxhxxmxxs 或六段时分秒格式");
+        return;
+      }
+      const [lon, lat] = result;
+      const inputEl = form.elements.coordinate;
+      if (inputEl) inputEl.dataset.frameInput = frame;
+      atlasMarker = [lon, lat];
+      updateAtlasMap();
+      const results = document.getElementById("coordinate-results");
+      if (results) results.innerHTML = coordinateResultsMarkup(lon, lat);
+    }
+
+    document.addEventListener("click", async (event) => {
+      // Handle map background clicks BEFORE the button/link guard so clicking the SVG map itself works
+      const mapSvg = event.target instanceof Element ? event.target.closest("svg[data-interactive-map]") : null;
+      if (mapSvg && !(event.target instanceof Element && event.target.closest("a"))) {
+        const ctm = mapSvg.getScreenCTM ? mapSvg.getScreenCTM() : null;
+        let vx, vy;
+        if (ctm && mapSvg.createSVGPoint) {
+          const pt = mapSvg.createSVGPoint();
+          pt.x = event.clientX;
+          pt.y = event.clientY;
+          const loc = pt.matrixTransform(ctm.inverse());
+          vx = loc.x;
+          vy = loc.y;
+        } else {
+          const rect = mapSvg.getBoundingClientRect();
+          vx = (event.clientX - rect.left) / rect.width * 1000;
+          vy = (event.clientY - rect.top) / rect.height * 500;
+        }
+        const [lon, lat] = unprojectMollweide(vx, vy);
+        if (Number.isFinite(lon) && Number.isFinite(lat) && lat >= -90 && lat <= 90) {
+          atlasMarker = [lon, lat];
+          updateAtlasMap();
+          const form = document.getElementById("coordinate-form");
+          if (form && form.elements.frame && form.elements.coordinate) {
+            const frame = form.elements.frame.value;
+            form.elements.coordinate.value = galacticInputForFrame(lon, lat, frame);
+            form.elements.coordinate.dataset.frameInput = frame;
+          }
+          const results = document.getElementById("coordinate-results");
+          if (results) results.innerHTML = coordinateResultsMarkup(lon, lat);
+        }
+        return;
+      }
+      const target = event.target instanceof Element ? event.target.closest("button, a, input, select, summary") : null;
+      if (!target) return;
+      if (target.matches("[data-scroll-target]")) {
+        const section = document.getElementById(target.dataset.scrollTarget);
+        if (section) {
+          const top = Math.max(0, section.getBoundingClientRect().top + window.scrollY - 88);
+          const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (reduceMotion) {
+            window.scrollTo({ top, behavior: "auto" });
+          } else {
+            window.scrollTo({ top, behavior: "smooth" });
+            // Fallback for embedded webviews that do not advance programmatic smooth-scroll animations
+            setTimeout(() => {
+              if (Math.abs(window.scrollY - top) > 24) window.scrollTo({ top, behavior: "auto" });
+            }, 400);
+          }
+        }
+        return;
+      }
+      if (target.closest(".menu-toggle")) {
+        const nav = document.getElementById("primary-nav");
+        const open = !nav.classList.contains("is-open");
+        nav.classList.toggle("is-open", open);
+        target.setAttribute("aria-expanded", String(open));
+        target.setAttribute("aria-label", open ? "关闭导航菜单" : "打开导航菜单");
+        document.body.classList.toggle("menu-open", open);
+        return;
+      }
+      if (target.matches("[data-focus-search]")) {
+        const search = document.getElementById("catalog-search");
+        if (parseRoute().path === "/catalog" && search) search.focus({ preventScroll: true });
+        else {
+          try { sessionStorage.setItem("sky-survey-atlas:focus-search", "1"); } catch { /* ignore */ }
+        }
+        return;
+      }
+      if (target.matches("[data-home-band]")) {
+        const band = target.dataset.homeBand;
+        homeBands = homeBands.includes(band) ? homeBands.filter((item) => item !== band) : [...homeBands, band];
+        document.querySelectorAll("[data-home-band]").forEach((button) => button.setAttribute("aria-pressed", String(homeBands.includes(button.dataset.homeBand))));
+        const visible = homeBands.length ? publishedSurveys.filter((survey) => bandsOf(survey).some((item) => homeBands.includes(item))) : publishedSurveys;
+        const consoleMap = document.querySelector("#home-map")?.closest(".console-map");
+        if (consoleMap) consoleMap.innerHTML = renderMap({ surveys: visible, mapId: "home-map", title: "公开巡天银道覆盖叠图" });
+        const readout = document.getElementById("home-readout");
+        if (readout) readout.textContent = homeBands.length ? `已隔离 ${homeBands.map((band) => BAND_META[band]?.label || band).join("、")}；覆盖范围不等于灵敏度或完备度。` : "显示全部波段；覆盖范围不等于灵敏度或完备度。";
+        return;
+      }
+      if (target.matches("[data-filter-band]")) {
+        const value = target.dataset.filterBand;
+        catalogState.bands = catalogState.bands.includes(value) ? catalogState.bands.filter((item) => item !== value) : [...catalogState.bands, value];
+        syncCatalogFilters(); updateCatalogUrl(); return;
+      }
+      if (target.matches("[data-filter-type]")) {
+        const value = target.dataset.filterType;
+        catalogState.types = catalogState.types.includes(value) ? catalogState.types.filter((item) => item !== value) : [...catalogState.types, value];
+        syncCatalogFilters(); updateCatalogUrl(); return;
+      }
+      if (target.matches("[data-filter-status]")) {
+        const value = target.dataset.filterStatus;
+        catalogState.statuses = catalogState.statuses.includes(value) ? catalogState.statuses.filter((item) => item !== value) : [...catalogState.statuses, value];
+        syncCatalogFilters(); updateCatalogUrl(); return;
+      }
+      if (target.matches("[data-filter-coverage]")) {
+        const value = target.dataset.filterCoverage;
+        catalogState.coverage = catalogState.coverage.includes(value) ? catalogState.coverage.filter((item) => item !== value) : [...catalogState.coverage, value];
+        syncCatalogFilters(); updateCatalogUrl(); return;
+      }
+      if (target.matches("[data-clear-filters]")) {
+        catalogState = { ...catalogState, q: "", bands: [], types: [], statuses: [], coverage: [] };
+        syncCatalogFilters(); updateCatalogUrl(); return;
+      }
+      if (target.matches("[data-view]")) { catalogState.view = target.dataset.view; syncCatalogFilters(); updateCatalogUrl(); return; }
+      if (target.matches("[data-remove-filter]")) {
+        const kind = target.dataset.removeFilter;
+        const val = target.dataset.removeValue || "";
+        if (kind === "q") catalogState.q = "";
+        else if (kind === "band") catalogState.bands = catalogState.bands.filter((x) => x !== val);
+        else if (kind === "type") catalogState.types = catalogState.types.filter((x) => x !== val);
+        else if (kind === "status") catalogState.statuses = catalogState.statuses.filter((x) => x !== val);
+        else if (kind === "coverage") catalogState.coverage = catalogState.coverage.filter((x) => x !== val);
+        syncCatalogFilters(); updateCatalogUrl(); return;
+      }
+      if (target.matches("[data-sort-direction]")) {
+        catalogState.dir = catalogState.dir === "asc" ? "desc" : "asc";
+        syncCatalogFilters(); updateCatalogUrl(); return;
+      }
+      if (target.matches("[data-compare-id]")) { toggleCompare(target.dataset.compareId); return; }
+      if (target.matches("[data-remove-compare]")) { toggleCompare(target.dataset.removeCompare); return; }
+      if (target.matches("[data-atlas-band]")) {
+        const band = target.dataset.atlasBand;
+        atlasBands = atlasBands.includes(band) ? atlasBands.filter((item) => item !== band) : [...atlasBands, band];
+        updateAtlasMap();
+        return;
+      }
+      if (target.matches("[data-atlas-select-visible]")) {
+        const visible = atlasFilteredSurveys();
+        const room = Math.max(0, 24 - atlasSelected.size);
+        for (const s of visible) {
+          if (atlasSelected.size >= 24) break;
+          atlasSelected.add(s.id);
+        }
+        updateAtlasMap();
+        toastMessage(atlasSelected.size >= 24 && visible.length > room ? `已加入图层（上限 24 个，部分未加入；也可直接按波段显示全部 ${visible.length} 个图层）` : `已高亮当前图层（共 ${atlasSelected.size} 个）`);
+        return;
+      }
+      if (target.matches("[data-atlas-clear]")) {
+        atlasSelected.clear(); atlasBands = []; updateAtlasMap();
+        const search = document.querySelector("[data-layer-search]");
+        if (search) search.value = "";
+        refreshLayerList();
+        return;
+      }
+      if (target.matches("[data-copy-compare]")) {
+        const url = new URL(compareHref(), location.href).href;
+        await copyText(url);
+        return;
+      }
+      if (target.matches("[data-copy-link]")) { await copyText(location.href); return; }
+      if (target.matches("[data-copy-tap-endpoint]")) {
+        const s = (typeof surveyById !== "undefined" && surveyById && typeof surveyById.get === "function") ? surveyById.get(target.dataset.copyTapEndpoint) : surveys.find((x) => x.id === target.dataset.copyTapEndpoint);
+        if (s && s.tap && s.tap.endpoint) await copyText(s.tap.endpoint);
+        return;
+      }
+      if (target.matches("[data-copy-adql]")) {
+        const s = (typeof surveyById !== "undefined" && surveyById && typeof surveyById.get === "function") ? surveyById.get(target.dataset.copyAdql) : surveys.find((x) => x.id === target.dataset.copyAdql);
+        if (s && s.tap && s.tap.adql) await copyText(s.tap.adql);
+        return;
+      }
+      if (target.matches("[data-copy-code]")) { const code = document.getElementById(`${target.dataset.copyCode}-code`); if (code) await copyText(code.textContent); return; }
+      if (target.matches("[data-download-svg]")) {
+        const containerId = target.dataset.mapContainer || "detail-map-box";
+        const svg = document.getElementById(containerId)?.querySelector("svg.sky-map") || document.querySelector(`[data-od-id="detail-map-box"] svg.sky-map`);
+        if (svg) { downloadBlob(`<?xml version="1.0" encoding="UTF-8"?>\n${svg.outerHTML}`, `${target.dataset.downloadSvg}-galactic-mollweide.svg`, "image/svg+xml"); toastMessage("SVG 已下载"); }
+        else toastMessage("未找到当前地图 SVG");
+        return;
+      }
+      if (target.matches("[data-download-geojson]")) {
+        const survey = surveyById.get(target.dataset.downloadGeojson);
+        if (survey) {
+          const gj = footprintToGeoJSON(survey);
+          downloadBlob(JSON.stringify(gj, null, 2), `${survey.id}-galactic-footprint.geojson`, "application/geo+json");
+          toastMessage(`GeoJSON 已下载（${gj.features.length} 个要素，银道坐标）`);
+        }
+        return;
+      }
+      if (target.matches("[data-download-atlas-svg]")) {
+        const svg = document.querySelector("#atlas-map .sky-map");
+        if (svg) { downloadBlob(`<?xml version="1.0" encoding="UTF-8"?>\n${svg.outerHTML}`, "survey-atlas-galactic-mollweide.svg", "image/svg+xml"); toastMessage("SVG 已下载"); }
+        return;
+      }
+      if (target.matches("[data-export-catalog]")) { downloadBlob(JSON.stringify(filteredSurveys(), null, 2), "survey-catalog-filtered.json", "application/json"); toastMessage("筛选结果 JSON 已导出"); return; }
+      if (target.matches("[data-export-csv]")) { downloadBlob(catalogCsvText(filteredSurveys()), "survey-catalog-filtered.csv", "text/csv;charset=utf-8"); toastMessage("筛选结果 CSV 已导出（UTF-8 可直接用 Excel 打开）"); return; }
+      if (target.matches("[data-export-all]")) { downloadBlob(JSON.stringify(SURVEYS, null, 2), "survey-catalog-all.json", "application/json"); toastMessage("完整目录已导出"); return; }
+    });
+
+    document.addEventListener("input", (event) => {
+      const target = event.target;
+      if (target.id === "catalog-search") { catalogState.q = target.value; renderCatalogResults(); updateCatalogUrl(); }
+      if (target.matches("[data-layer-search]")) refreshLayerList();
+    });
+    document.addEventListener("change", (event) => {
+      const target = event.target;
+      if (target.id === "catalog-sort") { catalogState.sort = target.value; renderCatalogResults(); updateCatalogUrl(); }
+      if (target.matches("[data-layer-id]")) {
+        if (target.checked) {
+          if (atlasSelected.size >= 24) { target.checked = false; toastMessage("为保持地图可读性，最多同时高亮 24 个图层。"); return; }
+          atlasSelected.add(target.dataset.layerId);
+        } else atlasSelected.delete(target.dataset.layerId);
+        updateAtlasMap();
+      }
+      if (target.matches("[data-add-compare]") && target.value) { toggleCompare(target.value); target.value = ""; }
+      if (target.matches('[data-frame-select], #coordinate-form select[name="frame"]')) switchCoordinateFrame(target);
+    });
+    document.addEventListener("submit", (event) => {
+      if (event.target.id === "coordinate-form") { event.preventDefault(); submitCoordinate(event.target); }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu();
+      if (event.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+        event.preventDefault();
+        try { sessionStorage.setItem("sky-survey-atlas:focus-search", "1"); } catch { /* ignore */ }
+        if (parseRoute().path === "/catalog") document.getElementById("catalog-search")?.focus();
+        else location.hash = "#/catalog";
+      }
+    });
+    window.addEventListener("hashchange", renderRoute);
+    renderRoute();
+  </script>
+</body>
+</html>

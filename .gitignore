@@ -1,0 +1,19 @@
+# macOS / editor files
+.DS_Store
+.zcode/
+
+# Python caches and virtualenvs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Local download caches (large MOC/footprint cache, PDFs, temporary files — not redistributed)
+cache/
+缓存/
+*.part
+
+# Temporary CI staging directory for Pages artifact
+_pages/

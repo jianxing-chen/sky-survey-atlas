@@ -1,0 +1,8 @@
+numpy
+astropy
+matplotlib
+contourpy
+healpy
+scipy
+scikit-image
+requests
